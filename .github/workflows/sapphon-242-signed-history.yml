@@ -1,0 +1,51 @@
+name: SAPPHON-242 Complete Signed Session Fork Readback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_242_signed_history_readback.py'
+      - 'tools/test_sapphon_242_signed_history_readback.py'
+      - '.github/workflows/sapphon-242-signed-history.yml'
+      - 'docs/sapphon/phase-xx/242/**'
+permissions:
+  contents: read
+jobs:
+  signed-complete-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute 14 complete signed history readback regressions
+        run: |
+          python3 -m py_compile tools/sapphon_242_signed_history_readback.py tools/test_sapphon_242_signed_history_readback.py
+          PYTHONPATH=tools python3 tools/test_sapphon_242_signed_history_readback.py
+      - name: Preserve both complete signed competing histories
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_242_signed_history_readback as gate
+          from test_sapphon_242_signed_history_readback import fixture
+          candidates,bundle,anchor,challenges,readbacks=fixture()
+          r=gate.assess(candidates,bundle,anchor,challenges,readbacks)
+          assert len(r["signed_forks_retained"])==1
+          assert len(r["complete_signed_candidates_retained"])==2
+          assert r["locally_verified_readbacks"]==2,r["blockers"]
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert r["recovery_authorized"] is False and r["lock_cleared"] is False
+          Path("qualification-evidence/242-complete-signed-session-forks-HOLD.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_242_COMPLETE_SIGNED_HISTORIES_PRESERVED__INDEPENDENT_CUSTODY_HOLD")
+          PY
+      - name: Archive signed full-history source-owned qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-242-complete-signed-session-forks-hold
+          path: qualification-evidence/242-*.json
+          retention-days: 30
+          if-no-files-found: warn
