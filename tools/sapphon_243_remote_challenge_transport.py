@@ -20,7 +20,7 @@ SCHEMA="sapphon-243-full-history-response-v1"
 MAX_BYTES=1024*1024
 def canon(x):return json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()
 def digest(x):return hashlib.sha256(canon(x)).hexdigest()
-def hex64(s):return type(s) is str and len(s)==64 and all(c in "0123456789abcdef" for c in s
+def hex64(s):return type(s) is str and len(s)==64 and all(c in "0123456789abcdef" for c in s)
 
 def request(challenge_url,body,timeout=12):
     ok,reason=guard.public_url(challenge_url)
