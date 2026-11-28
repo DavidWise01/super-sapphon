@@ -1,0 +1,65 @@
+name: SAPPHON-246 Full Fork Remote Parity Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_246_remote_fork_highwater.py'
+      - 'tools/test_sapphon_246_remote_fork_highwater.py'
+      - '.github/workflows/sapphon-246-remote-fork-highwater.yml'
+      - 'docs/sapphon/phase-xx/246/**'
+permissions:
+  contents: read
+jobs:
+  live-remote-byte-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 fork parity and local anti-rollback regressions
+        run: |
+          python3 -m py_compile tools/sapphon_246_remote_fork_highwater.py tools/test_sapphon_246_remote_fork_highwater.py
+          PYTHONPATH=tools python3 tools/test_sapphon_246_remote_fork_highwater.py
+      - name: First live HTTPS readback of both complete source-owned forks
+        run: |
+          mkdir -p qualification-evidence
+          python3 tools/sapphon_246_remote_fork_highwater.py \
+            --manifest qualification/sapphon-241-remote-manifest.json \
+            --epoch 0 --nonce $(printf '1%.0s' {1..64}) \
+            --out qualification-evidence/246-session-0-HOLD.json \
+            --next-state qualification-evidence/246-local-highwater-0.json
+      - name: Second live HTTPS readback in a fresh process using saved local highwater
+        run: |
+          python3 tools/sapphon_246_remote_fork_highwater.py \
+            --manifest qualification/sapphon-241-remote-manifest.json \
+            --epoch 1 --nonce $(printf '2%.0s' {1..64}) \
+            --prior qualification-evidence/246-local-highwater-0.json \
+            --out qualification-evidence/246-session-1-HOLD.json \
+            --next-state qualification-evidence/246-local-highwater-1.json
+      - name: Verify both complete forks, two readbacks, and no custody promotion
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('qualification-evidence/246-session-0-HOLD.json').read_text())
+          b=json.loads(Path('qualification-evidence/246-session-1-HOLD.json').read_text())
+          assert a['source_owned_parity_qualified'] and b['source_owned_parity_qualified'],(a['parity_faults'],b['parity_faults'])
+          assert b['previous_local_highwater']==a['proposed_local_state']
+          for item in (a,b):
+              assert item['remote_observation']['complete_branches_verified']==2
+              assert len(item['remote_observation']['forks_retained'])==1
+              assert len(item['remote_observation']['declared_ancestry_roots'])==1
+              assert item['independently_authenticated_witnesses']==0
+              assert not item['recovery_authorized'] and not item['lock_cleared']
+          print('SAPPHON_246_TWO_REAL_SOURCE_OWNED_HTTPS_READBACK_SESSIONS__LOCAL_HIGHWATER_ONLY__HOLD')
+          PY
+      - name: Archive full fork bytes and local highwater evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-246-two-full-source-owned-readbacks
+          path: qualification-evidence/246-*.json
+          retention-days: 30
+          if-no-files-found: warn
