@@ -1,7 +1,7 @@
 # SAPPHON-240 — Cross-Machine Challenge, Independent Anchor Provisioning & Fork-Safe Recovery HOLD
 
 ## Predecessor evidence, with corrected qualification
-SAPPHON-239 GitHub Pages [46191669278](https://github.com/DavidWise01/super-sapphon/actions/runs/46191669278) completed SUCCESS, but the SAPPHON-239 final hosted regression [46191669022](https://github.com/DavidWise01/super-sapphon/actions/runs/46191669022) **FAILED 1 of 16 tests**. The failed test expected `ROTATION_CHECKPOINT_BINDING_INVALID` for a deliberately changed next-checkpoint SHA-256, but the verifier returned only `SIGNER_ROTATION_DUAL_AUTHORIZATION_MISSING`. The SAPPHON-239 verifier was corrected in commit `5343f35f06fe00fd3c0a8d8f047bd021b327c75a` so rotations are first matched to the outgoing checkpoint before their full next-checkpoint binding is verified. The SAPPHON-240 workflow explicitly reruns the earlier 16 tests; success is not presumed until GitHub Actions completes.
+SAPPHON-239 GitHub Pages [46191669278](https://github.com/DavidWise01/super-sapphon/actions/runs/46191669278) completed SUCCESS, but the SAPPHON-239 final hosted regression [46191669022](https://github.com/DavidWise01/super-sapphon/actions/runs/46191669022) **FAILED 1 of 16 tests**. The failed test expected `ROTATION_CHECKPOINT_BINDING_INVALID` for a deliberately changed next-checkpoint SHA-256, but the verifier returned only `SIGNER_ROTATION_DUAL_AUTHORIZATION_MISSING`. The SAPPHON-239 verifier was corrected in commit `5343f35f06fe00fd3c0a8d8f047bd021b327c75a` so rotations are first matched to the outgoing checkpoint before their full next-checkpoint binding is verified. The SAPPHON-240 workflow explicitly reruns the earlier 16 tests; requalification succeeded in [Actions run 46194559027](https://github.com/DavidWise01/super-sapphon/actions/runs/46194559027).
 
 ## SAPPHON-240 source
 - `tools/sapphon_240_cross_machine_challenge.py`: Ed25519-signed challenge/response bindings include custodian label, machine label, session identifier, challenge nonce, signed checkpoint digest, claimed readback digest, full-fork digest claim and monotonic sequence.
@@ -21,9 +21,9 @@ This phase implements *local tests* of claims, not actual remote host interactio
 | Gate | Evidence state |
 |---|---|
 | SAPPHON-239 latest Pages | VERIFIED SUCCESS |
-| SAPPHON-239 final hosted CI | FAILED 1/16 (corrective commit created; requalification pending) |
+| SAPPHON-239 historical CI and corrective run | Original FAILED 1/16; corrective run 46194559027 SUCCESS |
 | SAPPHON-240 verifier | COMMITTED |
-| 16 cross-machine regressions | AUTHORED; HOSTED VERIFICATION PENDING |
+| 16 cross-machine regressions | VERIFIED SUCCESS in initial hosted run 46194602930 |
 | Actual external machine challenge | NOT PERFORMED |
 | Independent trust anchor provisioning | HOLD |
 | External durable readback / anti-rollback | HOLD |
