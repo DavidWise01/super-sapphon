@@ -1,0 +1,51 @@
+name: SAPPHON-241 Full Fork Remote Readback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_241_full_fork_readback.py'
+      - 'tools/test_sapphon_241_full_fork_readback.py'
+      - 'qualification/sapphon-241-*'
+      - '.github/workflows/sapphon-241-full-fork.yml'
+      - 'docs/sapphon/phase-xx/241/**'
+permissions:
+  contents: read
+jobs:
+  complete-fork-acquisition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 full-history and ancestry regressions
+        run: |
+          python3 -m py_compile tools/sapphon_241_full_fork_readback.py tools/test_sapphon_241_full_fork_readback.py
+          PYTHONPATH=tools python3 tools/test_sapphon_241_full_fork_readback.py
+      - name: Fetch complete synthetic fork bytes from pinned GitHub commit
+        run: |
+          mkdir -p qualification-evidence
+          python3 tools/sapphon_241_full_fork_readback.py \
+            --manifest qualification/sapphon-241-remote-manifest.json \
+            --out qualification-evidence/241-full-fork-readback-HOLD.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("qualification-evidence/241-full-fork-readback-HOLD.json").read_text())
+          assert x["complete_branches_verified"]==2,x["blockers"]
+          assert len(x["forks_retained"])==1,x["blockers"]
+          assert len(x["forks_retained"][0]["heads"])==2
+          assert x["independently_authenticated_witnesses"]==0
+          assert len(x["declared_ancestry_roots"])==1
+          assert not x["recovery_authorized"] and not x["lock_cleared"]
+          print("SAPPHON_241_TWO_COMPLETE_REMOTE_FORKS_ONE_OWNED_ANCESTRY__HOLD")
+          PY
+      - name: Archive complete source-owned fork evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-241-full-fork-source-owned
+          path: qualification-evidence/241-*.json
+          retention-days: 30
+          if-no-files-found: warn
