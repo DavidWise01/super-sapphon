@@ -1,0 +1,51 @@
+name: SAPPHON-237 Remote Checkpoint Readback Ancestry HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_237_remote_checkpoint.py'
+      - 'tools/test_sapphon_237_remote_checkpoint.py'
+      - 'qualification/sapphon-237-remote-targets.json'
+      - '.github/workflows/sapphon-237-remote-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/237/**'
+permissions:
+  contents: read
+jobs:
+  remote-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 17 remote checkpoint and provenance tests
+        run: |
+          python3 -m py_compile tools/sapphon_237_remote_checkpoint.py tools/test_sapphon_237_remote_checkpoint.py
+          PYTHONPATH=tools python3 tools/test_sapphon_237_remote_checkpoint.py
+      - name: Fetch pinned real owner-source bytes as negative checkpoint control
+        run: |
+          mkdir -p qualification-evidence
+          : > qualification-evidence/237-empty-local-journal.jsonl
+          python3 tools/sapphon_237_remote_checkpoint.py \
+            --journal qualification-evidence/237-empty-local-journal.jsonl \
+            --targets qualification/sapphon-237-remote-targets.json \
+            --out qualification-evidence/237-real-owner-source-negative-control.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("qualification-evidence/237-real-owner-source-negative-control.json"))
+          assert r["remote_bytes_observed"]==1,r["blockers"]
+          assert "REMOTE_CHECKPOINT_JSON_INVALID" in r["blockers"],r["blockers"]
+          assert len(r["declared_ancestry_groups"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["recovery_authorized"] is False and r["lock_cleared"] is False
+          print("SAPPHON_237_REAL_REMOTE_BYTES_NOT_SIGNED_CHECKPOINT__HOLD")
+          PY
+      - name: Archive observation-only remote evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-237-remote-checkpoint-negative-control
+          path: qualification-evidence/237-*.json
+          retention-days: 30
+          if-no-files-found: warn
