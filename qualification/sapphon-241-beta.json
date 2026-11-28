@@ -1,0 +1,26 @@
+{
+  "ancestry_root_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "fork_id": "branch-beta",
+  "records": [
+    {
+      "ordinal": 0,
+      "payload": {
+        "event": "common",
+        "value": 1
+      },
+      "previous_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_sha256": "2aa1b61105ae5bb8f9440caff0de0fe69f980e240df7a6806d314b9845f83574"
+    },
+    {
+      "ordinal": 1,
+      "payload": {
+        "event": "fork",
+        "value": "beta"
+      },
+      "previous_sha256": "2aa1b61105ae5bb8f9440caff0de0fe69f980e240df7a6806d314b9845f83574",
+      "record_sha256": "d079cbe1c7aae0a0c558c4220804ce69be93a149283e5e3f173a523c483c3cb7"
+    }
+  ],
+  "schema": "sapphon-241-full-fork-v1",
+  "sequence": 2
+}
