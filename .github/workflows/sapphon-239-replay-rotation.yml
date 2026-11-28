@@ -1,0 +1,58 @@
+name: SAPPHON-239 Replay Rotation and Fork HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_239_replay_rotation_forks.py'
+      - 'tools/test_sapphon_239_replay_rotation_forks.py'
+      - '.github/workflows/sapphon-239-replay-rotation.yml'
+      - 'docs/sapphon/phase-xx/239/**'
+permissions:
+  contents: read
+jobs:
+  checkpoint-rotation-and-forks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 checkpoint replay rotation and fork regressions
+        run: |
+          python3 -m py_compile tools/sapphon_239_replay_rotation_forks.py tools/test_sapphon_239_replay_rotation_forks.py
+          PYTHONPATH=tools python3 tools/test_sapphon_239_replay_rotation_forks.py
+      - name: Export cross-session replay and signed fork retention evidence
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import sapphon_239_replay_rotation_forks as gate
+          from test_sapphon_239_replay_rotation_forks import make_chain,rotation
+          from test_sapphon_236_detached_checkpoint import checkpoint
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          a,b,k1,k2=make_chain(True)
+          signed=gate.assess([a,b],rotations=[rotation(a,b,k1,k2)])
+          assert signed["transitions"][0]["faults"]==[],signed["blockers"]
+          replay=gate.assess([b],signed["replay_state_proposal"])
+          assert "CHECKPOINT_REPLAY_OBSERVED" in replay["blockers"]
+          alternative,_,_=checkpoint([],1,a,Ed25519PrivateKey.generate())
+          fork=gate.assess([a,b,alternative])
+          assert len(fork["forks_retained"])==1
+          assert len(fork["forks_retained"][0]["competing_checkpoint_sha256"])==2
+          for name,report in (("rotation",signed),("replay",replay),("fork",fork)):
+              assert report["independently_authenticated_witnesses"]==0
+              assert report["recovery_authorized"] is False
+              assert report["lock_cleared"] is False
+              Path("qualification-evidence/239-"+name+"-HOLD.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_239_REPLAY_ROTATION_FORK_PRESERVED__RECOVERY_HOLD")
+          PY
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-239-source-owned-replay-rotation-fork
+          path: qualification-evidence/239-*.json
+          retention-days: 30
+          if-no-files-found: warn
