@@ -1,0 +1,61 @@
+name: SAPPHON-236 Detached Checkpoint Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_236_detached_checkpoint.py'
+      - 'tools/test_sapphon_236_detached_checkpoint.py'
+      - '.github/workflows/sapphon-236-detached-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/236/**'
+permissions:
+  contents: read
+jobs:
+  detached-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 detached checkpoint and whole-ledger rollback tests
+        run: |
+          python3 -m py_compile tools/sapphon_236_detached_checkpoint.py tools/test_sapphon_236_detached_checkpoint.py
+          PYTHONPATH=tools python3 tools/test_sapphon_236_detached_checkpoint.py
+      - name: Retain two competing local outcomes against signed checkpoint
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_236_detached_checkpoint import checkpoint
+          from sapphon_235_local_highwater import append,read_rows
+          from sapphon_236_detached_checkpoint import assess
+          import tempfile
+          with tempfile.TemporaryDirectory() as d:
+              a=Path(d)/"original"
+              b=Path(d)/"fork"
+              for file in (a,b):append(file,"1"*64,"alpha",0)
+              append(a,"2"*64,"alpha",1)
+              append(b,"3"*64,"alpha",1)
+              full=read_rows(a)
+              cp,anchor,_=checkpoint(full)
+              cases={"rollback":assess(full[:1],cp,anchor),
+                     "fork":assess(read_rows(b),cp,anchor),
+                     "match":assess(full,cp,anchor)}
+              assert cases["rollback"]["relation"]=="LOCAL_WHOLE_LEDGER_ROLLBACK_DETECTED"
+              assert cases["fork"]["relation"]=="DIVERGENT_HISTORY_DETECTED"
+              assert cases["match"]["relation"]=="CHECKPOINT_BYTES_MATCH"
+              for name,result in cases.items():
+                  assert result["recovery_authorized"] is False
+                  assert result["independently_authenticated_witnesses"]==0
+                  Path("qualification-evidence/236-"+name+"-HOLD.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+              print("SAPPHON_236_SIGNED_DETACHED_CHECKPOINT_LOCAL_ROLLBACK_DETECTED__HOLD")
+          PY
+      - name: Archive source-owned checkpoint comparison reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-236-local-checkpoint-comparison-hold
+          path: qualification-evidence/236-*.json
+          retention-days: 30
+          if-no-files-found: error
