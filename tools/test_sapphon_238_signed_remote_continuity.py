@@ -13,7 +13,7 @@ def fixtures():
 def manifest():
     return json.loads((ROOT/"sapphon-238-remote-manifest.json").read_text())
 def mock_fetch(url):
-    name=url.rsplit("/",1)[-1]
+    name=url.rsplit("/",1)[-1].split("?",1)[0]
     raw=(ROOT/name).read_bytes()
     return {"status":200,"bytes":raw}
 
