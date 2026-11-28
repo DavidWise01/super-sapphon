@@ -1,0 +1,53 @@
+name: SAPPHON-243 Remote Signed History Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_243_remote_challenge_transport.py'
+      - 'tools/test_sapphon_243_remote_challenge_transport.py'
+      - '.github/workflows/sapphon-243-remote-challenge.yml'
+      - 'docs/sapphon/phase-xx/243/**'
+permissions:
+  contents: read
+jobs:
+  signed-remote-challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute 16 bounded POST challenge and signed-readback cases
+        run: |
+          python3 -m py_compile tools/sapphon_243_remote_challenge_transport.py tools/test_sapphon_243_remote_challenge_transport.py
+          PYTHONPATH=tools python3 tools/test_sapphon_243_remote_challenge_transport.py
+      - name: Archive BOTH full Ed25519 signed fork readbacks (mock transport)
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from sapphon_243_remote_challenge_transport import assess
+          from test_sapphon_243_remote_challenge_transport import fixtures,responder
+          candidates,bundle,anchor,endpoints,keys=fixtures()
+          report=assess(candidates,bundle,anchor,endpoints,responder(candidates,keys),["1"*64,"2"*64])
+          assert report["signed_remote_readbacks_locally_qualified"]==2,report["blockers"]
+          assert len(report["signed_forks_retained"])==1
+          assert len(report["original_complete_signed_histories_retained"])==2
+          assert report["independently_authenticated_witnesses"]==0
+          assert "INDEPENDENT_REMOTE_OPERATOR_IDENTITY_UNVERIFIED" in report["blockers"]
+          assert report["reconciliation"]=="NO_WINNER_SELECTED"
+          assert report["recovery_authorized"] is False and report["lock_cleared"] is False
+          Path("qualification-evidence/243-mocked-signed-readback-HOLD.json").write_text(
+               json.dumps(report,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_243_SIGNED_HISTORY_CHALLENGE_MOCKED__NO_EXTERNAL_CUSTODY__HOLD")
+          PY
+      - name: Archive source-owned fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-243-mocked-signed-readback-hold
+          path: qualification-evidence/243-*.json
+          retention-days: 30
+          if-no-files-found: warn
