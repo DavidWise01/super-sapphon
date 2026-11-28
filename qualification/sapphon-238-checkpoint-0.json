@@ -1,0 +1,13 @@
+{
+  "payload": {
+    "schema": "sapphon-236-detached-highwater-v1",
+    "custodian_id": "synthetic-owned-checkpoint",
+    "ledger_rows": 0,
+    "ledger_highwater_sha256": null,
+    "checkpoint_sequence": 0,
+    "previous_checkpoint_sha256": null,
+    "retention_reference": "synthetic-238-fixture-0"
+  },
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAK9BRo/ePQjSBvLZM3EFqZN9gohAPDRNFoq0WIPmngGM=\n-----END PUBLIC KEY-----\n",
+  "signature_base64": "rn+KvkajB7NT+3nlib/yLytQZdqJyLWbc7bG+0H0pwbdVxFetzjJttEtV1mcShoVmc5FPr9lRsEYA/mvnWFcAg=="
+}
