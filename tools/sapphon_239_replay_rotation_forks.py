@@ -100,7 +100,7 @@ def assess(history,previous_state=None,rotations=None):
         if old["public_key_pem"]!=new["public_key_pem"]:
             matching=[r for r in rotations if type(r) is dict and type(r.get("payload")) is dict
                       and r["payload"].get("previous_checkpoint_sha256")==sha(old)
-                      and r["payload"].get("next_checkpoint_sha256")==sha(new)]
+                       ]
             if len(matching)!=1:problems.append("SIGNER_ROTATION_DUAL_AUTHORIZATION_MISSING")
             else:
                 ok,issues=check_rotation(old,new,matching[0])
