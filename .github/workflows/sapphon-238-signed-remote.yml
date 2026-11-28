@@ -1,0 +1,51 @@
+name: SAPPHON-238 Signed Remote Checkpoint Continuity HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_238_signed_remote_continuity.py'
+      - 'tools/test_sapphon_238_signed_remote_continuity.py'
+      - 'qualification/sapphon-238-*'
+      - '.github/workflows/sapphon-238-signed-remote.yml'
+      - 'docs/sapphon/phase-xx/238/**'
+permissions:
+  contents: read
+jobs:
+  signed-remote-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 14 signed remote continuity regressions
+        run: |
+          python3 -m py_compile tools/sapphon_238_signed_remote_continuity.py tools/test_sapphon_238_signed_remote_continuity.py
+          PYTHONPATH=tools python3 tools/test_sapphon_238_signed_remote_continuity.py
+      - name: Fetch actual pinned source-owned signed checkpoint bytes
+        run: |
+          mkdir -p qualification-evidence
+          python3 tools/sapphon_238_signed_remote_continuity.py \
+            --manifest qualification/sapphon-238-remote-manifest.json \
+            --out qualification-evidence/238-real-remote-signed-checkpoints-HOLD.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("qualification-evidence/238-real-remote-signed-checkpoints-HOLD.json").read_text())
+          assert r["observed_remote_bytes"]==2,r["blockers"]
+          assert r["signed_checkpoint_count"]==2,r["blockers"]
+          assert [o["relation"] for o in r["sessions"]]==["SIGNED_CHECKPOINT_CONTINUITY_OBSERVED"]*2,r["sessions"]
+          assert len(r["declared_ancestry_roots"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_238_TWO_SIGNED_REMOTE_CHECKPOINTS_ONE_ANCESTRY__HOLD")
+          PY
+      - name: Archive source-owned signed remote evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-238-source-owned-remote-signed-chain
+          path: qualification-evidence/238-*.json
+          retention-days: 30
+          if-no-files-found: warn
