@@ -1,0 +1,18 @@
+[
+  {
+    "id": "branch-alpha",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/0a4b233fe6188eff944c2fe97799a51ad7628c33/qualification/sapphon-241-alpha.json",
+    "expected_byte_sha256": "b647f664e2622e7f5a0319e280a88e72ab5bc6dbc80abdab957fc0317a471199",
+    "expected_branch_sha256": "631fcc83403d7e134bd209e1ab0bb942bdc8496a052389c003da9b66dd27e8e3",
+    "ancestry_root": "DavidWise01/super-sapphon",
+    "session_id": "source-owned-session-alpha"
+  },
+  {
+    "id": "branch-beta",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/0a4b233fe6188eff944c2fe97799a51ad7628c33/qualification/sapphon-241-beta.json",
+    "expected_byte_sha256": "a5e766b6634c8a56bb62382428a186d2d7bc27b6b85ab5d4bf5f54abb8461893",
+    "expected_branch_sha256": "f3376eaa89f0e1d386dc361792bdc526ee6ce9a17d9a311a9f6314f478ed3670",
+    "ancestry_root": "DavidWise01/super-sapphon",
+    "session_id": "source-owned-session-beta"
+  }
+]
