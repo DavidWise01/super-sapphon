@@ -1,0 +1,56 @@
+name: SAPPHON-240 Cross-Machine Custody Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_239_replay_rotation_forks.py'
+      - 'tools/test_sapphon_239_replay_rotation_forks.py'
+      - 'tools/sapphon_240_cross_machine_challenge.py'
+      - 'tools/test_sapphon_240_cross_machine_challenge.py'
+      - '.github/workflows/sapphon-240-cross-machine.yml'
+      - 'docs/sapphon/phase-xx/240/**'
+permissions:
+  contents: read
+jobs:
+  qualified-cross-machine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Requalify repaired SAPPHON-239 rotation regression
+        run: |
+          python3 -m py_compile tools/sapphon_239_replay_rotation_forks.py
+          PYTHONPATH=tools python3 tools/test_sapphon_239_replay_rotation_forks.py
+      - name: Run 16 cross-machine witness and custody tests
+        run: |
+          python3 -m py_compile tools/sapphon_240_cross_machine_challenge.py tools/test_sapphon_240_cross_machine_challenge.py
+          PYTHONPATH=tools python3 tools/test_sapphon_240_cross_machine_challenge.py
+      - name: Retain three synthetic locally signed host-response records
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_240_cross_machine_challenge import batch
+          from sapphon_240_cross_machine_challenge import assess
+          requests,responses,pins=batch()
+          report=assess(requests,responses,pins)
+          assert report["locally_signed_responses"]==3
+          assert report["independently_authenticated_witnesses"]==0
+          assert "TRUST_ANCHORS_NOT_INDEPENDENTLY_PROVISIONED" in report["blockers"]
+          assert "FULL_FORK_REMOTE_READBACK_UNVERIFIED" in report["blockers"]
+          assert not report["recovery_authorized"] and not report["lock_cleared"]
+          Path("qualification-evidence/240-three-source-owned-hosts-HOLD.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_240_THREE_SOURCE_OWNED_HOST_CLAIMS__NOT_INDEPENDENT_CUSTODY__HOLD")
+          PY
+      - name: Archive observation-only challenge qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-240-cross-machine-hold
+          path: qualification-evidence/240-*.json
+          retention-days: 30
+          if-no-files-found: warn
