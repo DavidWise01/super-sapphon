@@ -1,0 +1,16 @@
+[
+  {
+    "id": "synthetic-session-0",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/9af7b26167c3ba681733d80595118cf8380be7e3/qualification/sapphon-238-checkpoint-0.json",
+    "expected_byte_sha256": "3a64f58975b64c79c30a8ac5f4944c68653e521c6f049a8f04b5897b0c19990d",
+    "public_key_sha256": "dc12270677a35106ea0357f14f0cb909c156c838563d3265b18d08312260a15a",
+    "ancestry_root": "DavidWise01/super-sapphon"
+  },
+  {
+    "id": "synthetic-session-1",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/9af7b26167c3ba681733d80595118cf8380be7e3/qualification/sapphon-238-checkpoint-1.json",
+    "expected_byte_sha256": "f969e8eec6904434817dea7e8601e823ebaab7cda075849a47bda9c8d5872ffc",
+    "public_key_sha256": "dc12270677a35106ea0357f14f0cb909c156c838563d3265b18d08312260a15a",
+    "ancestry_root": "DavidWise01/super-sapphon"
+  }
+]
