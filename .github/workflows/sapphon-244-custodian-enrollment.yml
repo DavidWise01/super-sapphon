@@ -1,0 +1,57 @@
+name: SAPPHON-244 Custodian Enrollment Restart HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_243_remote_challenge_transport.py'
+      - 'tools/test_sapphon_243_remote_challenge_transport.py'
+      - 'tools/sapphon_244_custodian_enrollment.py'
+      - 'tools/test_sapphon_244_custodian_enrollment.py'
+      - '.github/workflows/sapphon-244-custodian-enrollment.yml'
+      - 'docs/sapphon/phase-xx/244/**'
+permissions:
+  contents: read
+jobs:
+  enrollment-restart-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Requalify corrected SAPPHON-243 predecessor
+        run: |
+          python3 -m py_compile tools/sapphon_243_remote_challenge_transport.py tools/test_sapphon_243_remote_challenge_transport.py
+          PYTHONPATH=tools python3 tools/test_sapphon_243_remote_challenge_transport.py
+      - name: Execute 16 custodian enrollment and claimed restart cases
+        run: |
+          python3 -m py_compile tools/sapphon_244_custodian_enrollment.py tools/test_sapphon_244_custodian_enrollment.py
+          PYTHONPATH=tools python3 tools/test_sapphon_244_custodian_enrollment.py
+      - name: Record source-owned three-operator claim evidence
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_244_custodian_enrollment import fixture
+          from sapphon_244_custodian_enrollment import assess
+          enrollments,observations,pins,_=fixture()
+          result=assess(enrollments,observations,pins)
+          assert result["locally_valid_signatures"]==6,result["blockers"]
+          assert result["independently_authenticated_witnesses"]==0
+          assert "TRUST_ROOT_INDEPENDENT_PROVISIONING_UNVERIFIED" in result["blockers"]
+          assert "RESTART_ACTUAL_MACHINE_LIVENESS_UNVERIFIED" in result["blockers"]
+          assert not result["recovery_authorized"] and not result["lock_cleared"]
+          Path("qualification-evidence/244-source-owned-enrollment-HOLD.json").write_text(
+              json.dumps(result,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_244_THREE_MOCK_CUSTODIAN_CLAIMS_SIX_SIGNATURES_ZERO_EXTERNAL_WITNESSES_HOLD")
+          PY
+      - name: Archive local enrollment and restart qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-244-source-owned-enrollment-hold
+          path: qualification-evidence/244-*.json
+          retention-days: 30
+          if-no-files-found: warn
