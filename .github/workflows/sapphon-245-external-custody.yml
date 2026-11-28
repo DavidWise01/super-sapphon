@@ -1,0 +1,51 @@
+name: SAPPHON-245 External Anchor Restart Claims HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_245_external_custody.py'
+      - 'tools/test_sapphon_245_external_custody.py'
+      - '.github/workflows/sapphon-245-external-custody.yml'
+      - 'docs/sapphon/phase-xx/245/**'
+permissions:
+  contents: read
+jobs:
+  enrollment-provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify 16 enrollment and cross-restart receipt cases
+        run: |
+          python3 -m py_compile tools/sapphon_245_external_custody.py tools/test_sapphon_245_external_custody.py
+          PYTHONPATH=tools python3 tools/test_sapphon_245_external_custody.py
+      - name: Preserve signed mock receipt qualification with recovery HOLD
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from sapphon_245_external_custody import assess
+          from test_sapphon_245_external_custody import fixture
+          enrollments,receipts,anchors=fixture()
+          report=assess(enrollments,receipts,anchors)
+          assert report['locally_valid_signatures']==6,report['blockers']
+          assert report['independently_authenticated_witnesses']==0
+          assert 'ANCHOR_PROVENANCE_INDEPENDENCE_UNVERIFIED' in report['blockers']
+          assert 'ACTUAL_CUSTODIAN_RESTART_UNVERIFIED' in report['blockers']
+          assert not report['recovery_authorized'] and not report['lock_cleared']
+          Path('qualification-evidence/245-mocked-custody-claims-HOLD.json').write_text(
+              json.dumps(report,sort_keys=True,indent=2)+'\n')
+          print('SAPPHON_245_SIX_SIGNED_CLAIMS_ZERO_EXTERNAL_WITNESSES__HOLD')
+          PY
+      - name: Archive mock custody proof (not independent witness evidence)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-245-source-owned-custody-claims
+          path: qualification-evidence/245-*.json
+          retention-days: 30
+          if-no-files-found: warn
