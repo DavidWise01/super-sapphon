@@ -1,0 +1,10 @@
+[package]
+name = "sapphon-283-fenced-writer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[[bin]]
+name = "sapphon-283"
+path = "src/main.rs"
+[profile.release]
+panic = "abort"
