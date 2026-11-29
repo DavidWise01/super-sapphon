@@ -1,0 +1,58 @@
+name: SAPPHON-247 Signed Escrow Fork Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_247_signed_escrow_parity.py'
+      - 'tools/test_sapphon_247_signed_escrow_parity.py'
+      - '.github/workflows/sapphon-247-escrow.yml'
+      - 'docs/sapphon/phase-xx/247/**'
+permissions:
+  contents: read
+jobs:
+  escrow-claim-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 adversarial signed escrow and rollback regressions
+        run: |
+          python3 -m py_compile tools/sapphon_247_signed_escrow_parity.py tools/test_sapphon_247_signed_escrow_parity.py
+          PYTHONPATH=tools python3 tools/test_sapphon_247_signed_escrow_parity.py
+      - name: Independently acquire source-owned fork bytes, compare mock signed escrow
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          import sapphon_247_signed_escrow_parity as escrow
+          from test_sapphon_247_signed_escrow_parity import make_receipt,manifest,state_at
+          m=manifest()
+          key=Ed25519PrivateKey.generate()
+          nonce="a"*64
+          receipt=make_receipt(m,0,key,nonce)
+          pin=escrow.hashlib.sha256(receipt["public_key_pem"].encode()).hexdigest()
+          local=state_at(0)
+          result=escrow.assess(m,receipt,pin,nonce,local)
+          assert result["escrow_signature_valid"]
+          assert result["fork_bytes_verified"]==2
+          assert result["independently_authenticated_witnesses"]==0
+          assert not result["recovery_authorized"] and not result["lock_cleared"]
+          assert result["reconciliation"]=="NO_WINNER_SELECTED"
+          assert len(result["remote_fork_observation"]["forks_retained"])==1
+          Path("qualification-evidence/247-source-owned-escrow-parity-HOLD.json").write_text(
+               json.dumps(result,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_247_SIGNED_MOCK_ESCROW_REMOTE_FORK_PARITY__HOLD")
+          PY
+      - name: Retain source-owned escrow evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-247-signed-escrow-hold
+          path: qualification-evidence/247-*.json
+          retention-days: 30
+          if-no-files-found: warn
