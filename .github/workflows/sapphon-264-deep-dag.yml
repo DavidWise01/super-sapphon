@@ -1,0 +1,63 @@
+name: SAPPHON-264 Deep DAG Mutation Conservation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_264_deep_dag_mutation.py'
+      - 'tools/test_sapphon_264_deep_dag_mutation.py'
+      - '.github/workflows/sapphon-264-deep-dag.yml'
+      - 'docs/sapphon/phase-xx/264/**'
+permissions:
+  contents: read
+jobs:
+  deep-dag-forensic-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute 16 deep DAG, replay, cycle and order-invariance tests
+        run: |
+          python3 -m py_compile tools/sapphon_264_deep_dag_mutation.py tools/test_sapphon_264_deep_dag_mutation.py
+          PYTHONPATH=tools python3 tools/test_sapphon_264_deep_dag_mutation.py
+      - name: Qualify deep G-to-A cycle rejection and preserve full fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_264_deep_dag_mutation as gate
+          from test_sapphon_264_deep_dag_mutation import fixture,EDGES,ORIGIN,E,F,G
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,rotations,attacks,nonce=fixture()
+          r=gate.assess(stages,rotations,attacks,nonce,manifest(),ORIGIN,EDGES)
+          required={"DEEP_ANCESTRY_CYCLE_INJECTION","EXISTING_EDGE_REPLAY",
+                    "RENAMED_OR_UNOBSERVED_ENDPOINT","HISTORICAL_SIGNED_EQUIVOCATION"}
+          assert required.issubset(r["faults"]),r["faults"]
+          assert set(r["qualified_multi_parent_graph"][G])=={E,F}
+          assert len(r["all_original_signed_equivocations"])==1
+          assert all(x["inherits_origin_conflict"] for x in r["transitive_taint"].values())
+          assert not any(x["promoted_to_qualified_graph"] for x in r["all_attack_declarations_retained"])
+          digest=r["order_independent_graph_state_sha256"]
+          assert gate.assess(stages,list(reversed(rotations)),attacks,nonce,manifest(),ORIGIN,EDGES)["order_independent_graph_state_sha256"]==digest
+          for stage in r["full_predecessor_evidence"]["all_stage_evidence"]:
+              f=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert f["complete_branches_verified"]==2,r["faults"]
+              assert len(f["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/264-deep-dag-mutation-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_264_DEEP_DAG_CYCLE_REPLAY_RENAME_ORDER_INVARIANT_TWO_FORKS_HOLD")
+          PY
+      - name: Archive source-owned deep DAG forensic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-264-deep-dag-mutation-hold
+          path: qualification-evidence/264-*.json
+          retention-days: 30
+          if-no-files-found: warn
