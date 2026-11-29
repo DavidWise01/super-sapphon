@@ -86,8 +86,8 @@ def assess(snapshot,common,branches,successor,links,inventory,witnesses,
     elif high<old_counter:faults.append("CLAIMED_RETAINED_HIGHWATER_BEHIND_OBSERVED")
     if type(retained_highwater.get("claimed_tick")) is not int or retained_highwater["claimed_tick"]<0:
         faults.append("UNTRUSTED_CLOCK_SCHEMA_INVALID")
-    if temporal_claims and type(temporal_claims[-1]) is dict and
-       retained_highwater.get("last_challenge_sha256")!=digest(temporal_claims[-1]):
+    if (temporal_claims and type(temporal_claims[-1]) is dict and
+        retained_highwater.get("last_challenge_sha256")!=digest(temporal_claims[-1])):
         faults.append("RETAINED_LATEST_CHALLENGE_MISMATCH")
     restarts=[];prior_seq=old_counter
     for i,e in enumerate(restart_events):
