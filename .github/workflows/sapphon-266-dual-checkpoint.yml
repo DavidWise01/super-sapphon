@@ -1,0 +1,62 @@
+name: SAPPHON-266 Dual Signed Graph Checkpoint Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_266_dual_graph_checkpoint_rollback.py'
+      - 'tools/test_sapphon_266_dual_graph_checkpoint_rollback.py'
+      - '.github/workflows/sapphon-266-dual-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/266/**'
+permissions:
+  contents: read
+jobs:
+  dual-checkpoint-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 signed continuity and rollback regression tests
+        run: |
+          python3 -m py_compile tools/sapphon_266_dual_graph_checkpoint_rollback.py tools/test_sapphon_266_dual_graph_checkpoint_rollback.py
+          PYTHONPATH=tools python3 tools/test_sapphon_266_dual_graph_checkpoint_rollback.py
+      - name: Validate old and later checkpoints, signed continuity, complete fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_266_dual_graph_checkpoint_rollback as gate
+          from test_sapphon_266_dual_graph_checkpoint_rollback import fixture,ORIGIN,EDGES,E,F,G
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,old,new,link,oldpin,newpin,nonce,_,_,stages,rotations,attacks=fixture()
+          r=gate.assess(snap,old,new,link,oldpin,newpin,nonce,
+                        stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          assert r["checkpoint_continuity_qualified_source_owned_only"],r["faults"]
+          assert r["dual_rollback_exposed_relative_to_later_retained_checkpoint"],r["faults"]
+          assert r["old_epoch"]==7 and r["new_epoch"]==9
+          assert set(tuple(x) for x in r["missing_edges_between_signed_checkpoints"])=={(E,G),(F,G)}
+          assert "SIGNED_CHECKPOINT_HISTORIC_CONFLICT_GAP" in r["faults"]
+          assert "SIGNED_CHECKPOINT_RECEIPT_GAP" in r["faults"]
+          evidence=r["whole_previous_qualification"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]
+          for stage in evidence:
+              forks=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert forks["complete_branches_verified"]==2,r["faults"]
+              assert len(forks["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/266-dual-signed-graph-checkpoint-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_266_DOUBLE_ROLLBACK_EPOCH7_VS9_SIGNED_GRAPH_CONTINUITY_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive source-owned double-rollback evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-266-dual-checkpoint-hold
+          path: qualification-evidence/266-*.json
+          retention-days: 30
+          if-no-files-found: warn
