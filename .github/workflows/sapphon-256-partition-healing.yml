@@ -1,0 +1,56 @@
+name: SAPPHON-256 Partition Healing Convergence HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_256_partition_healing.py'
+      - 'tools/test_sapphon_256_partition_healing.py'
+      - '.github/workflows/sapphon-256-partition-healing.yml'
+      - 'docs/sapphon/phase-xx/256/**'
+permissions:
+  contents: read
+jobs:
+  healing-convergence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 deterministic partition healing regressions
+        run: |
+          python3 -m py_compile tools/sapphon_256_partition_healing.py tools/test_sapphon_256_partition_healing.py
+          PYTHONPATH=tools python3 tools/test_sapphon_256_partition_healing.py
+      - name: Run hosted source-owned healing scenario with full remote fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_256_partition_healing import fixture
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_256_partition_healing as gate
+          stages,nonce,_=fixture()
+          report=gate.assess(stages,nonce,manifest())
+          assert len(report['append_only_signed_claim_history'])==3,report['faults']
+          assert 'UNHEALED_PARTITIONS_REMAIN' not in report['faults']
+          for stage in report['stage_evidence']:
+              observation=stage['source_audit']['complete_remote_fork_readback']
+              assert observation['complete_branches_verified']==2,report['faults']
+              assert len(observation['forks_retained'])==1
+          assert report['independently_authenticated_witnesses']==0
+          assert report['reconciliation']=='NO_WINNER_SELECTED'
+          assert not report['recovery_authorized'] and not report['lock_cleared']
+          Path('qualification-evidence/256-source-owned-partition-healing-HOLD.json').write_text(
+              json.dumps(report,sort_keys=True,indent=2)+'\n')
+          print('SAPPHON_256_PARTITION_HEALING_SIGNED_CLAIMS__BOTH_FORKS_HELD__RECOVERY_HOLD')
+          PY
+      - name: Archive complete qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-256-source-owned-healing-hold
+          path: qualification-evidence/256-*.json
+          retention-days: 30
+          if-no-files-found: warn
