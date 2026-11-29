@@ -1,7 +1,7 @@
 //! SAPPHON-284: source-owned one-transaction intent, acknowledgement and HOLD.
 //! Intent and attempt markers are synchronized before invoking native 283;
 //! failures are never retried or automatically repaired. Not external custody.
-use std::{env,fs::{self,File,OpenOptions},io::{Read,Write},os::fd::AsRawFd,path::Path,process::{self,Command,Stdio}};
+use std::{env,fs::{File,OpenOptions},io::{Read,Write},os::fd::AsRawFd,path::Path,process::{self,Command,Stdio}};
 unsafe extern "C"{fn flock(fd:i32, operation:i32)->i32;}
 const EX:i32=2;const UN:i32=8;
 fn hex64(s:&str)->bool{s.len()==64&&s.bytes().all(|b|b.is_ascii_hexdigit()&&!b.is_ascii_uppercase())}
@@ -94,7 +94,7 @@ fn compare(dir:&Path,intent:&Intent)->Result<&'static str,String>{
         return Ok("MATCHING_SUCCESSOR_APPENDED");
     }
  }
- Err("CONFLICTING_OR_EXTRA_LEDGER_ROWS")
+ Err("CONFLICTING_OR_EXTRA_LEDGER_ROWS".into())
 }
 fn apply(dir:&Path,binary:&Path)->Result<String,String>{
  let _lock=Lock::acquire(dir)?;
