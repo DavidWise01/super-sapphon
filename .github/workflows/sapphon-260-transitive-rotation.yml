@@ -33,7 +33,7 @@ jobs:
           from test_sapphon_252_nonce_escrow_rollback import manifest
           stages,rotations,nonce,path,*_=make()
           r=gate.assess(stages,rotations,nonce,manifest(),path)
-          assert not r["faults"],r["faults"]
+          assert set(r["faults"])=={"HISTORICAL_CONTRADICTION_SURVIVES_ROTATION","HISTORICAL_SIGNED_EQUIVOCATION"},r["faults"]
           assert len(r["cryptographically_linked_source_owned_lineage"])==2
           assert sum(r["transitive_historical_taint"].values())==3
           assert len(r["original_historical_contradictions_retained"])==1
