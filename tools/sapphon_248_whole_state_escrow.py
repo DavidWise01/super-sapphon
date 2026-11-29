@@ -45,7 +45,7 @@ def assess(manifest,local_snapshot,remote_receipt,remote_key_pin,nonce,
             faults.append("WHOLE_STATE_ROLLBACK_DETECTED_FROM_REMOTE_ESCROW")
         if old["escrow_sequence"]==new["escrow_sequence"] and sha(local_receipt)!=sha(remote_receipt):
             faults.append("SAME_SEQUENCE_ESCROW_FORK_PRESERVED")
-        if old["public_key_pem"]!=remote_receipt["public_key_pem"]:
+        if local_receipt["public_key_pem"]!=remote_receipt["public_key_pem"]:
             faults.append("ESCROW_TRUST_KEY_CHANGED")
         if old["escrow_sequence"]==new["escrow_sequence"] and sha(local_receipt)==sha(remote_receipt):
             # Merely identical receipts prove no independent acquisition.
