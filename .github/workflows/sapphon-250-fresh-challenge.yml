@@ -1,0 +1,52 @@
+name: SAPPHON-250 Fresh Escrow Challenge & Key Ancestry HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_250_fresh_escrow_challenge.py'
+      - 'tools/test_sapphon_250_fresh_escrow_challenge.py'
+      - '.github/workflows/sapphon-250-fresh-challenge.yml'
+      - 'docs/sapphon/phase-xx/250/**'
+permissions:
+  contents: read
+jobs:
+  freshness-ancestry-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 signed nonce, receipt and ancestry adversarial cases
+        run: |
+          python3 -m py_compile tools/sapphon_250_fresh_escrow_challenge.py tools/test_sapphon_250_fresh_escrow_challenge.py
+          PYTHONPATH=tools python3 tools/test_sapphon_250_fresh_escrow_challenge.py
+      - name: Retain synthetic same-owner three-custodian negative control
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from sapphon_250_fresh_escrow_challenge import assess
+          from test_sapphon_250_fresh_escrow_challenge import fixture
+          challenges,responses,keys=fixture(shared=True)
+          result=assess(challenges,responses,keys)
+          assert result['locally_valid_signatures']==3,result['protocol_faults']
+          assert 'ONE_SIGNER_MULTIPLE_CUSTODIAN_LABELS' in result['blockers']
+          assert 'ONE_ANCESTRY_MULTIPLE_CUSTODIAN_LABELS' in result['blockers']
+          assert result['independently_authenticated_witnesses']==0
+          assert result['reconciliation']=='NO_WINNER_SELECTED'
+          assert not result['recovery_authorized'] and not result['lock_cleared']
+          Path('qualification-evidence/250-same-source-fresh-challenge-HOLD.json').write_text(
+            json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print('SAPPHON_250_THREE_SIGNED_CHALLENGES_ONE_KEY_ONE_ANCESTRY_ZERO_WITNESSES_HOLD')
+          PY
+      - name: Preserve source-owned challenge test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-250-fresh-challenge-source-owned-hold
+          path: qualification-evidence/250-*.json
+          retention-days: 30
+          if-no-files-found: warn
