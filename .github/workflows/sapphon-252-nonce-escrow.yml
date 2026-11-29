@@ -1,0 +1,52 @@
+name: SAPPHON-252 Whole Nonce Ledger Escrow HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_252_nonce_escrow_rollback.py'
+      - 'tools/test_sapphon_252_nonce_escrow_rollback.py'
+      - '.github/workflows/sapphon-252-nonce-escrow.yml'
+      - 'docs/sapphon/phase-xx/252/**'
+permissions:
+  contents: read
+jobs:
+  rollback-vs-source-owned-escrow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 synthetic whole-ledger and signed escrow regressions
+        run: |
+          python3 -m py_compile tools/sapphon_252_nonce_escrow_rollback.py tools/test_sapphon_252_nonce_escrow_rollback.py
+          PYTHONPATH=tools python3 tools/test_sapphon_252_nonce_escrow_rollback.py
+      - name: Archive whole-ledger rollback against retained source-owned signed receipt
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_252_nonce_escrow_rollback as gate
+          from test_sapphon_252_nonce_escrow_rollback import prepare,manifest
+          local,retained,receipt,pin,nonce,_=prepare()
+          output=gate.assess(local,retained,receipt,pin,nonce,manifest())
+          assert output["whole_ledger_rollback_observed"],output["faults"]
+          assert output["signature_valid"],output["faults"]
+          assert output["fork_observation"]["complete_branches_verified"]==2,output["faults"]
+          assert len(output["fork_observation"]["forks_retained"])==1
+          assert output["independently_authenticated_witnesses"]==0
+          assert not output["recovery_authorized"] and not output["lock_cleared"]
+          Path("qualification-evidence/252-source-owned-whole-ledger-rollback-HOLD.json").write_text(
+              json.dumps(output,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_252_ROLLBACK_EXPOSED_RELATIVE_TO_SOURCE_OWNED_ESCROW__NO_EXTERNAL_CUSTODY__HOLD")
+          PY
+      - name: Preserve evidence (not independently authenticated custody)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-252-source-owned-nonce-highwater-hold
+          path: qualification-evidence/252-*.json
+          retention-days: 30
+          if-no-files-found: warn
