@@ -1,0 +1,65 @@
+name: SAPPHON-284 Native Commit Intent Quarantine HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-284/**'
+      - 'tools/test_sapphon_284_intent_quarantine.py'
+      - '.github/workflows/sapphon-284-intent-quarantine.yml'
+      - 'docs/sapphon/phase-xx/284/**'
+permissions:
+  contents: read
+jobs:
+  native-intent-postwrite-quarantine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test offline Rust 283 and 284
+        run: |
+          cargo test --manifest-path rust/sapphon-283/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-284/Cargo.toml --locked --offline
+      - name: Build native Rust mutation, inode guard, and intent engine
+        run: |
+          for n in 280 282 283 284; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Execute real child abort before/after writer, immutable intent, postwrite inode swap quarantine
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_284_intent_quarantine.py rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/284-intent-quarantine-HOLD.json
+      - name: Requalify SAPPHON-283 integrated inode-fenced mutation and writer races
+        run: |
+          python3 tools/test_sapphon_283_integrated_writer.py rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 rust/sapphon-280/target/release/sapphon-280 qualification-evidence/284-predecessor-283-HOLD.json
+      - name: Preserve both original source-owned competing complete historical fork readbacks
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          from test_sapphon_274_temporal_nonce_restart import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_274_temporal_nonce_restart as gate
+          (snap,common,branches,latest,links,inventory,witnesses,enrollments,
+           rounds,pin,expected,claims,events,high,nonce,stages,rotations,attacks,_)=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+             enrollments,rounds,pin,expected,claims,events,high,nonce,stages,
+             rotations,attacks,manifest(),ORIGIN,EDGES)
+          old=r["complete_predecessor_signed_replay_and_fork_evidence"]["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(old["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in old["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              read=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert read["complete_branches_verified"]==2
+              assert len(read["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_284_COMPLETE_TWO_SOURCE_OWNED_FORK_HISTORIES_HOLD")
+          PY
+      - name: Archive full native intent attempt and historical source-owned forensics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-284-native-crash-intent-quarantine-hold
+          path: qualification-evidence/284-*.json
+          retention-days: 30
+          if-no-files-found: warn
