@@ -1,0 +1,44 @@
+name: SAPPHON-286 Read-Only Multi-Slot Evidence HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-286/**'
+      - 'tools/test_sapphon_286_multislot.py'
+      - '.github/workflows/sapphon-286-multislot.yml'
+      - 'docs/sapphon/phase-xx/286/**'
+permissions:
+  contents: read
+jobs:
+  native-multislot-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test native 285 and 286 offline
+        run: |
+          cargo test --manifest-path rust/sapphon-285/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-286/Cargo.toml --locked --offline
+      - name: Build Linux native 282 through 286 offline
+        run: |
+          for n in 282 283 284 285 286; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Execute native read-only competing witness and highwater cases
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_286_multislot.py rust/sapphon-286/target/release/sapphon-286 rust/sapphon-285/target/release/sapphon-285 rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/286-multislot-HOLD.json
+      - name: Requalify 285 recovery audit on actual 284 crash records
+        run: |
+          python3 tools/test_sapphon_285_reconciliation.py rust/sapphon-285/target/release/sapphon-285 rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/286-predecessor-285-HOLD.json
+      - name: Retain nonadmitted source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-286-readonly-multislot-hold
+          path: qualification-evidence/286-*.json
+          retention-days: 30
+          if-no-files-found: warn
