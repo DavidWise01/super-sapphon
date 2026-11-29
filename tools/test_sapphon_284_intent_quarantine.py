@@ -77,8 +77,9 @@ with tempfile.TemporaryDirectory(prefix="sapphon284-") as temp:
     run(B284,"inspect",post,B283,diagnostic="UNCERTAIN_APPENDED_ROW_NO_ACK_QUARANTINE_HOLD")
     # An adversarially altered intent remains visible and rejected.
     tamper=state(root,"intent-substitution");prepared(tamper)
-    p=tamper/"transaction.intent";p.write_text(p.read_text().replace(B,C,1))
-    run(B284,"apply",tamper,B283,success=False,diagnostic="ATTEMPT_PARENT_ALREADY_ADVANCED" if False else "INTENT_ANCESTOR_KEY_MISMATCH")
+    p=tamper/"transaction.intent";before=p.read_text();fields=before.strip().split("|");fields[-1]="f"*64
+    p.write_text("|".join(fields)+"\\n")
+    run(B284,"apply",tamper,B283,success=False,diagnostic="INTENT_ANCESTOR_NOT_PRESENT")
     # Previous expression may match unrelated bytes; independently assert
     # the forged target was not appended.
     run(B283,"audit",tamper,diagnostic="SOURCE_OWNED_KEY_LEDGER_1_RECORDS_VALID_HOLD")
