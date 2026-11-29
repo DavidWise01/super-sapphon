@@ -30,12 +30,13 @@ with tempfile.TemporaryDirectory(prefix="sapphon294-") as temp:
  run("openssl","genpkey","-algorithm","ED25519","-out",signer)
  run("openssl","pkey","-in",signer,"-pubout","-out",public)
  archive=root/"archive";archive.mkdir()
- def signed(label,custodian,nonce,whichkey=signer,whichpub=public):
+ def signed(label,custodian,nonce,whichkey=signer,whichpub=public,whichanchor=None):
+  actual_anchor=whichanchor or witness_anchor
   e=root/(label+".enroll");e.write_text(run(B292,"enroll",custodian,whichpub,"stdout").stdout)
   receipt=root/(label+".receipt");sig=root/(label+".sig")
-  receipt.write_text(run(B291,"receipt",witness_anchor,custodian,nonce,"stdout").stdout)
+  receipt.write_text(run(B291,"receipt",actual_anchor,custodian,nonce,"stdout").stdout)
   run("openssl","pkeyutl","-sign","-rawin","-inkey",whichkey,"-in",receipt,"-out",sig)
-  return (e,custodian,whichpub,receipt,sig,witness_anchor,nonce)
+  return (e,custodian,whichpub,receipt,sig,actual_anchor,nonce)
  def append(claim,success=True):
   return run(B294,"append",archive,B292,B291,*claim,success=success)
  def saved(label):
@@ -51,7 +52,14 @@ with tempfile.TemporaryDirectory(prefix="sapphon294-") as temp:
  assert "DUPLICATE_EXACT_RECEIPT_HOLD" in append(first,False).stderr
  second=signed("second","custodianB",n1)
  assert "CROSS_CUSTODIAN_NONCE_REUSE_RETAINED_HOLD" in append(second).stdout
- third=signed("third","custodianA",n1)
+ # A later valid witness highwater changes the anchor while the custody nonce is reused.
+ witness_ch=root/"witness-next.challenge";witness_sig=root/"witness-next.sig"
+ witness_ch.write_text(run(B288,"challenge",bundle,"observerA","0"*63+"1").stdout)
+ run("openssl","pkeyutl","-sign","-rawin","-inkey",wkey,"-in",witness_ch,"-out",witness_sig)
+ run(B289,"accept",registry,"observerA","0"*63+"1",bundle,witness_ch,witness_sig,wpub,B288)
+ changed_anchor=root/"witness-next.anchor"
+ changed_anchor.write_text(run(B290,"capture",registry,"observerA",wpub,B289,"stdout").stdout)
+ third=signed("third","custodianA",n1,whichanchor=changed_anchor)
  assert "SAME_CUSTODIAN_NONCE_EQUIVOCATION_RETAINED_HOLD" in append(third).stdout
  fourth=signed("fourth","custodianA",n2)
  assert "SOURCE_OWNED_ACCEPTED_HOLD" in append(fourth).stdout
