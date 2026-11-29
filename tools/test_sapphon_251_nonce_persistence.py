@@ -29,7 +29,7 @@ def fixture(n=3,sequence=7,nonce_offset=0):
     return requests,responses,keys,pins,signing
 
 def second_round(first,offset=50,sequence=8):
-    requests,responses,keys,pins,signing=copy.deepcopy(first)
+    requests,responses,keys,pins=copy.deepcopy(first[:4])\n    signing=first[4]
     for i,c in enumerate(requests):
         nonce=format(offset+i+1,"064x")
         c["nonce"]=nonce;c["minimum_sequence"]=sequence
@@ -75,7 +75,7 @@ class Tests(unittest.TestCase):
         pins=dict(self.first[3]);pins["custodian-0"]="0"*64
         self.assertIn("OUT_OF_BAND_PIN_CONFLICT",self.run_assess(pins=pins)["faults"])
     def test_tampered_signature(self):
-        damaged=copy.deepcopy(self.first)
+        damaged=(*copy.deepcopy(self.first[:4]),self.first[4])
         damaged[1][0]["signature_base64"]=base64.b64encode(bytes(64)).decode()
         self.assertIn("CHALLENGE_RESPONSE_SIGNATURE_INVALID",self.run_assess(damaged)["faults"])
     def test_rewritten_ledger_row_detected(self):
