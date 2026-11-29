@@ -1,0 +1,9 @@
+[package]
+name = "sapphon-278-detached"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-278"
+path = "src/main.rs"
