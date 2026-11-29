@@ -1,0 +1,58 @@
+name: SAPPHON-260 Transitive Rotation Ancestry HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_260_transitive_rotation.py'
+      - 'tools/test_sapphon_260_transitive_rotation.py'
+      - '.github/workflows/sapphon-260-transitive-rotation.yml'
+      - 'docs/sapphon/phase-xx/260/**'
+permissions:
+  contents: read
+jobs:
+  transitive-ancestry-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 A-B-C source-owned rotation ancestry and fork tests
+        run: |
+          python3 -m py_compile tools/sapphon_260_transitive_rotation.py tools/test_sapphon_260_transitive_rotation.py
+          PYTHONPATH=tools python3 tools/test_sapphon_260_transitive_rotation.py
+      - name: Validate chained signatures and preserve complete historical conflict and remote fork bodies
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_260_transitive_rotation as gate
+          from test_sapphon_260_transitive_rotation import make
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,rotations,nonce,path,*_=make()
+          r=gate.assess(stages,rotations,nonce,manifest(),path)
+          assert not r["faults"],r["faults"]
+          assert len(r["cryptographically_linked_source_owned_lineage"])==2
+          assert sum(r["transitive_historical_taint"].values())==3
+          assert len(r["original_historical_contradictions_retained"])==1
+          for stage in r["predecessor_assessment_retained"]["all_stage_evidence"]:
+              f=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert f["complete_branches_verified"]==2,r["faults"]
+              assert len(f["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/260-transitive-ancestry-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_260_A_B_C_SIGNED_ROTATIONS_ALL_THREE_TAINTED_TWO_FORKS_HOLD")
+          PY
+      - name: Preserve source-owned rotation and ancestry qualification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-260-transitive-rotation-hold
+          path: qualification-evidence/260-*.json
+          retention-days: 30
+          if-no-files-found: warn
