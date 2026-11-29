@@ -1,0 +1,17 @@
+{
+  "payload": {
+    "challenge_nonce": "0000000000000000000000000000000000000000000000000000000000000002",
+    "checkpoint_state_sha256": "f41f2a5d85c828fe4e042ecb505102e9226f57138b55512c1df2373f23c7b198",
+    "custodian_id": "source-owned-negative-control-249",
+    "escrow_sequence": 1,
+    "fork_digests": {
+      "branch-alpha": "b647f664e2622e7f5a0319e280a88e72ab5bc6dbc80abdab957fc0317a471199",
+      "branch-beta": "a5e766b6634c8a56bb62382428a186d2d7bc27b6b85ab5d4bf5f54abb8461893"
+    },
+    "previous_escrow_sha256": "4539f9d78be7a3a5af8e07fa49cc27470a8d2d5cb8456f7bf0fffdaececc4882",
+    "retention_reference": "git-owner-controlled-fixture-not-independent",
+    "schema": "sapphon-247-signed-fork-escrow-v1"
+  },
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAIMD/CyfRXqcDwmdG5Xgf3rBSHIkwvBfusgO66CumDhY=\n-----END PUBLIC KEY-----\n",
+  "signature_base64": "JRt58lOAQ4FAXqasBqSNJsAtWaDP/teGKOHNundmC6gBK2x1UHyu48VG8bhGuwyHYoCQFYogBSeVctaJOgv3Bg=="
+}
