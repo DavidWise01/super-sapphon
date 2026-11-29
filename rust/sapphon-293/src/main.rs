@@ -20,8 +20,8 @@ fn parse(raw:&[u8])->Result<BTreeMap<String,String>,String>{
  if !safe(&map["custodian"])||["enrollment_sha256","challenge","anchor_head"].iter().any(|k|!hex64(&map[*k]))||map.len()!=11{return Err("UPSTREAM_FIELD_FORMAT_HOLD".into());}
  Ok(map)
 }
-fn verify(binary:&Path,args:&[String])->Result<BTreeMap<String,String>,String>{
- let out=Command::new(binary).arg("verify").args(args).output().map_err(|_|"RUST292_UNAVAILABLE_HOLD")?;
+fn verify(binary:&Path,verifier291:&Path,args:&[String])->Result<BTreeMap<String,String>,String>{
+ let out=Command::new(binary).arg("verify").args(args).arg(verifier291).output().map_err(|_|"RUST292_UNAVAILABLE_HOLD")?;
  if !out.status.success(){return Err("SOURCE_OWNED_RECEIPT_REJECTED_HOLD".into());}
  let m=parse(&out.stdout)?;
  if m["custodian"]!=args[1]||m["challenge"]!=args[6]{return Err("UPSTREAM_ARGUMENT_MISMATCH_HOLD".into());}
@@ -37,9 +37,9 @@ fn classify(a:&BTreeMap<String,String>,b:&BTreeMap<String,String>)->(&'static st
  (if contradiction{"CONTRADICTORY_SOURCE_OWNED_HOLD"}else{"SOURCE_OWNED_CONSISTENCY_ONLY_HOLD"},reasons)
 }
 fn operate(a:&[String])->Result<String,String>{
- if a.len()!=17||a[1]!="compare"{return Err("USAGE compare <rust292> <enrollA> <custA> <pubA> <receiptA> <sigA> <anchorA> <nonceA> <enrollB> <custB> <pubB> <receiptB> <sigB> <anchorB> <nonceB>".into());}
- let bin=Path::new(&a[2]);
- let x=verify(bin,&a[3..10])?;let y=verify(bin,&a[10..17])?;
+ if a.len()!=18||a[1]!="compare"{return Err("USAGE compare <rust292> <rust291> <enrollA> <custA> <pubA> <receiptA> <sigA> <anchorA> <nonceA> <enrollB> <custB> <pubB> <receiptB> <sigB> <anchorB> <nonceB>".into());}
+ let bin=Path::new(&a[2]);let verifier291=Path::new(&a[3]);
+ let x=verify(bin,verifier291,&a[4..11])?;let y=verify(bin,verifier291,&a[11..18])?;
  let (class,reasons)=classify(&x,&y);
  let reason=if reasons.is_empty(){"NONE".into()}else{reasons.join(",")};
  Ok(format!("SAPPHON293|1|classification={class}|reasons={reason}|custodian_a={}|custodian_b={}|enrollment_a_sha256={}|enrollment_b_sha256={}|challenge_a={}|challenge_b={}|anchor_a_head={}|anchor_b_head={}|source_owned_claims=2|both_retained=true|global_replay_register=NOT_ESTABLISHED|independent_authentication=UNVERIFIED|independent_witnesses=0|admission=DENY|winner=NONE|recovery_authorized=false|lock_cleared=false|decision=HOLD|watermark=.dlw",x["custodian"],y["custodian"],x["enrollment_sha256"],y["enrollment_sha256"],x["challenge"],y["challenge"],x["anchor_head"],y["anchor_head"]))
