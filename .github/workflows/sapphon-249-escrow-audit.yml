@@ -1,0 +1,68 @@
+name: SAPPHON-249 Remote Escrow Three-Ancestry Audit HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_249_escrow_ancestry_audit.py'
+      - 'tools/test_sapphon_249_escrow_ancestry_audit.py'
+      - 'qualification/sapphon-249-*'
+      - '.github/workflows/sapphon-249-escrow-audit.yml'
+      - 'docs/sapphon/phase-xx/249/**'
+permissions:
+  contents: read
+jobs:
+  escrow-ancestry-negative-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 escrow provenance, stale replay and rollback regressions
+        run: |
+          python3 -m py_compile tools/sapphon_249_escrow_ancestry_audit.py tools/test_sapphon_249_escrow_ancestry_audit.py
+          PYTHONPATH=tools python3 tools/test_sapphon_249_escrow_ancestry_audit.py
+      - name: Prepare source-owned restored snapshot negative control
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_249_escrow_ancestry_audit import snapshot
+          Path('qualification-evidence/249-local-restored-snapshot.json').write_text(
+               json.dumps(snapshot(),sort_keys=True,indent=2)+'\n')
+          PY
+      - name: Live HTTPS acquisition of three owner-origin escrow URLs and two full forks
+        run: |
+          python3 tools/sapphon_249_escrow_ancestry_audit.py \
+            --targets qualification/sapphon-249-escrow-targets.json \
+            --snapshot qualification-evidence/249-local-restored-snapshot.json \
+            --fork-manifest qualification/sapphon-241-remote-manifest.json \
+            --out qualification-evidence/249-three-ancestry-source-owned-HOLD.json
+      - name: Prove duplicate URLs do not create independent custodians
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('qualification-evidence/249-three-ancestry-source-owned-HOLD.json').read_text())
+          assert r['verified_receipts']==3,r['faults']
+          assert len(r['declared_ancestry_groups'])==1
+          assert len(r['signer_fingerprint_groups'])==1
+          assert 'DUPLICATE_RECEIPT_ACROSS_ENDPOINTS' in r['faults']
+          assert 'WHOLE_SNAPSHOT_BEHIND_REMOTE_ESCROW' in r['faults']
+          assert r['whole_state_comparison']['whole_snapshot_rollback_observed']
+          assert r['whole_state_comparison']['full_fork_readback']['complete_branches_verified']==2
+          assert r['independently_authenticated_witnesses']==0
+          assert r['reconciliation']=='NO_WINNER_SELECTED'
+          assert not r['recovery_authorized'] and not r['lock_cleared']
+          print('SAPPHON_249_THREE_HTTPS_URLS_ONE_OWNED_ANCESTRY_REPLAY_AND_ROLLBACK_EXPOSED__HOLD')
+          PY
+      - name: Retain complete owner-origin escrow and fork evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-249-escrow-source-owned-negative-control
+          path: qualification-evidence/249-*.json
+          retention-days: 30
+          if-no-files-found: warn
