@@ -1,0 +1,71 @@
+name: SAPPHON-253 Total Snapshot Restoration Escrow HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_253_total_snapshot_audit.py'
+      - 'tools/test_sapphon_253_total_snapshot_audit.py'
+      - '.github/workflows/sapphon-253-total-snapshot.yml'
+      - 'docs/sapphon/phase-xx/253/**'
+permissions:
+  contents: read
+jobs:
+  total-snapshot-retention:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute 16 total-snapshot, signature and fork-parity regressions
+        run: |
+          python3 -m py_compile tools/sapphon_253_total_snapshot_audit.py tools/test_sapphon_253_total_snapshot_audit.py
+          PYTHONPATH=tools python3 tools/test_sapphon_253_total_snapshot_audit.py
+      - name: Compare full restored snapshot against newer source-owned escrow
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_253_total_snapshot_audit import fixture
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snapshot,retained,escrow,pin,nonce,key=fixture()
+          files={"snapshot":snapshot,"retained":retained,"escrow":escrow,"manifest":manifest()}
+          for name,value in files.items():
+              Path(f"qualification-evidence/253-{name}.json").write_text(
+                  json.dumps(value,sort_keys=True,indent=2)+"\n")
+          Path("qualification-evidence/253-pin.txt").write_text(pin)
+          Path("qualification-evidence/253-nonce.txt").write_text(nonce)
+          PY
+          python3 tools/sapphon_253_total_snapshot_audit.py \
+            --snapshot qualification-evidence/253-snapshot.json \
+            --retained-ledger qualification-evidence/253-retained.json \
+            --retained-escrow qualification-evidence/253-escrow.json \
+            --key-pin "$(cat qualification-evidence/253-pin.txt)" \
+            --nonce "$(cat qualification-evidence/253-nonce.txt)" \
+            --manifest qualification-evidence/253-manifest.json \
+            --out qualification-evidence/253-total-restore-HOLD.json
+      - name: Confirm detected rollback, complete forks and zero witness promotion
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("qualification-evidence/253-total-restore-HOLD.json").read_text())
+          assert r["whole_snapshot_rollback_exposed"],r["faults"]
+          forks=r["predecessor_qualification"]["fork_observation"]
+          assert forks["complete_branches_verified"]==2,r["faults"]
+          assert len(forks["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_253_TOTAL_SOURCE_OWNED_SNAPSHOT_ROLLBACK_EXPOSED__BOTH_FORKS_PRESERVED__HOLD")
+          PY
+      - name: Archive source-owned snapshot and complete retained evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-253-total-snapshot-source-owned-hold
+          path: qualification-evidence/253-*.json
+          retention-days: 30
+          if-no-files-found: warn
