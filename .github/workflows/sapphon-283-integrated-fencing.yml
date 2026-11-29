@@ -1,0 +1,64 @@
+name: SAPPHON-283 Integrated Inode Fencing HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-283/**'
+      - 'tools/test_sapphon_283_integrated_writer.py'
+      - '.github/workflows/sapphon-283-integrated-fencing.yml'
+      - 'docs/sapphon/phase-xx/283/**'
+permissions:
+  contents: read
+jobs:
+  native-integrated-inode-writer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test native Rust 280, 282 and 283 offline
+        run: |
+          for n in 280 282 283; do cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline; done
+      - name: Build actual native Rust writers and inode guard
+        run: |
+          for n in 280 282 283; do cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release; done
+      - name: Attack actual mutation at admission, held lock, prewrite and postwrite stages
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_283_integrated_writer.py rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 rust/sapphon-280/target/release/sapphon-280 qualification-evidence/283-integrated-writer-HOLD.json
+      - name: Requalify SAPPHON-282 split-brain demonstration
+        run: |
+          cargo build --manifest-path rust/sapphon-281/Cargo.toml --locked --offline --release
+          ulimit -c 0
+          python3 tools/test_sapphon_282_inode_fencing.py rust/sapphon-282/target/release/sapphon-282 rust/sapphon-281/target/release/sapphon-281 rust/sapphon-280/target/release/sapphon-280 qualification-evidence/283-predecessor-282-HOLD.json
+      - name: Preserve two complete source-owned historical synthetic fork bodies
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          from test_sapphon_274_temporal_nonce_restart import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_274_temporal_nonce_restart as gate
+          (snap,common,branches,latest,links,inventory,witnesses,enrollments,
+           rounds,pin,expected,claims,events,high,nonce,stages,rotations,attacks,_)=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+             enrollments,rounds,pin,expected,claims,events,high,nonce,stages,
+             rotations,attacks,manifest(),ORIGIN,EDGES)
+          parent=r["complete_predecessor_signed_replay_and_fork_evidence"]["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(parent["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in parent["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              e=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert e["complete_branches_verified"]==2
+              assert len(e["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_283_BOTH_SOURCE_OWNED_FORK_BODIES_HOLD")
+          PY
+      - name: Archive native inode replacement and historical fork evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-283-integrated-inode-fencing-hold
+          path: qualification-evidence/283-*.json
+          retention-days: 30
+          if-no-files-found: warn
