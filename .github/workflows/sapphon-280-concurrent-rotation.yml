@@ -1,0 +1,63 @@
+name: SAPPHON-280 Native Concurrent Key Rotation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-280/**'
+      - 'tools/test_sapphon_280_concurrent_rotation.py'
+      - '.github/workflows/sapphon-280-concurrent-rotation.yml'
+      - 'docs/sapphon/phase-xx/280/**'
+permissions:
+  contents: read
+jobs:
+  native-atomic-key-rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust offline unit tests for phases 279 and 280
+        run: |
+          cargo test --manifest-path rust/sapphon-279/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-280/Cargo.toml --locked --offline
+      - name: Build real native Rust concurrency harness
+        run: cargo build --manifest-path rust/sapphon-280/Cargo.toml --locked --offline --release
+      - name: Run twelve competing two-process races and three abort/restart modes
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_280_concurrent_rotation.py rust/sapphon-280/target/release/sapphon-280 qualification-evidence/280-atomic-rotation-HOLD.json
+      - name: Preserve SAPPHON-279 historical revocation receipts
+        run: |
+          cargo build --manifest-path rust/sapphon-279/Cargo.toml --locked --offline --release
+          python3 tools/test_sapphon_279_key_rotation.py rust/sapphon-279/target/release/sapphon-279 qualification-evidence/280-predecessor-279-HOLD.json
+      - name: Preserve complete source-owned historical fork evidence
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          from test_sapphon_274_temporal_nonce_restart import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_274_temporal_nonce_restart as gate
+          (snap,common,branches,latest,links,inventory,witnesses,enrollments,
+           rounds,pin,expected,claims,events,high,nonce,stages,rotations,attacks,_)=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+             enrollments,rounds,pin,expected,claims,events,high,nonce,stages,
+             rotations,attacks,manifest(),ORIGIN,EDGES)
+          parent=r["complete_predecessor_signed_replay_and_fork_evidence"]["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(parent["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in parent["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              record=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert record["complete_branches_verified"]==2
+              assert len(record["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_280_TWO_COMPLETE_HISTORICAL_SOURCE_OWNED_FORKS_RETAINED_HOLD")
+          PY
+      - name: Archive OS locking, process crash and fork forensic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-280-native-two-process-rotation-hold
+          path: qualification-evidence/280-*.json
+          retention-days: 30
+          if-no-files-found: warn
