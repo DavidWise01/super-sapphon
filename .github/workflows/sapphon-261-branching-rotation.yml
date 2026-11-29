@@ -1,0 +1,62 @@
+name: SAPPHON-261 Branching Rotation Custody HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_261_branching_rotation.py'
+      - 'tools/test_sapphon_261_branching_rotation.py'
+      - '.github/workflows/sapphon-261-branching-rotation.yml'
+      - 'docs/sapphon/phase-xx/261/**'
+permissions:
+  contents: read
+jobs:
+  branching-rotation-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 signed competing successor tests
+        run: |
+          python3 -m py_compile tools/sapphon_261_branching_rotation.py tools/test_sapphon_261_branching_rotation.py
+          PYTHONPATH=tools python3 tools/test_sapphon_261_branching_rotation.py
+      - name: Retain both signed successor paths and all competing fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_261_branching_rotation as gate
+          from test_sapphon_261_branching_rotation import make,ORIGIN,B,C
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,rotations,nonce,*_=make()
+          r=gate.assess(stages,rotations,nonce,manifest(),ORIGIN)
+          required={"HISTORICAL_SIGNED_EQUIVOCATION",
+                    "HISTORICAL_CONTRADICTION_SURVIVES_ROTATION",
+                    "COMPETING_ROTATION_SUCCESSORS_PRESERVED",
+                    "COMPETING_SIGNED_SUCCESSOR_STATES"}
+          assert required.issubset(set(r["faults"])),r["faults"]
+          assert set(r["competing_successor_receipts_retained"])=={B,C}
+          assert all(v["inherits_ancestral_equivocation"] for v in r["competing_successor_receipts_retained"].values())
+          assert len(r["inherited_historical_equivocation"])==1
+          for stage in r["original_qualification_retained"]["all_stage_evidence"]:
+              f=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert f["complete_branches_verified"]==2,r["faults"]
+              assert len(f["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/261-branching-rotation-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_261_A_TO_B_AND_C_SIGNED_COMPETING_PATHS_BOTH_INHERIT_CONFLICT_BOTH_FORKS_HOLD")
+          PY
+      - name: Preserve source-owned branching provenance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-261-branching-rotation-hold
+          path: qualification-evidence/261-*.json
+          retention-days: 30
+          if-no-files-found: warn
