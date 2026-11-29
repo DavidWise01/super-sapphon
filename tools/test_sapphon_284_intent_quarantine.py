@@ -78,7 +78,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon284-") as temp:
     # An adversarially altered intent remains visible and rejected.
     tamper=state(root,"intent-substitution");prepared(tamper)
     p=tamper/"transaction.intent";before=p.read_text();fields=before.strip().split("|");fields[-1]="f"*64
-    p.write_text("|".join(fields)+"\\n")
+    p.write_text("|".join(fields)+"\n")
     run(B284,"apply",tamper,B283,success=False,diagnostic="INTENT_ANCESTOR_NOT_PRESENT")
     # Previous expression may match unrelated bytes; independently assert
     # the forged target was not appended.
