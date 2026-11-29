@@ -1,0 +1,67 @@
+name: SAPPHON-267 Three Checkpoint Missing Epoch HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_267_three_checkpoint_chain.py'
+      - 'tools/test_sapphon_267_three_checkpoint_chain.py'
+      - '.github/workflows/sapphon-267-three-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/267/**'
+permissions:
+  contents: read
+jobs:
+  three-checkpoint-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 three-epoch signed continuity tests
+        run: |
+          python3 -m py_compile tools/sapphon_267_three_checkpoint_chain.py tools/test_sapphon_267_three_checkpoint_chain.py
+          PYTHONPATH=tools python3 tools/test_sapphon_267_three_checkpoint_chain.py
+      - name: Confirm full 7 to 9 to 11 chain, then detect missing epoch 9 with full fork readback
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import copy,json
+          from pathlib import Path
+          import sapphon_267_three_checkpoint_chain as gate
+          from test_sapphon_267_three_checkpoint_chain import fixture,EPOCHS,ORIGIN,EDGES,E,F,G
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,checkpoints,links,nonce,_,_,_,stages,rotations,attacks=fixture()
+          full=gate.assess(snap,checkpoints,links,EPOCHS,nonce,
+                           stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          assert full["complete_source_owned_checkpoint_chain_qualified"],full["faults"]
+          assert full["observed_valid_continuity_edges"]==[[7,9],[9,11]]
+          missing=copy.deepcopy(checkpoints)
+          missing.pop(1)
+          r=gate.assess(snap,missing,links,EPOCHS,nonce,stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          assert r["intermediate_checkpoint_missing"],r["faults"]
+          assert "INTERMEDIATE_CHECKPOINT_RETENTION_LOST" in r["faults"]
+          assert not r["complete_source_owned_checkpoint_chain_qualified"]
+          assert len([x for x in r["all_supplied_signed_checkpoints"] if x["signature_qualified"]])==2
+          assert set(tuple(x) for x in r["missing_historical_graph_edges"])=={(E,G),(F,G)}
+          assert len(r["missing_historical_conflicts"])==1
+          assert G in r["missing_signed_receipts"]
+          for stage in r["full_latest_checkpoint_graph_comparison"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              fork=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert fork["complete_branches_verified"]==2,r["faults"]
+              assert len(fork["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/267-three-checkpoint-missing-epoch-HOLD.json").write_text(
+              json.dumps({"full":full,"missing_middle":r},indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_267_7_9_11_SIGNED_CHAIN_AND_MISSING_EPOCH_DETECTED_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive source-owned chain continuity and missing-retention evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-267-three-checkpoint-hold
+          path: qualification-evidence/267-*.json
+          retention-days: 30
+          if-no-files-found: warn
