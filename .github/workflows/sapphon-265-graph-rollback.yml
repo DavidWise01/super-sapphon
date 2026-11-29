@@ -1,0 +1,60 @@
+name: SAPPHON-265 Signed Graph Snapshot Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_265_graph_snapshot_rollback.py'
+      - 'tools/test_sapphon_265_graph_snapshot_rollback.py'
+      - '.github/workflows/sapphon-265-graph-rollback.yml'
+      - 'docs/sapphon/phase-xx/265/**'
+permissions:
+  contents: read
+jobs:
+  signed-graph-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute 16 signed checkpoint and full graph restoration regressions
+        run: |
+          python3 -m py_compile tools/sapphon_265_graph_snapshot_rollback.py tools/test_sapphon_265_graph_snapshot_rollback.py
+          PYTHONPATH=tools python3 tools/test_sapphon_265_graph_snapshot_rollback.py
+      - name: Hosted negative-control signed highwater and full competing fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_265_graph_snapshot_rollback as gate
+          from test_sapphon_265_graph_snapshot_rollback import fixture,ORIGIN,EDGES,E,F,G
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snapshot,env,pin,nonce,_,stages,rotations,attacks=fixture()
+          r=gate.assess(snapshot,env,pin,nonce,stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          assert r["retained_checkpoint_qualified_relative_to_source_owned_evidence"],r["faults"]
+          assert r["whole_graph_rollback_exposed_relative_to_retained_checkpoint"],r["faults"]
+          assert set(tuple(e) for e in r["missing_signed_graph_edges"])=={(E,G),(F,G)}
+          assert len(r["missing_historical_conflicts"])==1
+          assert G in r["missing_or_substituted_receipt_claims"]
+          evidence=r["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]
+          for stage in evidence:
+              fork=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert fork["complete_branches_verified"]==2,r["faults"]
+              assert len(fork["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/265-graph-snapshot-rollback-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_265_TWO_GRAPH_EDGES_HISTORICAL_CONFLICT_RECEIPT_ROLLBACK_DETECTED_SOURCE_OWNED_HOLD")
+          PY
+      - name: Archive source-owned signed checkpoint and full historical evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-265-source-owned-graph-rollback-hold
+          path: qualification-evidence/265-*.json
+          retention-days: 30
+          if-no-files-found: warn
