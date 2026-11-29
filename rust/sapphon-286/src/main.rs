@@ -11,7 +11,7 @@ fn parse(label:&str,stdout:&[u8],exit_code:i32)->Result<Evidence,String>{
  let s=std::str::from_utf8(stdout).map_err(|_|"AUDITOR_NOT_UTF8")?;
  if s.len()>4096||s.lines().count()!=1{return Err("AUDITOR_OUTPUT_BOUND".into());}
  let line=s.trim_end_matches('\n');
- let mut fields=BTreeMap::new();
+ let mut fields:BTreeMap<String,String>=BTreeMap::new();
  let mut sections=line.split('|');
  if sections.next()!=Some("SAPPHON285")||sections.next()!=Some("1"){return Err("AUDITOR_SCHEMA".into());}
  for item in sections{
@@ -31,7 +31,7 @@ fn parse(label:&str,stdout:&[u8],exit_code:i32)->Result<Evidence,String>{
  if exit_code!=0&&exit_code!=2{return Err("AUDITOR_EXIT_UNEXPECTED".into());}
  Ok(Evidence{label:label.into(),fields,exit:exit_code})
 }
-fn observed(e:&Evidence,key:&str)->&str{e.fields.get(key).map(String::as_str).unwrap_or("MISSING")}
+fn observed<'a>(e:&'a Evidence,key:&str)->&'a str{e.fields.get(key).map(String::as_str).unwrap_or("MISSING")}
 fn evaluate(items:&[Evidence])->(&'static str,Vec<&'static str>){
  let distinct=|k:&str|items.iter().map(|e|observed(e,k)).collect::<BTreeSet<_>>().len();
  let mut reasons=vec![];
