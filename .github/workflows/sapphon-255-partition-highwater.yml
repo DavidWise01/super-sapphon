@@ -1,0 +1,69 @@
+name: SAPPHON-255 Partitioned Custody Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_255_partition_highwater.py'
+      - 'tools/test_sapphon_255_partition_highwater.py'
+      - '.github/workflows/sapphon-255-partition-highwater.yml'
+      - 'docs/sapphon/phase-xx/255/**'
+permissions:
+  contents: read
+jobs:
+  partition-highwater-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify 16 custody partition and signed highwater tests
+        run: |
+          python3 -m py_compile tools/sapphon_255_partition_highwater.py tools/test_sapphon_255_partition_highwater.py
+          PYTHONPATH=tools python3 tools/test_sapphon_255_partition_highwater.py
+      - name: Source-owned partition, contradiction, and stale-checkpoint fixture with live fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import base64,json
+          from pathlib import Path
+          import sapphon_255_partition_highwater as gate
+          from test_sapphon_255_partition_highwater import make_claims,clone_available,unavailable
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          observations,nonce,key=make_claims()
+          contradictory=clone_available(observations[0],key,"source-claim-conflict")
+          contradictory["receipt"]["payload"]["ledger_sha256"]="f"*64
+          contradictory["receipt"]["signature_base64"]=base64.b64encode(
+              key.sign(gate.canon(contradictory["receipt"]["payload"]))).decode()
+          stale=clone_available(observations[0],key,"source-claim-stale")
+          stale["receipt"]["payload"]["row_count"]=2
+          stale["advertised_sequence"]=2
+          stale["receipt"]["signature_base64"]=base64.b64encode(
+              key.sign(gate.canon(stale["receipt"]["payload"]))).decode()
+          observations.extend([contradictory,stale,
+              unavailable("source-partitioned","PARTITIONED"),
+              unavailable("source-delayed","DELAYED")])
+          report=gate.assess(observations,nonce,manifest())
+          required={"CONTRADICTORY_SIGNED_HIGHWATER","SIGNED_HIGHWATER_STALE",
+               "CUSTODIAN_PARTITIONED","CUSTODIAN_DELAYED",
+               "ONE_SIGNER_MULTIPLE_CLAIMED_CUSTODIANS",
+               "ONE_ANCESTRY_MULTIPLE_CLAIMED_CUSTODIANS"}
+          assert required.issubset(report["faults"]),report["faults"]
+          assert report["complete_remote_fork_readback"]["complete_branches_verified"]==2
+          assert len(report["complete_remote_fork_readback"]["forks_retained"])==1
+          assert report["independently_authenticated_witnesses"]==0
+          assert report["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not report["recovery_authorized"] and not report["lock_cleared"]
+          Path("qualification-evidence/255-partition-conflict-HOLD.json").write_text(
+              json.dumps(report,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_255_PARTITION_CONTRADICTION_STALE_ADVERTISEMENT__TWO_FORKS_HELD__ZERO_WITNESSES")
+          PY
+      - name: Preserve source-owned partition qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-255-source-owned-partition-HOLD
+          path: qualification-evidence/255-*.json
+          retention-days: 30
+          if-no-files-found: warn
