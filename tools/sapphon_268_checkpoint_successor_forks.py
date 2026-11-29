@@ -37,7 +37,7 @@ def assess(snapshot,common_checkpoints,successors,nonce,stages,rotations,attacks
     claims={}
     for index,entry in enumerate(successors):
         local=[];signature_ok=False;link_ok=False;claim=None;source=None
-        if type(entry) is not dict or set(entry)!={"checkpoint","parent_link","label"}:
+        if type(entry) is not dict or set(entry) not in ({"checkpoint","parent_link","label"},{"checkpoint","parent_link","label","common_link"}):
             local.append("SUCCESSOR_ENTRY_SCHEMA_INVALID")
         else:
             label=entry["label"];item=entry["checkpoint"];link=entry["parent_link"]
