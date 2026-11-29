@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon293-") as temp:
  cases=[]
  def compare(name,left,right,expected,reason):
   preserved=[digest_files(source),{str(p):hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in list(left[::1])[::1] if isinstance(p,pathlib.Path)}]
-  out=run(B293,"compare",B292,*left,*right).stdout
+  out=run(B293,"compare",B292,B291,*left,*right).stdout
   assert "classification="+expected in out,(name,out)
   assert reason in out,(name,out)
   assert "recovery_authorized=false" in out and "independent_witnesses=0" in out
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon293-") as temp:
  compare("divergent-signed-anchors",x,divergent,"CONTRADICTORY_SOURCE_OWNED_HOLD","SIGNED_ANCHOR_DIVERGENCE")
  bad=root/"forged.sig";bad.write_bytes(b"0"*64)
  altered=list(x);altered[4]=bad
- assert "SOURCE_OWNED_RECEIPT_REJECTED_HOLD" in run(B293,"compare",B292,*altered,*different,ok=False).stderr
+ assert "SOURCE_OWNED_RECEIPT_REJECTED_HOLD" in run(B293,"compare",B292,B291,*altered,*different,ok=False).stderr
  assert digest_files(source)==before and not (source/"transaction.ack").exists()
  evidence={"schema":"sapphon-293-cross-custodian-v1","cases":cases,
    "forged_signature_rejected":True,"source_state_unchanged":True,
