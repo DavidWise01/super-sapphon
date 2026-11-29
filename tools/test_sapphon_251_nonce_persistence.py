@@ -29,7 +29,8 @@ def fixture(n=3,sequence=7,nonce_offset=0):
     return requests,responses,keys,pins,signing
 
 def second_round(first,offset=50,sequence=8):
-    requests,responses,keys,pins=copy.deepcopy(first[:4])\n    signing=first[4]
+    requests,responses,keys,pins=copy.deepcopy(first[:4])
+    signing=first[4]
     for i,c in enumerate(requests):
         nonce=format(offset+i+1,"064x")
         c["nonce"]=nonce;c["minimum_sequence"]=sequence
