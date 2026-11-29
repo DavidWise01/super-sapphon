@@ -1,0 +1,58 @@
+name: SAPPHON-257 Re-entry Historical Equivocation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_257_reentry_equivocation.py'
+      - 'tools/test_sapphon_257_reentry_equivocation.py'
+      - '.github/workflows/sapphon-257-reentry-equivocation.yml'
+      - 'docs/sapphon/phase-xx/257/**'
+permissions:
+  contents: read
+jobs:
+  reentry-equivocation-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and execute 16 historical re-entry qualification tests
+        run: |
+          python3 -m py_compile tools/sapphon_257_reentry_equivocation.py tools/test_sapphon_257_reentry_equivocation.py
+          PYTHONPATH=tools python3 tools/test_sapphon_257_reentry_equivocation.py
+      - name: Source-owned stale re-entry and same-height contradiction with complete remote forks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_257_reentry_equivocation import fixture
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_257_reentry_equivocation as audit
+          stages,nonce,_=fixture()
+          r=audit.assess(stages,nonce,manifest())
+          assert len(r['append_only_observation_history'])==4,r['faults']
+          assert 'REENTERED_STALE_SIGNED_HIGHWATER' in r['faults'],r['faults']
+          assert 'HISTORICAL_SAME_HEIGHT_SIGNED_EQUIVOCATION' in r['faults'],r['faults']
+          assert r['conservative_highwater']['source-owner-negative-control']['row_count']==6
+          for stage in r['stages_retained']:
+              fork=stage['source_owned_signed_assessment']['complete_remote_fork_readback']
+              assert fork['complete_branches_verified']==2,r['faults']
+              assert len(fork['forks_retained'])==1,r['faults']
+          assert r['independently_authenticated_witnesses']==0
+          assert r['reconciliation']=='NO_WINNER_SELECTED'
+          assert not r['recovery_authorized'] and not r['lock_cleared']
+          Path('qualification-evidence/257-reentry-equivocation-HOLD.json').write_text(
+              json.dumps(r,indent=2,sort_keys=True)+'\n')
+          print('SAPPHON_257_PARTITION_REENTRY_STALE_AND_EQUIVOCATED__BOTH_FORKS_PRESERVED__HOLD')
+          PY
+      - name: Archive source-owned re-entry evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-257-reentry-equivocation-hold
+          path: qualification-evidence/257-*.json
+          retention-days: 30
+          if-no-files-found: warn
