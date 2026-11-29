@@ -1,0 +1,66 @@
+name: SAPPHON-273 Verifier Nonce Freshness Replay HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_273_nonce_freshness.py'
+      - 'tools/test_sapphon_273_nonce_freshness.py'
+      - '.github/workflows/sapphon-273-nonce-freshness.yml'
+      - 'docs/sapphon/phase-xx/273/**'
+permissions:
+  contents: read
+jobs:
+  nonce-replay-negative-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run sixteen signed verifier replay regressions
+        run: |
+          python3 -m py_compile tools/sapphon_273_nonce_freshness.py tools/test_sapphon_273_nonce_freshness.py
+          PYTHONPATH=tools python3 tools/test_sapphon_273_nonce_freshness.py
+      - name: Verify six source-owned signatures, old-response replay and complete fork retention
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_273_nonce_freshness as gate
+          from test_sapphon_273_nonce_freshness import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,common,branches,latest,links,inventory,witnesses,enrollments,rounds,pin,expected,nonce,stages,rotations,attacks,_,_=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+                 enrollments,rounds,pin,expected,nonce,stages,rotations,attacks,
+                 manifest(),ORIGIN,EDGES)
+          expected_faults={"REPLAYED_SIGNED_RESPONSE",
+                           "STALE_OR_WRONG_CHALLENGE_NONCE",
+                           "CLAIMED_BYTES_NOT_INDEPENDENTLY_READ_BACK",
+                           "INDEPENDENT_VERIFIER_NONCE_ORIGIN_UNVERIFIED"}
+          assert expected_faults.issubset(r["faults"]),r["faults"]
+          assert r["valid_source_owned_verifier_challenges"]==2
+          assert r["valid_source_owned_custodian_responses"]==6
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["independent_admission_gate"]=="DENY"
+          prior=r["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(prior["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in prior["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              forks=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert forks["complete_branches_verified"]==2
+              assert len(forks["forks_retained"])==1
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/273-nonce-replay-HOLD.json").write_text(
+              json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_273_SIX_VALID_SIGNATURES_STALE_NONCE_REPLAY_ZERO_INDEPENDENT_CUSTODY_HOLD")
+          PY
+      - name: Archive complete verifier challenge, replay and fork evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-273-verifier-nonce-replay-hold
+          path: qualification-evidence/273-*.json
+          retention-days: 30
+          if-no-files-found: warn
