@@ -1,0 +1,65 @@
+name: SAPPHON-270 Cross-fork False Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_270_crossfork_false_convergence.py'
+      - 'tools/test_sapphon_270_crossfork_false_convergence.py'
+      - '.github/workflows/sapphon-270-false-convergence.yml'
+      - 'docs/sapphon/phase-xx/270/**'
+permissions:
+  contents: read
+jobs:
+  cross-fork-convergence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run sixteen cross-fork false reconciliation regressions
+        run: |
+          python3 -m py_compile tools/sapphon_270_crossfork_false_convergence.py tools/test_sapphon_270_crossfork_false_convergence.py
+          PYTHONPATH=tools python3 tools/test_sapphon_270_crossfork_false_convergence.py
+      - name: Qualify two signed parent paths, permanent conflict, remote complete fork bodies
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_270_crossfork_false_convergence as gate
+          from test_sapphon_270_crossfork_false_convergence import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,common,branches,latest,links,inventory,nonce,stages,rotations,attacks,ah,bh,nh=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,nonce,
+                        stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          required={"HISTORICAL_SIGNED_EQUIVOCATION_SURVIVES_CONVERGENCE",
+                    "DUAL_SIGNATURES_NOT_RECONCILIATION_AUTHORITY",
+                    "SAME_EPOCH_SIGNED_GRAPH_EQUIVOCATION"}
+          assert required.issubset(r["faults"]),r["faults"]
+          assert set(r["signed_epoch11_receipt_archive"])=={ah,bh}
+          assert set(r["qualified_source_owned_parent_receipts"])=={ah,bh}
+          assert not r["omitted_historical_epoch11_receipts"]
+          assert r["source_owned_graph_comparison_at_epoch13"]["retained_checkpoint_qualified_relative_to_source_owned_evidence"]
+          assert len(r["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          evidence=r["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]
+          for stage in evidence:
+              f=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert f["complete_branches_verified"]==2,r["faults"]
+              assert len(f["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/270-false-convergence-HOLD.json").write_text(
+             json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_270_DUAL_EPOCH11_SIGNED_PARENTS_FALSE_EPOCH13_CONVERGENCE_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive all signed fork claims and readback evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-270-false-convergence-hold
+          path: qualification-evidence/270-*.json
+          retention-days: 30
+          if-no-files-found: warn
