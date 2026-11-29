@@ -52,8 +52,10 @@ with tempfile.TemporaryDirectory(prefix="sapphon279-") as tmp:
     (truncated/"key-ledger.log").write_bytes(content[:-1])
     invoke("audit",truncated,success=False,expected="TRUNCATED_KEY_LEDGER")
     tampered=root/"tampered";shutil.copytree(live,tampered)
-    content=bytearray((tampered/"key-ledger.log").read_bytes());content[27]^=1
-    (tampered/"key-ledger.log").write_bytes(content)
+    content=(tampered/"key-ledger.log").read_text()
+    original=content.splitlines()[0].split("|")[4]
+    altered=("0" if original[0]!="0" else "1")+original[1:]
+    (tampered/"key-ledger.log").write_text(content.replace(original,altered,1))
     invoke("audit",tampered,success=False,expected="LEDGER_ROW_SHA256_MISMATCH")
     fork=root/"fork";shutil.copytree(live,fork)
     content=(fork/"key-ledger.log").read_text()
