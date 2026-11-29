@@ -1,0 +1,53 @@
+name: SAPPHON-254 Dual Escrow Rollback and Custody Failure HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_254_dual_escrow_failure.py'
+      - 'tools/test_sapphon_254_dual_escrow_failure.py'
+      - '.github/workflows/sapphon-254-dual-escrow.yml'
+      - 'docs/sapphon/phase-xx/254/**'
+permissions:
+  contents: read
+jobs:
+  dual-rollback-failure-injection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and execute 16 custody failure-injection regressions
+        run: |
+          python3 -m py_compile tools/sapphon_254_dual_escrow_failure.py tools/test_sapphon_254_dual_escrow_failure.py
+          PYTHONPATH=tools python3 tools/test_sapphon_254_dual_escrow_failure.py
+      - name: Qualify source-owned double-rollback with live fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_253_total_snapshot_audit import fixture
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          from sapphon_254_dual_escrow_failure import assess
+          restored,retained,receipt,pin,nonce,key=fixture()
+          r=assess(restored,retained,[receipt],pin,nonce,manifest())
+          assert r['double_rollback_exposed'],r['faults']
+          assert r['full_fork_observation']['complete_branches_verified']==2,r['faults']
+          assert len(r['full_fork_observation']['forks_retained'])==1
+          assert r['independently_authenticated_witnesses']==0
+          assert r['reconciliation']=='NO_WINNER_SELECTED'
+          assert not r['recovery_authorized'] and not r['lock_cleared']
+          Path('qualification-evidence/254-double-rollback-and-forks-HOLD.json').write_text(
+              json.dumps(r,sort_keys=True,indent=2)+'\n')
+          print('SAPPHON_254_BOTH_LOCAL_SURFACES_RESTORED__NEWER_SOURCE_OWNED_HIGHWATER_EXPOSES_ROLLBACK__HOLD')
+          PY
+      - name: Retain source-owned custody failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-254-custody-failure-hold
+          path: qualification-evidence/254-*.json
+          retention-days: 30
+          if-no-files-found: warn
