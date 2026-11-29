@@ -70,6 +70,7 @@ fn append(dir:&Path,kind:&str,old:&str,new:&str,receipt:&str)->Result<String,Str
     if rows.len()>=MAX_ROWS{return Err("LEDGER_CAPACITY_HOLD".into());}
     let live=&rows.last().unwrap().new;
     if live!=old{return Err("ROTATION_OLD_KEY_NOT_ACTIVE".into());}
+    if rows.iter().any(|row|row.new==new){return Err("REUSED_OR_REVOKED_SIGNING_KEY".into());}
     (rows.len(),rows.last().unwrap().digest.clone())
  };
  if kind=="ENROLL"&&old!="-" {return Err("ENROLL_SCHEMA_INVALID".into());}
