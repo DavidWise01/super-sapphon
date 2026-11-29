@@ -1,0 +1,62 @@
+name: SAPPHON-275 Native Rust Crash Recovery HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-275/**'
+      - 'tools/test_sapphon_275_native_restart.py'
+      - '.github/workflows/sapphon-275-native-restart.yml'
+      - 'docs/sapphon/phase-xx/275/**'
+permissions:
+  contents: read
+jobs:
+  native-crash-restart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm native Rust installed
+        run: |
+          rustc --version
+          cargo --version
+      - name: Run eight pure Rust journal integrity regressions
+        run: cargo test --manifest-path rust/sapphon-275/Cargo.toml --locked --offline -- --nocapture
+      - name: Compile actual native persistence executable
+        run: cargo build --manifest-path rust/sapphon-275/Cargo.toml --locked --offline --release
+      - name: Execute separate-process restart, abort, truncated journal, rollback HOLD
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_275_native_restart.py rust/sapphon-275/target/release/sapphon-275 qualification-evidence/275-native-restart-HOLD.json
+      - name: Conserve earlier signed nonce evidence and both remote historical forks
+        run: |
+          PYTHONPATH=tools python3 tools/test_sapphon_274_temporal_nonce_restart.py
+          PYTHONPATH=tools python3 - <<'PY'
+          from test_sapphon_274_temporal_nonce_restart import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_274_temporal_nonce_restart as gate
+          (snap,common,branches,latest,links,inventory,witnesses,enrollments,
+           rounds,pin,expected,claims,events,high,nonce,stages,rotations,attacks,_)=fixture()
+          r=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+                enrollments,rounds,pin,expected,claims,events,high,nonce,stages,
+                rotations,attacks,manifest(),ORIGIN,EDGES)
+          p=r["complete_predecessor_signed_replay_and_fork_evidence"]["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(p["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in p["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              f=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert f["complete_branches_verified"]==2
+              assert len(f["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          print("SAPPHON_275_PRESERVED_274_SIGNED_CHALLENGE_AND_BOTH_COMPLETE_SYNTHETIC_FORKS_HOLD")
+          PY
+      - name: Archive native-process forensic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-275-rust-native-process-restart-hold
+          path: qualification-evidence/275-*.json
+          retention-days: 30
+          if-no-files-found: warn
