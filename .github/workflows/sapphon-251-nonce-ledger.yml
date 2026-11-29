@@ -1,0 +1,79 @@
+name: SAPPHON-251 Persistent Nonce Ledger Provenance HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_251_nonce_persistence.py'
+      - 'tools/test_sapphon_251_nonce_persistence.py'
+      - '.github/workflows/sapphon-251-nonce-ledger.yml'
+      - 'docs/sapphon/phase-xx/251/**'
+permissions:
+  contents: read
+jobs:
+  local-persistent-nonce-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 append-only nonce replay and independent pin tests
+        run: |
+          python3 -m py_compile tools/sapphon_251_nonce_persistence.py tools/test_sapphon_251_nonce_persistence.py
+          PYTHONPATH=tools python3 tools/test_sapphon_251_nonce_persistence.py
+      - name: Persist source-owned ledger across separate Python processes
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_251_nonce_persistence import fixture,second_round
+          first=fixture()
+          second=second_round(first)
+          for index,(requests,responses,keys,pins,_) in enumerate((first,second)):
+              for name,value in (("challenges",requests),("responses",responses),
+                                 ("keys",keys),("pins",pins)):
+                  Path(f"qualification-evidence/251-{index}-{name}.json").write_text(
+                      json.dumps(value,indent=2,sort_keys=True)+"\n")
+          PY
+          python3 tools/sapphon_251_nonce_persistence.py \
+            --challenges qualification-evidence/251-0-challenges.json \
+            --responses qualification-evidence/251-0-responses.json \
+            --keys qualification-evidence/251-0-keys.json \
+            --external-pins qualification-evidence/251-0-pins.json \
+            --out qualification-evidence/251-round-0-HOLD.json \
+            --next-ledger qualification-evidence/251-ledger-0.json
+          python3 tools/sapphon_251_nonce_persistence.py \
+            --challenges qualification-evidence/251-1-challenges.json \
+            --responses qualification-evidence/251-1-responses.json \
+            --keys qualification-evidence/251-1-keys.json \
+            --external-pins qualification-evidence/251-1-pins.json \
+            --ledger qualification-evidence/251-ledger-0.json \
+            --out qualification-evidence/251-round-1-HOLD.json \
+            --next-ledger qualification-evidence/251-ledger-1.json
+      - name: Verify linked nonces, six retained rows and recovery HOLD
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("qualification-evidence/251-round-0-HOLD.json").read_text())
+          b=json.loads(Path("qualification-evidence/251-round-1-HOLD.json").read_text())
+          assert a["local_append_qualified"],a["faults"]
+          assert b["local_append_qualified"],b["faults"]
+          assert len(a["proposed_ledger"]["rows"])==3
+          assert len(b["proposed_ledger"]["rows"])==6
+          assert b["original_ledger_retained"]==a["proposed_ledger"]
+          assert b["independently_authenticated_witnesses"]==0
+          assert b["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not b["recovery_authorized"] and not b["lock_cleared"]
+          print("SAPPHON_251_TWO_PROCESSES_SIX_LOCAL_NONCES_ZERO_INDEPENDENT_WITNESSES_HOLD")
+          PY
+      - name: Preserve source-owned nonce qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-251-source-owned-nonce-ledger-hold
+          path: qualification-evidence/251-*.json
+          retention-days: 30
+          if-no-files-found: warn
