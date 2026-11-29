@@ -1,0 +1,61 @@
+name: SAPPHON-263 Rotation Cycle Replay Forensic HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_263_rotation_cycle_injection.py'
+      - 'tools/test_sapphon_263_rotation_cycle_injection.py'
+      - '.github/workflows/sapphon-263-rotation-cycle.yml'
+      - 'docs/sapphon/phase-xx/263/**'
+permissions:
+  contents: read
+jobs:
+  cycle-replay-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 cycle, replay and disconnected parent regressions
+        run: |
+          python3 -m py_compile tools/sapphon_263_rotation_cycle_injection.py tools/test_sapphon_263_rotation_cycle_injection.py
+          PYTHONPATH=tools python3 tools/test_sapphon_263_rotation_cycle_injection.py
+      - name: Qualify signature-valid cycle rejection and preserve both full fork histories
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_263_rotation_cycle_injection as gate
+          from test_sapphon_263_rotation_cycle_injection import fixture,D,ORIGIN,B,C
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,rotations,attacks,nonce=fixture()
+          r=gate.assess(stages,rotations,attacks,nonce,manifest(),ORIGIN,[B,C],D)
+          needed={"ANCESTRY_CYCLE_INJECTION","REPLAY_OF_QUALIFIED_ROTATION_EDGE",
+                  "UNOBSERVED_ROTATION_ENDPOINT","SIGNED_BUT_UNQUALIFIED_ROTATION_CLAIM"}
+          assert needed.issubset(r["faults"]),r["faults"]
+          assert r["all_injected_rotation_declarations"][0]["dual_signature_valid"]
+          assert not any(x["promoted_to_qualified_graph"] for x in r["all_injected_rotation_declarations"])
+          assert set(r["conserved_qualified_parent_multimap"][D])=={B,C}
+          assert len(r["ancestral_signed_equivocation"])==1
+          for stage in r["complete_baseline_ancestry_retained"]["full_predecessor_qualification"]["all_stage_evidence"]:
+              body=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert body["complete_branches_verified"]==2,r["faults"]
+              assert len(body["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/263-cycle-replay-disconnected-HOLD.json").write_text(
+               json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_263_SIGNED_CYCLE_REPLAY_DISCONNECTED_PARENT_RETAINED_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive full source-owned adversarial ancestry evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-263-cycle-forensic-hold
+          path: qualification-evidence/263-*.json
+          retention-days: 30
+          if-no-files-found: warn
