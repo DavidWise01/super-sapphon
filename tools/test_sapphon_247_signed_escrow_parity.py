@@ -68,6 +68,7 @@ class Tests(unittest.TestCase):
     first=self.r
     self.r=make_receipt(self.m,1,self.key,self.nonce,first)
     self.r["payload"]["previous_escrow_sha256"]="0"*64
+    self.r["signature_base64"]=base64.b64encode(self.key.sign(m.canonical(self.r["payload"]))).decode()
     self.assertIn("ESCROW_CHAIN_BROKEN",self.run_case(first)["parity_faults"])
  def test_replayed_escrow_sequence(self):
     first=self.r
