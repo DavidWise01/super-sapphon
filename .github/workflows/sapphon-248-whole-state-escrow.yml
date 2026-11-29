@@ -1,0 +1,51 @@
+name: SAPPHON-248 Whole-State Escrow Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_248_whole_state_escrow.py'
+      - 'tools/test_sapphon_248_whole_state_escrow.py'
+      - '.github/workflows/sapphon-248-whole-state-escrow.yml'
+      - 'docs/sapphon/phase-xx/248/**'
+permissions:
+  contents: read
+jobs:
+  whole-state-rollback-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify 16 adversarial signed escrow and full-snapshot tests
+        run: |
+          python3 -m py_compile tools/sapphon_248_whole_state_escrow.py tools/test_sapphon_248_whole_state_escrow.py
+          PYTHONPATH=tools python3 tools/test_sapphon_248_whole_state_escrow.py
+      - name: Preserve restored snapshot, newer escrow receipt and both fork histories
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from test_sapphon_248_whole_state_escrow import fixture,fetch
+          from sapphon_248_whole_state_escrow import assess
+          manifest,snapshot,new,pin,nonce,old,key=fixture()
+          result=assess(manifest,snapshot,new,pin,nonce,old,fetch)
+          assert result["whole_snapshot_rollback_observed"],result["faults"]
+          assert result["full_fork_readback"]["complete_branches_verified"]==2
+          assert len(result["full_fork_readback"]["forks_retained"])==1
+          assert result["independently_authenticated_witnesses"]==0
+          assert not result["recovery_authorized"] and not result["lock_cleared"]
+          Path("qualification-evidence/248-source-owned-rollback-HOLD.json").write_text(
+              json.dumps(result,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_248_WHOLE_SNAPSHOT_ROLLBACK_DETECTED_RELATIVE_TO_SOURCE_OWNED_ESCROW__HOLD")
+          PY
+      - name: Archive source-owned rollback evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-248-rollback-source-owned-hold
+          path: qualification-evidence/248-*.json
+          retention-days: 30
+          if-no-files-found: warn
