@@ -112,8 +112,9 @@ fn operate(a:&[String])->Result<String,String>{
   ("audit",3)|("audit",4)=>{
    let head=prior.last().map(|r|r.head.clone()).unwrap_or_else(||"0".repeat(64));
    if a.len()==4&&a[3]!=head{return Err("DETACHED_HIGHWATER_MISMATCH_HOLD".into());}
-   let mut nonce_seen=BTreeMap::<String,String>::new();let mut contradictions=0;
-   for r in &prior{if let Some(prev)=nonce_seen.insert(r.nonce.clone(),r.who.clone()){if prev!=r.who{contradictions+=1;}}}
+   let mut nonce_seen=BTreeMap::<String,BTreeSet<String>>::new();
+   for r in &prior{nonce_seen.entry(r.nonce.clone()).or_default().insert(r.who.clone());}
+   let contradictions=nonce_seen.values().filter(|owners|owners.len()>1).count();
    Ok(format!("SAPPHON294|1|audit=VALID_SOURCE_OWNED|rows={}|head={head}|cross_custodian_nonce_reuse={contradictions}|independent_authentication=UNVERIFIED|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",prior.len()))
   },
   ("capture",4) if a[3]=="stdout"=>Ok(detached(&prior)?.trim_end_matches('\n').into()),
