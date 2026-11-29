@@ -1,0 +1,59 @@
+name: SAPPHON-258 Historical Equivocation Persistence HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_258_reentry_equivocation_archive.py'
+      - 'tools/test_sapphon_258_reentry_equivocation_archive.py'
+      - '.github/workflows/sapphon-258-equivocation-archive.yml'
+      - 'docs/sapphon/phase-xx/258/**'
+permissions:
+  contents: read
+jobs:
+  historical-equivocation-preservation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 repeated re-entry and conflict-preservation tests
+        run: |
+          python3 -m py_compile tools/sapphon_258_reentry_equivocation_archive.py tools/test_sapphon_258_reentry_equivocation_archive.py
+          PYTHONPATH=tools python3 tools/test_sapphon_258_reentry_equivocation_archive.py
+      - name: Verify eight-stage signed re-entry history with full source-owned fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_258_reentry_equivocation_archive as gate
+          from test_sapphon_258_reentry_equivocation_archive import fixture
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,nonce,_=fixture()
+          result=gate.assess(stages,nonce,manifest())
+          assert len(result['stages_retained'])==8
+          assert result['observed_reentry_cycles']['source-owner-negative-control']==2
+          assert len(result['permanent_equivocation_archive'])==1
+          assert result['conservative_highwater']['source-owner-negative-control']['row_count']==7
+          assert 'PREVIOUS_EQUIVOCATION_STILL_PRESENT' in result['stages_retained'][-1]['faults']
+          for stage in result['stages_retained']:
+              fork=stage['signed_readback_audit']['complete_remote_fork_readback']
+              assert fork['complete_branches_verified']==2
+              assert len(fork['forks_retained'])==1
+          assert result['independently_authenticated_witnesses']==0
+          assert result['reconciliation']=='NO_WINNER_SELECTED'
+          assert not result['recovery_authorized'] and not result['lock_cleared']
+          Path('qualification-evidence/258-reentry-equivocation-archive-HOLD.json').write_text(
+             json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print('SAPPHON_258_EIGHT_STAGES_TWO_REENTRIES_EQUIVOCATION_PRESERVED_BOTH_FORKS_HOLD')
+          PY
+      - name: Preserve append-only source-owned evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-258-historical-equivocation-hold
+          path: qualification-evidence/258-*.json
+          retention-days: 30
+          if-no-files-found: warn
