@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon294-") as temp:
  third=signed("third","custodianA",n1,whichanchor=changed_anchor)
  assert "SAME_CUSTODIAN_NONCE_EQUIVOCATION_RETAINED_HOLD" in append(third).stdout
  fourth=signed("fourth","custodianA",n2)
- assert "SOURCE_OWNED_ACCEPTED_HOLD" in append(fourth).stdout
+ assert "SIGNED_ANCHOR_FORK_RETAINED_HOLD" in append(fourth).stdout
  otherkey=root/"other.key";otherpub=root/"other.pub"
  run("openssl","genpkey","-algorithm","ED25519","-out",otherkey)
  run("openssl","pkey","-in",otherkey,"-pubout","-out",otherpub)
