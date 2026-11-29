@@ -1,0 +1,69 @@
+name: SAPPHON-277 Native Signed Anchor Receipts HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-277/**'
+      - 'tools/test_sapphon_277_signed_receipts.py'
+      - '.github/workflows/sapphon-277-native-receipts.yml'
+      - 'docs/sapphon/phase-xx/277/**'
+permissions:
+  contents: read
+jobs:
+  native-source-owned-anchor-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run SAPPHON-275/276/277 native Rust unit tests offline
+        run: |
+          cargo test --manifest-path rust/sapphon-275/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-276/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-277/Cargo.toml --locked --offline
+      - name: Build three native Rust executables offline
+        run: |
+          cargo build --manifest-path rust/sapphon-275/Cargo.toml --locked --offline --release
+          cargo build --manifest-path rust/sapphon-276/Cargo.toml --locked --offline --release
+          cargo build --manifest-path rust/sapphon-277/Cargo.toml --locked --offline --release
+      - name: Test immutable export, independent OS process readback, Ed25519 receipts and conflicts
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_277_signed_receipts.py rust/sapphon-277/target/release/sapphon-277 rust/sapphon-276/target/release/sapphon-276 rust/sapphon-275/target/release/sapphon-275 qualification-evidence/277-native-signed-receipt-HOLD.json
+      - name: Requalify SAPPHON-276 native checkpoint ancestry and SAPPHON-275 process abort
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_276_checkpoints.py rust/sapphon-276/target/release/sapphon-276 rust/sapphon-275/target/release/sapphon-275 qualification-evidence/277-predecessor-276-HOLD.json
+          python3 tools/test_sapphon_275_native_restart.py rust/sapphon-275/target/release/sapphon-275 qualification-evidence/277-predecessor-275-HOLD.json
+      - name: Conserve signed temporal evidence and both complete synthetic SAPPHON-241 forks
+        run: |
+          PYTHONPATH=tools python3 tools/test_sapphon_274_temporal_nonce_restart.py
+          PYTHONPATH=tools python3 - <<'PY'
+          from test_sapphon_274_temporal_nonce_restart import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          import sapphon_274_temporal_nonce_restart as gate
+          (snap,common,branches,latest,links,inventory,witnesses,enrollments,
+           rounds,pin,expected,claims,events,high,nonce,stages,rotations,attacks,_)=fixture()
+          report=gate.assess(snap,common,branches,latest,links,inventory,witnesses,
+                enrollments,rounds,pin,expected,claims,events,high,nonce,stages,
+                rotations,attacks,manifest(),ORIGIN,EDGES)
+          root=report["complete_predecessor_signed_replay_and_fork_evidence"]["latest_full_custody_and_fork_readback"]["complete_predecessor_witness_and_fork_evidence"]["complete_historical_false_convergence_evidence"]
+          assert len(root["complete_competing_predecessor_archive"]["retained_complete_branch_fork_readbacks"])==2
+          for stage in root["source_owned_graph_comparison_at_epoch13"]["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              record=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert record["complete_branches_verified"]==2
+              assert len(record["forks_retained"])==1
+          assert report["independently_authenticated_witnesses"]==0
+          assert not report["recovery_authorized"] and not report["lock_cleared"]
+          print("SAPPHON_277_BOTH_COMPLETE_HISTORICAL_SYNTHETIC_FORKS_PRESERVED_HOLD")
+          PY
+      - name: Archive full source-owned signed receipt and predecessor qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-277-native-signed-anchor-receipts-hold
+          path: qualification-evidence/277-*.json
+          retention-days: 30
+          if-no-files-found: warn
