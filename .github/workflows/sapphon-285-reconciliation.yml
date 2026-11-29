@@ -1,0 +1,44 @@
+name: SAPPHON-285 Read-Only Quarantine Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-285/**'
+      - 'tools/test_sapphon_285_reconciliation.py'
+      - '.github/workflows/sapphon-285-reconciliation.yml'
+      - 'docs/sapphon/phase-xx/285/**'
+permissions:
+  contents: read
+jobs:
+  readonly-reconciliation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test native Rust without network
+        run: |
+          cargo test --manifest-path rust/sapphon-285/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-284/Cargo.toml --locked --offline
+      - name: Build native Rust 282 through 285 offline
+        run: |
+          for n in 282 283 284 285; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Reconcile native preparation, crash-before-write, postwrite-crash, conflicts and tampering
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_285_reconciliation.py rust/sapphon-285/target/release/sapphon-285 rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/285-recovery-audit-HOLD.json
+      - name: Requalify predecessor real child crash and postwrite inode swap
+        run: |
+          python3 tools/test_sapphon_284_intent_quarantine.py rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/285-predecessor-284-HOLD.json
+      - name: Archive source-owned evidence, not recovery authorization
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-285-readonly-recovery-hold
+          path: qualification-evidence/285-*.json
+          retention-days: 30
+          if-no-files-found: warn
