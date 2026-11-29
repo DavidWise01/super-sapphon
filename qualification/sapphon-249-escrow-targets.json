@@ -1,0 +1,29 @@
+[
+  {
+    "id": "owner-escrow-prior",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/52663cf91c74ac95c5746711c88d5ccc9770bebe/qualification/sapphon-249-escrow-0.json",
+    "expected_byte_sha256": "d4f6f5062cc2ca46cd102e49ce80fe1b1d19048ae114eb3c4e4018572f08828b",
+    "claimed_custodian": "owner-escrow-A",
+    "declared_ancestry_root": "DavidWise01/super-sapphon",
+    "signer_key_sha256": "5c01a8f59b5797eb0916c27cd4dc8447cd41482dfc5f7485642cebcc83c6d05e",
+    "claimed_restart_epoch": 0
+  },
+  {
+    "id": "owner-escrow-new",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/52663cf91c74ac95c5746711c88d5ccc9770bebe/qualification/sapphon-249-escrow-1.json",
+    "expected_byte_sha256": "49ade6f2fc1958147d8e4bf7291f027406f3b47a9356298fec9c76ee78ce1670",
+    "claimed_custodian": "owner-escrow-B",
+    "declared_ancestry_root": "DavidWise01/super-sapphon",
+    "signer_key_sha256": "5c01a8f59b5797eb0916c27cd4dc8447cd41482dfc5f7485642cebcc83c6d05e",
+    "claimed_restart_epoch": 1
+  },
+  {
+    "id": "owner-escrow-mirror",
+    "url": "https://raw.githubusercontent.com/DavidWise01/super-sapphon/52663cf91c74ac95c5746711c88d5ccc9770bebe/qualification/sapphon-249-escrow-1.json?mirror=1",
+    "expected_byte_sha256": "49ade6f2fc1958147d8e4bf7291f027406f3b47a9356298fec9c76ee78ce1670",
+    "claimed_custodian": "owner-escrow-C",
+    "declared_ancestry_root": "DavidWise01/super-sapphon",
+    "signer_key_sha256": "5c01a8f59b5797eb0916c27cd4dc8447cd41482dfc5f7485642cebcc83c6d05e",
+    "claimed_restart_epoch": 1
+  }
+]
