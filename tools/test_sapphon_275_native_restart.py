@@ -34,15 +34,15 @@ with tempfile.TemporaryDirectory(prefix="sapphon275-") as temp:
     # Same journal + newer alleged highwater must fail closed.
     ahead=root/"ahead";shutil.copytree(baseline,ahead)
     (ahead/"highwater").write_text("9\n")
-    results.append(run("inspect",ahead,False,"RETAINED_HIGHWATER_AHEAD_OF_JOURNAL"))
+    results.append(run("inspect",ahead,success=False,expected="RETAINED_HIGHWATER_AHEAD_OF_JOURNAL"))
     # A partial byte write or corrupt CRC in the journal is never accepted.
     trunc=root/"truncated";shutil.copytree(baseline,trunc)
     with (trunc/"journal.bin").open("ab") as f:f.write(b"partial")
-    results.append(run("inspect",trunc,False,"TRUNCATED_JOURNAL"))
+    results.append(run("inspect",trunc,success=False,expected="TRUNCATED_JOURNAL"))
     damaged=root/"damaged";shutil.copytree(baseline,damaged)
     raw=bytearray((damaged/"journal.bin").read_bytes());raw[28]^=1
     (damaged/"journal.bin").write_bytes(raw)
-    results.append(run("inspect",damaged,False,"CRC_MISMATCH"))
+    results.append(run("inspect",damaged,success=False,expected="CRC_MISMATCH"))
     # Source-owned snapshot + highwater restored together is intrinsically
     # indistinguishable without an external monotonic reference. Retain the
     # admitted limitation explicitly, rather than fabricating detection.
