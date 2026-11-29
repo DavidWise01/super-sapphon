@@ -1,0 +1,65 @@
+name: SAPPHON-269 Fork Reentry Epoch13 HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_269_checkpoint_reentry.py'
+      - 'tools/test_sapphon_269_checkpoint_reentry.py'
+      - '.github/workflows/sapphon-269-reentry.yml'
+      - 'docs/sapphon/phase-xx/269/**'
+permissions:
+  contents: read
+jobs:
+  fork-reentry-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and execute 16 signed re-entry adversarial tests
+        run: |
+          python3 -m py_compile tools/sapphon_269_checkpoint_reentry.py tools/test_sapphon_269_checkpoint_reentry.py
+          PYTHONPATH=tools python3 tools/test_sapphon_269_checkpoint_reentry.py
+      - name: Qualify both signed epoch11 forks and omitted ancestor at epoch13
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_269_checkpoint_reentry as gate
+          from test_sapphon_269_checkpoint_reentry import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,common,branches,newer,link,events,inventory,nonce,stages,rotations,attacks,_,_,a_hash,_,_=fixture()
+          r=gate.assess(snap,common,branches,newer,link,events,inventory,
+                        nonce,stages,rotations,attacks,manifest(),ORIGIN,EDGES)
+          expected={"SAME_EPOCH_SIGNED_GRAPH_EQUIVOCATION",
+                    "HISTORICAL_SIGNED_RECEIPT_REENTRY",
+                    "HISTORICAL_EPOCH11_BRANCH_OMITTED_FROM_ADVANCE"}
+          assert expected.issubset(r["faults"]),r["faults"]
+          assert r["epoch13_parent_qualified_source_owned_only"],r["faults"]
+          assert r["omitted_historical_epoch11_branches"]==[a_hash],r["faults"]
+          assert len(r["historical_epoch11_receipt_archive"])==2
+          assert len(r["full_competing_epoch11_qualification"]["retained_complete_branch_fork_readbacks"])==2
+          q=r["latest_complete_source_owned_graph_comparison"]
+          assert q["retained_checkpoint_qualified_relative_to_source_owned_evidence"],r["faults"]
+          for stage in q["full_reconstructed_source_owned_graph"]["full_predecessor_evidence"]["all_stage_evidence"]:
+              fork=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert fork["complete_branches_verified"]==2,r["faults"]
+              assert len(fork["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/269-fork-reentry-epoch13-HOLD.json").write_text(
+              json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_269_EPOCH11_FORK_REENTRY_EPOCH13_OMISSION_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive signed fork reentry and omission evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-269-fork-reentry-hold
+          path: qualification-evidence/269-*.json
+          retention-days: 30
+          if-no-files-found: warn
