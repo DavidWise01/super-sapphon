@@ -1,0 +1,58 @@
+name: SAPPHON-262 Multi-parent Rotation Merge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_262_multiparent_merge.py'
+      - 'tools/test_sapphon_262_multiparent_merge.py'
+      - '.github/workflows/sapphon-262-multiparent-merge.yml'
+      - 'docs/sapphon/phase-xx/262/**'
+permissions:
+  contents: read
+jobs:
+  multiparent-ancestry-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run 16 competing multi-parent rotation and fork preservation tests
+        run: |
+          python3 -m py_compile tools/sapphon_262_multiparent_merge.py tools/test_sapphon_262_multiparent_merge.py
+          PYTHONPATH=tools python3 tools/test_sapphon_262_multiparent_merge.py
+      - name: Qualify both B/C to D signatures and complete HTTPS fork readbacks
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_262_multiparent_merge as gate
+          from test_sapphon_262_multiparent_merge import fixture,D,ORIGIN,B,C
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          stages,rotations,nonce,*_=fixture()
+          report=gate.assess(stages,rotations,nonce,manifest(),ORIGIN,[B,C],D)
+          assert set(report["qualified_parent_multimap"][D])=={B,C},report["faults"]
+          assert set(report["merged_successor_ancestors"])=={ORIGIN,B,C},report["faults"]
+          assert len(report["original_equivocations_retained"])==1,report["faults"]
+          assert all(x["inherits_original_conflict"] for x in report["every_claimed_ancestry_taint"].values())
+          for stage in report["full_predecessor_qualification"]["all_stage_evidence"]:
+              forks=stage["full_source_audit"]["complete_remote_fork_readback"]
+              assert forks["complete_branches_verified"]==2,report["faults"]
+              assert len(forks["forks_retained"])==1,report["faults"]
+          assert report["independently_authenticated_witnesses"]==0
+          assert report["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not report["recovery_authorized"] and not report["lock_cleared"]
+          Path("qualification-evidence/262-multiparent-remerge-HOLD.json").write_text(
+              json.dumps(report,sort_keys=True,indent=2)+"\n")
+          print("SAPPHON_262_B_AND_C_SIGN_D_ALL_ANCESTRY_CONFLICTS_AND_FORKS_RETAINED_HOLD")
+          PY
+      - name: Retain source-owned multi-parent audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-262-multiparent-ancestry-hold
+          path: qualification-evidence/262-*.json
+          retention-days: 30
+          if-no-files-found: warn
