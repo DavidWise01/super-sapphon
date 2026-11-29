@@ -95,12 +95,12 @@ fn audit(dir:&Path,binary:&Path)->Result<Checkpoint,String>{
  let (head,hash_head)=read_head(&folder)?;
  if head>1024{return Err("GENERATION_BOUND".into());}
  let mut expected_prev="0".repeat(64);
- let mut last=None;
+ let mut last: Option<Checkpoint> = None;
  for n in 0..=head{
    let cp=parse(&folder.join(name(n)))?;
    if cp.generation!=n{return Err("GENERATION_DISCONTINUITY".into());}
    if cp.prev!=expected_prev{return Err("CHECKPOINT_PARENT_DIGEST_MISMATCH".into());}
-   if let Some(p):Option<&Checkpoint>=last.as_ref(){
+   if let Some(p) = last.as_ref() {
      if cp.counter<=p.counter{return Err("CHECKPOINT_COUNTER_NONADVANCING".into());}
    }
    expected_prev=cp.digest.clone();
