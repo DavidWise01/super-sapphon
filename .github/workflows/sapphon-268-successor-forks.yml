@@ -1,0 +1,63 @@
+name: SAPPHON-268 Conflicting Epoch11 Checkpoints HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sapphon_268_checkpoint_successor_forks.py'
+      - 'tools/test_sapphon_268_checkpoint_successor_forks.py'
+      - '.github/workflows/sapphon-268-successor-forks.yml'
+      - 'docs/sapphon/phase-xx/268/**'
+permissions:
+  contents: read
+jobs:
+  signed-successor-fork-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run 16 signed successor fork regressions
+        run: |
+          python3 -m py_compile tools/sapphon_268_checkpoint_successor_forks.py tools/test_sapphon_268_checkpoint_successor_forks.py
+          PYTHONPATH=tools python3 tools/test_sapphon_268_checkpoint_successor_forks.py
+      - name: Verify two contradictory signed successors and both complete synthetic fork histories
+        run: |
+          mkdir -p qualification-evidence
+          PYTHONPATH=tools python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sapphon_268_checkpoint_successor_forks as gate
+          from test_sapphon_268_checkpoint_successor_forks import fixture,ORIGIN,EDGES
+          from test_sapphon_252_nonce_escrow_rollback import manifest
+          snap,common,branches,nonce,stages,rotations,attacks,_,_=fixture()
+          r=gate.assess(snap,common,branches,nonce,stages,rotations,attacks,
+                        manifest(),ORIGIN,EDGES)
+          assert "SAME_EPOCH_SIGNED_GRAPH_EQUIVOCATION" in r["faults"],r["faults"]
+          assert "TWO_SIGNED_COMPETING_SUCCESSORS_RETAINED" in r["faults"],r["faults"]
+          assert len(r["all_competing_signed_successor_evidence"])==2
+          assert all(b["signed_checkpoint_valid"] and b["parent_link_qualified_source_owned"]
+                     for b in r["all_competing_signed_successor_evidence"]),r["faults"]
+          bad=r["all_competing_signed_successor_evidence"][1]["branch_comparison"]["full_latest_checkpoint_graph_comparison"]
+          assert "RETAINED_GRAPH_BODY_SUBSTITUTED" in bad["faults"],bad["faults"]
+          assert len(r["retained_complete_branch_fork_readbacks"])==2,r["faults"]
+          for item in r["retained_complete_branch_fork_readbacks"]:
+              fork=item["last_source_owned_fork_readback"]
+              assert fork["complete_branches_verified"]==2,r["faults"]
+              assert len(fork["forks_retained"])==1
+          assert r["independently_authenticated_witnesses"]==0
+          assert r["reconciliation"]=="NO_WINNER_SELECTED"
+          assert not r["recovery_authorized"] and not r["lock_cleared"]
+          Path("qualification-evidence/268-conflicting-epoch11-successors-HOLD.json").write_text(
+              json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print("SAPPHON_268_TWO_SIGNED_EPOCH11_CHECKPOINTS_GRAPH_CONTRADICTION_BOTH_FORKS_HOLD")
+          PY
+      - name: Archive source-owned signed forked checkpoint evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-268-conflicting-successors-hold
+          path: qualification-evidence/268-*.json
+          retention-days: 30
+          if-no-files-found: warn
