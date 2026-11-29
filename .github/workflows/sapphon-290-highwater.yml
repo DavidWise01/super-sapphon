@@ -1,0 +1,41 @@
+name: SAPPHON-290 Detached Highwater Anchor HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-290/**'
+      - 'tools/test_sapphon_290_detached_highwater.py'
+      - '.github/workflows/sapphon-290-highwater.yml'
+      - 'docs/sapphon/phase-xx/290/**'
+permissions:
+  contents: read
+jobs:
+  detached-anchor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-290/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-289/Cargo.toml --locked --offline
+      - name: Build native chain
+        run: |
+          for n in 282 283 284 285 287 288 289 290; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Test detached readback, rollback, contradiction and source nonmutation
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_290_detached_highwater.py rust/sapphon-290/target/release/sapphon-290 rust/sapphon-289/target/release/sapphon-289 rust/sapphon-288/target/release/sapphon-288 rust/sapphon-287/target/release/sapphon-287 rust/sapphon-285/target/release/sapphon-285 rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/290-detached-anchor-HOLD.json
+      - name: Archive test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-290-source-owned-highwater-hold
+          path: qualification-evidence/290-*.json
+          retention-days: 30
+          if-no-files-found: warn
