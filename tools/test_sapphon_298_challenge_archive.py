@@ -89,7 +89,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon298-") as t:
  badsig=root/"forged.sig";badsig.write_bytes(b"0"*64)
  forged[1]=badsig
  assert "SIGNED_CHALLENGE_REJECTED_HOLD" in append(forged,False).stderr
- key_swapped=list(later);key_swapped[-1]=vp
+ key_swapped=list(later);key_swapped[-2]=vp
  assert "SIGNED_CHALLENGE_REJECTED_HOLD" in append(key_swapped,False).stderr
  tampered=root/"altered.detached";tampered.write_text(latest.read_text().replace("rows=4","rows=5"))
  assert "DETACHED_ANCHOR_MISMATCH_OR_ROLLBACK_HOLD" in run(B298,"readback",archive,tampered,ok=False).stderr
