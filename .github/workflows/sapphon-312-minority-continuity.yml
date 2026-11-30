@@ -1,0 +1,40 @@
+name: SAPPHON-312 Minority Continuity and Full Rewrite HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-312/**'
+      - 'tools/test_sapphon_312_minority_continuity.py'
+      - '.github/workflows/sapphon-312-minority-continuity.yml'
+      - 'docs/sapphon/phase-xx/312/**'
+permissions:
+  contents: read
+jobs:
+  minority-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-311/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-312/Cargo.toml --offline --locked
+      - name: Build native ancestry chain
+        run: |
+          for n in 307 308 311 312; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Repeated majority rewrite, surviving minority and full-source compromise
+        run: |
+          python3 tools/test_sapphon_312_minority_continuity.py rust/sapphon-312/target/release/sapphon-312 rust/sapphon-311/target/release/sapphon-311 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/312-minority-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-312-minority-continuity-hold
+          path: qualification-evidence/312-*.json
+          retention-days: 30
+          if-no-files-found: warn
