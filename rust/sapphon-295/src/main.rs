@@ -48,7 +48,7 @@ fn observe(b294:&Path,reg:&Path,detached:&Path)->Result<Observed,String>{
  let lines:Vec<String>=text.lines().map(str::to_owned).collect();
  if lines.len()!=rows{return Err("ARCHIVE_ROW_COUNT_CHANGED_HOLD".into());}
  if let Some(last)=lines.last(){
-  if last.rsplit('|').next()!=Some(&head){return Err("ARCHIVE_HEAD_CHANGED_HOLD".into());}
+  if last.rsplit('|').next()!=Some(head.as_str()){return Err("ARCHIVE_HEAD_CHANGED_HOLD".into());}
  }
  Ok(Observed{raw:second,lines,head})
 }
