@@ -1,7 +1,7 @@
 //! SAPPHON-300 — three source-owned archive observations, zero quorum authority.
 //! Each pair is requalified by native SAPPHON-299, which invokes native 298 audit
 //! and detached anchor readback. No elected branch, admission, or recovery.
-use std::{collections::BTreeMap,env,path::Path,process::{Command,exit}};
+use std::{env,path::Path,process::{Command,exit}};
 fn h64(v:&str)->bool{v.len()==64&&v.bytes().all(|b|b.is_ascii_hexdigit()&&!b.is_ascii_uppercase())}
 fn attr<'a>(s:&'a str,k:&str)->Option<&'a str>{
  let tag=format!("{k}=");
@@ -84,6 +84,6 @@ mod tests{
  fn p(status:&str)->Pair{Pair{status:status.into(),common:1,rows_a:2,rows_b:2,head_a:"a".repeat(64),head_b:"b".repeat(64),reuse:0}}
  #[test]fn all_agree(){let x=p("IDENTICAL_SOURCE_OWNED_HOLD");assert_eq!(classification(&x,&x,&x),"THREE_IDENTICAL_SOURCE_OWNED_HOLD");}
  #[test]fn two_agree(){let x=p("IDENTICAL_SOURCE_OWNED_HOLD");let d=p("DIVERGENT_SUFFIXES_RETAIN_BOTH_HOLD");assert_eq!(classification(&x,&d,&d),"A_B_AGREE_C_UNSELECTED_HOLD");}
- #[test]fn prefixes_unresolved(){let p=p("A_PREFIX_OF_B_HOLD");let d=p("DIVERGENT_SUFFIXES_RETAIN_BOTH_HOLD");assert_eq!(classification(&p,&d,&d),"THREE_WAY_ANCESTRY_OR_PREFIX_UNRESOLVED_HOLD");}
+ #[test]fn prefixes_unresolved(){let ancestor=p("A_PREFIX_OF_B_HOLD");let d=p("DIVERGENT_SUFFIXES_RETAIN_BOTH_HOLD");assert_eq!(classification(&ancestor,&d,&d),"THREE_WAY_ANCESTRY_OR_PREFIX_UNRESOLVED_HOLD");}
  #[test]fn hostile_upstream_fails(){assert!(parse("SAPPHON299|1|classification=IDENTICAL_SOURCE_OWNED_HOLD\n").is_err());}
 }
