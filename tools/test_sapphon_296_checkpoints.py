@@ -76,7 +76,8 @@ with tempfile.TemporaryDirectory(prefix="sapphon296-") as t:
  # Substitute one root's checkpoint with a different hash-valid ancestry.
  other_cp=root/"other-checkpoint"
  other_cp.write_text(run(B296,"checkpoint",B294,two,detached_b,"4"*64,"stdout").stdout)
- assert "SUBSTITUTED_ANCESTRY_HOLD" in run(B296,"prove",other_cp,B294,one,detached1,"5"*64,"stdout",ok=False).stderr
+ append(one,next_a)
+ assert "SUBSTITUTED_ANCESTRY_HOLD" in run(B296,"prove",other_cp,B294,one,detached2,"5"*64,"stdout",ok=False).stderr
  assert snapshot(source)==original and not (source/"transaction.ack").exists()
  evidence={"schema":"sapphon-296-checkpoint-inclusion-v1","checkpoint_source_owned":True,
  "signed_suffix_inclusion_verified":True,"challenge_replay_rejected":True,
