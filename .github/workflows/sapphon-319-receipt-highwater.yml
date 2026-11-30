@@ -1,0 +1,40 @@
+name: SAPPHON-319 Paired Receipt Historical Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-319/**'
+      - 'tools/test_sapphon_319_receipt_highwater.py'
+      - '.github/workflows/sapphon-319-receipt-highwater.yml'
+      - 'docs/sapphon/phase-xx/319/**'
+permissions:
+  contents: read
+jobs:
+  historical-receipt-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust test qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-318/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-319/Cargo.toml --offline --locked
+      - name: Compile native dual-ledger and paired receipt lineage
+        run: |
+          for n in 315 316 317 318 319; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Qualify real Ed25519 paired receipt replay and fixed historical highwater
+        run: |
+          python3 tools/test_sapphon_319_receipt_highwater.py rust/sapphon-319/target/release/sapphon-319 rust/sapphon-318/target/release/sapphon-318 rust/sapphon-317/target/release/sapphon-317 rust/sapphon-316/target/release/sapphon-316 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/319-paired-receipt-HOLD.json
+      - name: Preserve qualified source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-319-paired-receipt-highwater-hold
+          path: qualification-evidence/319-*.json
+          retention-days: 30
+          if-no-files-found: warn
