@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-295-archive-reconcile"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-295"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
