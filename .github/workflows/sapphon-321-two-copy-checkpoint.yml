@@ -1,0 +1,40 @@
+name: SAPPHON-321 Detached Historical Checkpoint Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-321/**'
+      - 'tools/test_sapphon_321_two_copy_checkpoint.py'
+      - '.github/workflows/sapphon-321-two-copy-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/321/**'
+permissions:
+  contents: read
+jobs:
+  two-copy-checkpoint-reconciliation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-320/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-321/Cargo.toml --locked --offline
+      - name: Build exact historical receipt verifiers
+        run: |
+          for n in 319 320 321; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Matched, ancestor, challenge mismatch, coordinated replacement
+        run: |
+          python3 tools/test_sapphon_321_two_copy_checkpoint.py rust/sapphon-321/target/release/sapphon-321 rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 qualification-evidence/321-two-copies-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-321-two-copy-checkpoint-hold
+          path: qualification-evidence/321-*.json
+          retention-days: 30
+          if-no-files-found: warn
