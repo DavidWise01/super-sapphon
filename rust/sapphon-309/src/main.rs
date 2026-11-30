@@ -50,7 +50,9 @@ fn checkpoint_fields(cp:&Path)->Result<Observation,String>{
  let head=field(x,"head").ok_or("CHECKPOINT_HEAD_HOLD")?;
  let nonce=field(x,"challenge").ok_or("CHECKPOINT_CHALLENGE_HOLD")?;
  if n==0||n>1024||!h64(head)||!h64(nonce){return Err("CHECKPOINT_VALUES_HOLD".into());}
- Ok(Observation{challenge:nonce.into(),rows:n,head:head.into(),checkpoint_digest:digest(s.as_bytes())?,kind:String::new()})
+ let embedded=s.lines().nth(1).and_then(|v|v.strip_prefix("CHECKPOINT_SHA256|")).ok_or("CHECKPOINT_EMBEDDED_DIGEST_HOLD")?;
+ if !h64(embedded){return Err("CHECKPOINT_EMBEDDED_DIGEST_FORMAT_HOLD".into());}
+ Ok(Observation{challenge:nonce.into(),rows:n,head:head.into(),checkpoint_digest:embedded.into(),kind:String::new()})
 }
 fn verify308(bin308:&Path,bin307:&Path,archive:&Path,tip:&Path,cp:&Path)->Result<Observation,String>{
  let mut obs=checkpoint_fields(cp)?;
