@@ -13,7 +13,7 @@ fn sha(data:&[u8])->Result<String,String>{
 fn read(path:&str)->Result<Vec<u8>,String>{
  let p=Path::new(path);let m=fs::symlink_metadata(p).map_err(|_|"FILE_MISSING_HOLD")?;
  if !m.is_file()||m.file_type().is_symlink()||m.len()>4096{return Err("FILE_TYPE_SIZE_HOLD".into());}
- fs::read(p).map_err(|_|"FILE_READ_HOLD")
+ fs::read(p).map_err(|_|"FILE_READ_HOLD".to_owned())
 }
 fn field<'a>(s:&'a str,k:&str)->Option<&'a str>{
  s.trim_end_matches('\n').split('|').find_map(|part|part.strip_prefix(&format!("{k}=")))
