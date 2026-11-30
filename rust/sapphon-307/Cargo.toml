@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-307-receipt-history"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-307"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
