@@ -103,7 +103,7 @@ fn operation(a:&[String])->Result<String,String>{
    let g=native315(Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]),Path::new(&a[5]))?;
    Ok(message(&g,&a[6])?.trim_end().into())
   },
-  (Some("consume"),11)=>{
+  (Some("consume"),10)=>{
    // consume receipt_registry rust315 rotation_registry pub anchor challenge_file signature nonce
    let dir=Path::new(&a[2]);let _guard=Lock::new(dir)?;let rows=history(dir)?;
    if !h64(&a[9]){return Err("NONCE_FORMAT_HOLD".into());}
