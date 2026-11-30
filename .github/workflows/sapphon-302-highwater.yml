@@ -1,0 +1,41 @@
+name: SAPPHON-302 Caller-Pinned Highwater & Coordinated Rewrite HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-302/**'
+      - 'tools/test_sapphon_302_detached_highwater.py'
+      - '.github/workflows/sapphon-302-highwater.yml'
+      - 'docs/sapphon/phase-xx/302/**'
+permissions:
+  contents: read
+jobs:
+  caller-retained-pin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust tests
+        run: |
+          for n in 299 300 301 302; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline
+          done
+      - name: Build structural ancestry chain
+        run: |
+          for n in 298 299 300 302; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Coordinated three-archive rewrite versus retained pin
+        run: |
+          python3 tools/test_sapphon_302_detached_highwater.py rust/sapphon-302/target/release/sapphon-302 rust/sapphon-300/target/release/sapphon-300 rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/302-caller-pinned-HOLD.json
+      - name: Preserve synthetic qualification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-302-caller-pinned-highwater-hold
+          path: qualification-evidence/302-*.json
+          retention-days: 30
+          if-no-files-found: warn
