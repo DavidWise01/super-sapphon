@@ -1,0 +1,40 @@
+name: SAPPHON-307 Signed Receipt Continuity HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-307/**'
+      - 'tools/test_sapphon_307_receipt_continuity.py'
+      - '.github/workflows/sapphon-307-receipts.yml'
+      - 'docs/sapphon/phase-xx/307/**'
+permissions:
+  contents: read
+jobs:
+  persistent-signed-receipt-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-306/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-307/Cargo.toml --offline --locked
+      - name: Build native signed receipt lineage
+        run: |
+          for n in 304 305 306 307; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real signed receipts, replay, highwater and shared-controller replacement
+        run: |
+          python3 tools/test_sapphon_307_receipt_continuity.py rust/sapphon-307/target/release/sapphon-307 rust/sapphon-306/target/release/sapphon-306 rust/sapphon-305/target/release/sapphon-305 rust/sapphon-304/target/release/sapphon-304 qualification-evidence/307-receipt-continuity-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-307-signed-receipt-history-hold
+          path: qualification-evidence/307-*.json
+          retention-days: 30
+          if-no-files-found: warn
