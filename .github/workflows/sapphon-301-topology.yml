@@ -1,0 +1,41 @@
+name: SAPPHON-301 Controller Topology and Coordinated Rewrite HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-301/**'
+      - 'tools/test_sapphon_301_trust_topology.py'
+      - '.github/workflows/sapphon-301-topology.yml'
+      - 'docs/sapphon/phase-xx/301/**'
+permissions:
+  contents: read
+jobs:
+  source-owned-controller-topology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust unit tests
+        run: |
+          for n in 299 300 301; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline
+          done
+      - name: Build historical structural qualification chain
+        run: |
+          for n in 298 299 300 301; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Simulate shared-controller rewrite and enrollment collusion
+        run: |
+          python3 tools/test_sapphon_301_trust_topology.py rust/sapphon-301/target/release/sapphon-301 rust/sapphon-300/target/release/sapphon-300 rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/301-controller-topology-HOLD.json
+      - name: Preserve source-owned qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-301-controller-topology-hold
+          path: qualification-evidence/301-*.json
+          retention-days: 30
+          if-no-files-found: warn
