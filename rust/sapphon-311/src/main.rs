@@ -74,7 +74,8 @@ fn audit(native308:&Path,native307:&Path,archive:&Path,tip:&Path,cp:&Path,fr_cp:
  let head=field(&s,"checkpoint_head").ok_or("NATIVE308_HEAD_HOLD")?;
  let rows=field(&s,"checkpoint_rows").ok_or("NATIVE308_ROWS_HOLD")?.parse::<usize>().map_err(|_|"NATIVE308_ROWS_FORMAT_HOLD")?;
  if !h64(head)||rows==0||rows>1024||field(&s,"challenge")!=Some(nonce){return Err("NATIVE308_BINDING_HOLD".into());}
- Ok(Obs{cp_hash,tip_hash,head:head.into(),nonce:nonce.into(),rows,exact:cp_hash==fr_cp,tip_exact:tip_hash==fr_tip})
+ let exact=cp_hash==fr_cp;let tip_exact=tip_hash==fr_tip;
+ Ok(Obs{cp_hash,tip_hash,head:head.into(),nonce:nonce.into(),rows,exact,tip_exact})
 }
 fn classify(o:&[Obs;3])->&'static str{
  let matches=o.iter().filter(|x|x.exact).count();
