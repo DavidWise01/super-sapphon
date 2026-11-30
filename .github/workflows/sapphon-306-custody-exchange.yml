@@ -1,0 +1,40 @@
+name: SAPPHON-306 Signed Custody Receipt Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-306/**'
+      - 'tools/test_sapphon_306_custody_exchange.py'
+      - '.github/workflows/sapphon-306-custody-exchange.yml'
+      - 'docs/sapphon/phase-xx/306/**'
+permissions:
+  contents: read
+jobs:
+  signed-receipt-exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-305/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-306/Cargo.toml --offline --locked
+      - name: Build native issuance ancestry chain
+        run: |
+          for n in 304 305 306; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Verify signed receipt exchange, forked lineage and controller rewrite
+        run: |
+          python3 tools/test_sapphon_306_custody_exchange.py rust/sapphon-306/target/release/sapphon-306 rust/sapphon-305/target/release/sapphon-305 rust/sapphon-304/target/release/sapphon-304 qualification-evidence/306-receipt-exchange-HOLD.json
+      - name: Retain source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-306-custody-exchange-hold
+          path: qualification-evidence/306-*.json
+          retention-days: 30
+          if-no-files-found: warn
