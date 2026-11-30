@@ -90,7 +90,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon317-") as t:
  assert "recovery_authorized=false" in forged_result
  tampered=root/"tampered.freeze"
  tampered.write_text(frozen.read_text().replace("rotation_prefix=","fake_rotation_prefix=",1))
- assert "FREEZE_SCHEMA_HOLD" in verify(tampered,rotation,rotation_anchor3,challenges,challenge_anchor3,ok=False).stderr
+ assert "FREEZE_HASH_FIELD_HOLD" in verify(tampered,rotation,rotation_anchor3,challenges,challenge_anchor3,ok=False).stderr
  evidence={"schema":"sapphon-317-dual-ledger-historical-prefix-v1",
  "native_315_316_validated":True,"real_ed25519_signed_generations":True,
  "exact_two_ledgers":True,"dual_append_only_extension":True,
