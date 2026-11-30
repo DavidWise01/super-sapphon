@@ -77,11 +77,17 @@ fn attested_pair(args:&[String])->Result<(String,String,[String;8]),String>{
   return Err("NATIVE306_CLASS_INVALID_HOLD".into());
  }
  let nonce=field(&s,"challenge").ok_or("PAIR_NONCE_MISSING_HOLD")?;
- if !hex(nonce)||nonce!=args[12]{return Err("PAIR_NONCE_BINDING_HOLD".into());}
+ if !hex(nonce)||nonce!=args[13]{return Err("PAIR_NONCE_BINDING_HOLD".into());}
  // args indexes 4=tip, 5=cpA,6=recA,7=sigA,8=keyA,9=cpB,10=recB,11=sigB,12=keyB,13=nonce
  let offsets=[5,9,6,10,7,11,8,12];
- let fingerprints=offsets.map(|n|sha(&read(Path::new(&args[n]),if [5,9].contains(&n){2048}else if [6,10].contains(&n){2048}else if [7,11].contains(&n){64}else{8192}).unwrap_or_default()).unwrap_or_default());
- if fingerprints.iter().any(|x|!hex(x)){return Err("PAIR_INPUT_READ_FAILED_HOLD".into());}
+ let mut values=Vec::new();
+ for n in offsets {
+  let limit=if [5,9,6,10].contains(&n){2048}else if [7,11].contains(&n){64}else{8192};
+  let bytes=read(Path::new(&args[n]),limit)?;
+  if [7,11].contains(&n)&&bytes.len()!=64{return Err("SIGNATURE_SIZE_HOLD".into());}
+  values.push(sha(&bytes)?);
+ }
+ let fingerprints:[String;8]=values.try_into().map_err(|_|"PAIR_FINGERPRINT_COUNT_HOLD")?;
  let pair=sha(s.as_bytes())?;
  Ok((nonce.into(),pair,fingerprints))
 }
