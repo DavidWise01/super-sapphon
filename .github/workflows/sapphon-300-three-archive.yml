@@ -1,0 +1,40 @@
+name: SAPPHON-300 Three-Archive Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-300/**'
+      - 'tools/test_sapphon_300_three_archive.py'
+      - '.github/workflows/sapphon-300-three-archive.yml'
+      - 'docs/sapphon/phase-xx/300/**'
+permissions:
+  contents: read
+jobs:
+  three-source-owned-archives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-300/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-299/Cargo.toml --offline --locked
+      - name: Build native audit chain
+        run: |
+          for n in 298 299 300; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Verify three-way ancestry, minority retention and rollback HOLD
+        run: |
+          python3 tools/test_sapphon_300_three_archive.py rust/sapphon-300/target/release/sapphon-300 rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/300-three-archive-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-300-three-archive-hold
+          path: qualification-evidence/300-*.json
+          retention-days: 30
+          if-no-files-found: warn
