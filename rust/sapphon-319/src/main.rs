@@ -73,7 +73,7 @@ fn append(dir:&Path,rows:&[Entry],line:&str)->Result<(),String>{
 }
 fn compare318(a:&[String])->Result<(),String>{
  // a = full process args: append <registry> <expected_head> <rust318> <rust317> <freeze> <rust315> <rot> <rot_tip> <rust316> <challenge_reg> <challenge_tip> <nonce> <receiptA> <sigA> <pubA> <pinA> <receiptB> <sigB> <pubB> <pinB>
- let o=Command::new(&a[4]).arg("compare").args(&a[5..21]).output().map_err(|_|"NATIVE318_UNAVAILABLE_HOLD")?;
+ let o=Command::new(&a[4]).arg("compare").args(&a[5..22]).output().map_err(|_|"NATIVE318_UNAVAILABLE_HOLD")?;
  if !o.status.success(){return Err("NATIVE318_SIGNED_PAIR_OR_ANCESTRY_REJECTED_HOLD".into());}
  let text=String::from_utf8(o.stdout).map_err(|_|"NATIVE318_UTF8_HOLD")?;
  if text.lines().count()!=1||!text.starts_with("SAPPHON318|1|classification=")||
@@ -81,14 +81,14 @@ fn compare318(a:&[String])->Result<(),String>{
   return Err("NATIVE318_SECURITY_FIELDS_HOLD".into());
  }
  let valid=["TWO_VALID_SOURCE_OWNED_SIGNATURES_UNVERIFIED_HOLD","SHARED_SIGNING_KEY_NO_INDEPENDENCE_HOLD","DUPLICATE_CONTROLLER_LABEL_NO_INDEPENDENCE_HOLD"];
- if !field(&text,"classification").is_some_and(|c|valid.contains(&c))||field(&text,"challenge")!=Some(a[12].as_str()){
+ if !field(&text,"classification").is_some_and(|c|valid.contains(&c))||field(&text,"challenge")!=Some(a[13].as_str()){
   return Err("NATIVE318_CLASS_OR_NONCE_HOLD".into());
  }
  let expected=[("frozen_dual_ledger_sha256",sha(&read(Path::new(&a[6]),2048)?)?),
-  ("public_key_a_sha256",sha(&read(Path::new(&a[15]),8192)?)?),
-  ("public_key_b_sha256",sha(&read(Path::new(&a[19]),8192)?)?),
-  ("receipt_a_sha256",sha(&read(Path::new(&a[13]),2048)?)?),
-  ("receipt_b_sha256",sha(&read(Path::new(&a[17]),2048)?)?)];
+  ("public_key_a_sha256",sha(&read(Path::new(&a[16]),8192)?)?),
+  ("public_key_b_sha256",sha(&read(Path::new(&a[20]),8192)?)?),
+  ("receipt_a_sha256",sha(&read(Path::new(&a[14]),2048)?)?),
+  ("receipt_b_sha256",sha(&read(Path::new(&a[18]),2048)?)?)];
  if expected.iter().any(|(key,value)|field(&text,key)!=Some(value.as_str())){
   return Err("NATIVE318_DIGEST_BINDING_HOLD".into());
  }
@@ -96,25 +96,25 @@ fn compare318(a:&[String])->Result<(),String>{
 }
 fn operate(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
-  (Some("append"),21)=>{
+  (Some("append"),22)=>{
    let dir=Path::new(&a[2]);let _guard=Guard::acquire(dir)?;
    let rows=history(dir)?;
    let current=rows.last().map(|e|e.head.clone()).unwrap_or_else(||"0".repeat(64));
    if !h64(&a[3])||a[3]!=current{return Err("EXPECTED_RECEIPT_HIGHWATER_STALE_HOLD".into());}
-   if !h64(&a[12]){return Err("CHALLENGE_FORMAT_HOLD".into());}
-   if rows.iter().any(|r|r.challenge==a[12]){return Err("HISTORICAL_CHALLENGE_REPLAY_HOLD".into());}
+   if !h64(&a[13]){return Err("CHALLENGE_FORMAT_HOLD".into());}
+   if rows.iter().any(|r|r.challenge==a[13]){return Err("HISTORICAL_CHALLENGE_REPLAY_HOLD".into());}
    if rows.len()>=1024{return Err("LEDGER_CAPACITY_HOLD".into());}
-   if sha(&read(Path::new(&a[15]),8192)?)?!=a[16]||sha(&read(Path::new(&a[19]),8192)?)?!=a[20]{
+   if sha(&read(Path::new(&a[16]),8192)?)?!=a[17]||sha(&read(Path::new(&a[20]),8192)?)?!=a[21]{
     return Err("PINNED_PUBLIC_KEY_REPLACED_HOLD".into());
    }
    compare318(a)?;
    let freeze=sha(&read(Path::new(&a[6]),2048)?)?;
-   let ka=sha(&read(Path::new(&a[15]),8192)?)?;let kb=sha(&read(Path::new(&a[19]),8192)?)?;
-   let ra=sha(&read(Path::new(&a[13]),2048)?)?;let rb=sha(&read(Path::new(&a[17]),2048)?)?;
-   let sa=sha(&read(Path::new(&a[14]),64)?)?;let sb=sha(&read(Path::new(&a[18]),64)?)?;
-   let line=row(rows.len()+1,&a[12],&freeze,&ka,&kb,&ra,&rb,&sa,&sb,&current)?;
+   let ka=sha(&read(Path::new(&a[16]),8192)?)?;let kb=sha(&read(Path::new(&a[20]),8192)?)?;
+   let ra=sha(&read(Path::new(&a[14]),2048)?)?;let rb=sha(&read(Path::new(&a[18]),2048)?)?;
+   let sa=sha(&read(Path::new(&a[15]),64)?)?;let sb=sha(&read(Path::new(&a[19]),64)?)?;
+   let line=row(rows.len()+1,&a[13],&freeze,&ka,&kb,&ra,&rb,&sa,&sb,&current)?;
    append(dir,&rows,&line)?;
-   Ok(format!("SAPPHON319|1|record=VERIFIED_SOURCE_OWNED_PAIR_RETAINED|rows={}|head={}|challenge={}|frozen_dual_ledger_sha256={freeze}|independent_authentication=UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",rows.len()+1,line.trim().rsplit('|').next().unwrap_or("NONE"),a[12]))
+   Ok(format!("SAPPHON319|1|record=VERIFIED_SOURCE_OWNED_PAIR_RETAINED|rows={}|head={}|challenge={}|frozen_dual_ledger_sha256={freeze}|independent_authentication=UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",rows.len()+1,line.trim().rsplit('|').next().unwrap_or("NONE"),a[13]))
   },
   (Some("audit"),3)|(Some("audit"),4)=>{
    let dir=Path::new(&a[2]);let _guard=Guard::acquire(dir)?;let rows=history(dir)?;
