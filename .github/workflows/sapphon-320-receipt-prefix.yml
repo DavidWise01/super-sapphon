@@ -1,0 +1,39 @@
+name: SAPPHON-320 Historical Receipt Prefix Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-320/**'
+      - 'tools/test_sapphon_320_receipt_prefix.py'
+      - '.github/workflows/sapphon-320-receipt-prefix.yml'
+      - 'docs/sapphon/phase-xx/320/**'
+permissions:
+  contents: read
+jobs:
+  frozen-receipt-prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests
+        run: |
+          cargo test --manifest-path rust/sapphon-319/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-320/Cargo.toml --offline --locked
+      - name: Build native source-owned historical verifier
+        run: |
+          cargo build --manifest-path rust/sapphon-319/Cargo.toml --offline --locked --release
+          cargo build --manifest-path rust/sapphon-320/Cargo.toml --offline --locked --release
+      - name: Prefix continuity, rollback, nonce substitution, coordinated rewrite
+        run: |
+          python3 tools/test_sapphon_320_receipt_prefix.py rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 qualification-evidence/320-receipt-prefix-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-320-receipt-prefix-hold
+          path: qualification-evidence/320-*.json
+          retention-days: 30
+          if-no-files-found: warn
