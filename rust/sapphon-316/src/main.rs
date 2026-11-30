@@ -94,7 +94,7 @@ fn append(dir:&Path,rows:&[Entry],line:&str)->Result<(),String>{
  let mut file=if rows.is_empty(){OpenOptions::new().create_new(true).write(true).open(&p).map_err(|_|"CREATE_COLLISION_HOLD")?}
  else{OpenOptions::new().append(true).open(&p).map_err(|_|"APPEND_OPEN_HOLD")?};
  file.write_all(line.as_bytes()).and_then(|_|file.sync_all()).map_err(|_|"LEDGER_SYNC_HOLD")?;
- File::open(dir).and_then(|f|f.sync_all()).map_err(|_|"DIRECTORY_SYNC_HOLD")
+ File::open(dir).and_then(|f|f.sync_all()).map_err(|_|"DIRECTORY_SYNC_HOLD".to_owned())
 }
 fn operation(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
