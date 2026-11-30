@@ -91,7 +91,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon316-") as tmp:
  attacker_message=message(compromised,attacker_pub,compromised_anchor,attacker_nonce,"attacker")
  attacker_sig=sign(attacker_priv,attacker_message,"attacker")
  assert "GENERATION_PINNED_SIGNED_NONCE_RETAINED" in consume(compromised,attacker_pub,compromised_anchor,attacker_message,attacker_sig,attacker_nonce,history=compromised_used).stdout
- assert "DETACHED_HIGHWATER_MISMATCH_HOLD" in run(B315,"readback",compromised,anchor2,ok=False).stderr
+ assert "DETACHED_HIGHWATER_CHANGED_HOLD" in run(B315,"readback",compromised,anchor2,ok=False).stderr
  assert "DETACHED_HIGHWATER_MISMATCH_HOLD" in run(B316,"readback",compromised_used,used2,ok=False).stderr
  replaced_anchor=anchor(B316,compromised_used,"attacker-used")
  assert "EXACT_SOURCE_OWNED" in run(B316,"readback",compromised_used,replaced_anchor).stdout
