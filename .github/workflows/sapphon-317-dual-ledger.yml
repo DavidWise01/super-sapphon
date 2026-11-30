@@ -1,0 +1,41 @@
+name: SAPPHON-317 Cross-Generation Dual-Ledger Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-317/**'
+      - 'tools/test_sapphon_317_dual_ledger.py'
+      - '.github/workflows/sapphon-317-dual-ledger.yml'
+      - 'docs/sapphon/phase-xx/317/**'
+permissions:
+  contents: read
+jobs:
+  dual-ledger-reconciliation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust regression
+        run: |
+          cargo test --manifest-path rust/sapphon-315/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-316/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-317/Cargo.toml --offline --locked
+      - name: Build trusted source-owned native ancestry chain
+        run: |
+          for n in 315 316 317; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Dual ledger retained prefix with authentic Ed25519 synthetic challenge rotation
+        run: |
+          python3 tools/test_sapphon_317_dual_ledger.py rust/sapphon-317/target/release/sapphon-317 rust/sapphon-316/target/release/sapphon-316 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/317-dual-ledger-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-317-dual-ledger-prefix-hold
+          path: qualification-evidence/317-*.json
+          if-no-files-found: warn
+          retention-days: 30
