@@ -32,7 +32,7 @@ fn checked(b304:&Path,dir:&Path,tip_anchor:&Path)->Result<History,String>{
   if !o.status.success(){return Err(format!("NATIVE304_{mode}_REJECTED_HOLD"));}
   let t=String::from_utf8(o.stdout).map_err(|_|"NATIVE304_OUTPUT_HOLD")?;
   if t.lines().count()!=1||!t.starts_with("SAPPHON304|1|")||
-   !t.contains("|independent_authentication=UNVERIFIED|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|"){
+   !["|independent_authentication=UNVERIFIED|","|admission=DENY|","|winner=NONE|","|recovery_authorized=false|","|decision=HOLD|"].iter().all(|v|t.contains(v)){
    return Err("NATIVE304_UNTRUSTED_HOLD".into());
   }
   Ok(t)
