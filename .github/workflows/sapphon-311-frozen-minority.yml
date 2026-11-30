@@ -1,0 +1,40 @@
+name: SAPPHON-311 Frozen Minority and Majority Rewrite HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-311/**'
+      - 'tools/test_sapphon_311_frozen_minority.py'
+      - '.github/workflows/sapphon-311-frozen-minority.yml'
+      - 'docs/sapphon/phase-xx/311/**'
+permissions:
+  contents: read
+jobs:
+  frozen-minority-majority-rewrite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-308/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-311/Cargo.toml --locked --offline
+      - name: Build native receipt ancestry verifiers
+        run: |
+          for n in 307 308 311; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Two rewritten majority archives and one frozen minority
+        run: |
+          python3 tools/test_sapphon_311_frozen_minority.py rust/sapphon-311/target/release/sapphon-311 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/311-frozen-minority-HOLD.json
+      - name: Preserve source-owned adversarial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-311-frozen-minority-hold
+          path: qualification-evidence/311-*.json
+          retention-days: 30
+          if-no-files-found: warn
