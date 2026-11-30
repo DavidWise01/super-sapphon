@@ -1,0 +1,39 @@
+name: SAPPHON-316 Rotation-Lineage Signed Challenges HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-316/**'
+      - 'tools/test_sapphon_316_generation_challenges.py'
+      - '.github/workflows/sapphon-316-generation-challenges.yml'
+      - 'docs/sapphon/phase-xx/316/**'
+permissions:
+  contents: read
+jobs:
+  generation-pinned-signed-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-315/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-316/Cargo.toml --offline --locked
+      - name: Build native generation chain
+        run: |
+          cargo build --manifest-path rust/sapphon-315/Cargo.toml --offline --locked --release
+          cargo build --manifest-path rust/sapphon-316/Cargo.toml --offline --locked --release
+      - name: Signed generations, retired signer quarantine and coordinated replacement
+        run: |
+          python3 tools/test_sapphon_316_generation_challenges.py rust/sapphon-316/target/release/sapphon-316 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/316-generation-HOLD.json
+      - name: Preserve signed challenge qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-316-generation-replay-hold
+          path: qualification-evidence/316-*.json
+          retention-days: 30
+          if-no-files-found: warn
