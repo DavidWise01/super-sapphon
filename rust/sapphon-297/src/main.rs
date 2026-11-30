@@ -52,7 +52,7 @@ fn verified_receipt(rec:&Path,sig:&Path,pubkey:&Path)->Result<(String,String,Str
  let text=strfile(rec,2048)?;
  if !text.ends_with('\n')||text.lines().count()!=1{return Err("CHALLENGE_LINES_HOLD".into());}
  let f:Vec<_>=text.trim_end_matches('\n').split('|').collect();
- if f.len()!=12||f[0]!="SAPPHON297"||f[1]!="1"{return Err("CHALLENGE_SCHEMA_HOLD".into());}
+ if f.len()!=13||f[0]!="SAPPHON297"||f[1]!="1"{return Err("CHALLENGE_SCHEMA_HOLD".into());}
  let who=field(&text,"custodian").ok_or("CUSTODIAN_FIELD_HOLD")?;
  let nonce=field(&text,"challenge").ok_or("NONCE_FIELD_HOLD")?;
  let proof=field(&text,"proof_sha256").ok_or("PROOF_FIELD_HOLD")?;
