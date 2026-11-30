@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-306-custody-receipt-exchange"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-306"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
