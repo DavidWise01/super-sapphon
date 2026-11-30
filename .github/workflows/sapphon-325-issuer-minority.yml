@@ -1,0 +1,40 @@
+name: SAPPHON-325 Issuer-Separated Minority Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-325/**'
+      - 'tools/test_sapphon_325_issuer_minority.py'
+      - '.github/workflows/sapphon-325-issuer-minority.yml'
+      - 'docs/sapphon/phase-xx/325/**'
+permissions:
+  contents: read
+jobs:
+  signed-issuer-separated-minority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests
+        run: |
+          cargo test --manifest-path rust/sapphon-324/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-325/Cargo.toml --offline --locked
+      - name: Build native Rust historical verifier chain
+        run: |
+          for n in 319 320 321 322 323 324 325; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Genuine Ed25519 issuer signatures, key pins, freeze pins, replay and rewriting
+        run: |
+          python3 tools/test_sapphon_325_issuer_minority.py rust/sapphon-325/target/release/sapphon-325 rust/sapphon-324/target/release/sapphon-324 rust/sapphon-323/target/release/sapphon-323 rust/sapphon-322/target/release/sapphon-322 rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 qualification-evidence/325-issuer-minority-HOLD.json
+      - name: Preserve signed issuer qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-325-issuer-minority-hold
+          path: qualification-evidence/325-*.json
+          retention-days: 30
+          if-no-files-found: warn
