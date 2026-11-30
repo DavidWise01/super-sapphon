@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon318-") as temp:
  assert "SHARED_SIGNING_KEY_NO_INDEPENDENCE_HOLD" in compare(world0,frozen,a,shared).stdout
  same_label=receipt("same-label",frozen,sb,pb,"claimed_A")
  assert "DUPLICATE_CONTROLLER_LABEL_NO_INDEPENDENCE_HOLD" in compare(world0,frozen,a,same_label).stdout
- assert "RECEIPT_CHALLENGE_OR_FREEZE_MISMATCH_HOLD" in compare(world0,frozen,a,b,nonce="e"*64,ok=False).stderr
+ assert "NATIVE317_DUAL_LEDGER_ANCESTRY_REJECTED_HOLD" in compare(world0,frozen,a,b,nonce="e"*64,ok=False).stderr
  forged_sig=root/"forged.sig";forged_sig.write_bytes(b"x"*64)
  assert "ED25519_SIGNATURE_INVALID_HOLD" in compare(world0,frozen,a,(b[0],forged_sig,b[2],b[3]),ok=False).stderr
  assert "PINNED_KEY_REPLACED_HOLD" in compare(world0,frozen,a,(b[0],b[1],pa,b[3]),ok=False).stderr
