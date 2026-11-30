@@ -55,7 +55,7 @@ fn accept(a:&[String])->Result<String,String>{
  if !o.status.success(){return Err("ISSUER_ED25519_SIGNATURE_INVALID_HOLD".into());}
  // SAPPHON324 owns replay persistence/serialization, and itself rechecks freeze and ancestry.
  let o=Command::new(&a[2]).arg("observe").arg(&a[3]).arg(&a[4]).arg(&a[8]).arg(&a[9])
-  .arg(&a[12]).arg(&a[7]).args(&a[13..29]).output().map_err(|_|"NATIVE324_UNAVAILABLE_HOLD")?;
+  .arg(&a[12]).arg(&a[7]).args(&a[13..30]).output().map_err(|_|"NATIVE324_UNAVAILABLE_HOLD")?;
  if !o.status.success(){return Err("NATIVE324_CHALLENGE_REPLAY_OR_ANCESTRY_REJECTED_HOLD".into());}
  let response=String::from_utf8(o.stdout).map_err(|_|"NATIVE324_OUTPUT_UTF8_HOLD")?;
  if response.lines().count()!=1||!response.starts_with("SAPPHON324|1|record=FROZEN_MINORITY_CHALLENGE_RETAINED_HOLD|")||
@@ -70,7 +70,7 @@ fn run(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
   (Some("issue"),7) if a[6]=="stdout"=>
    Ok(challenge(Path::new(&a[2]),Path::new(&a[3]),&a[4],&a[5])?.trim_end().into()),
-  (Some("accept"),29)=>accept(a),
+  (Some("accept"),30)=>accept(a),
   _=>Err("USAGE issue <issuer_pub> <freeze323> <expected_minor_head> <nonce64> stdout | accept <native324> <registry324> <expected_head> <issuer_pub> <pinned_issuer_key_sha256> <freeze323> <pinned_freeze_sha256> <nonce64> <challenge_file> <signature_file> <native323> <original_cpC> <original_refC> <native322> <native320> <native319> <cpA> <refA> <dirA> <tipA> <cpB> <refB> <dirB> <tipB> <cpC> <refC> <dirC> <tipC>".into())
  }
 }
