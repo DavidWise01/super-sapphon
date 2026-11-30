@@ -1,0 +1,40 @@
+name: SAPPHON-313 Pinned External Reference Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-313/**'
+      - 'tools/test_sapphon_313_signed_reference.py'
+      - '.github/workflows/sapphon-313-reference-challenge.yml'
+      - 'docs/sapphon/phase-xx/313/**'
+permissions:
+  contents: read
+jobs:
+  pinned-reference-challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-312/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-313/Cargo.toml --offline --locked
+      - name: Compile native continuity chain
+        run: |
+          for n in 307 308 311 312 313; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Verify signed reference, pinned key and compromised controller threat
+        run: |
+          python3 tools/test_sapphon_313_signed_reference.py rust/sapphon-313/target/release/sapphon-313 rust/sapphon-312/target/release/sapphon-312 rust/sapphon-311/target/release/sapphon-311 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/313-signed-reference-HOLD.json
+      - name: Retain bounded qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-313-pinned-reference-hold
+          path: qualification-evidence/313-*.json
+          if-no-files-found: warn
+          retention-days: 30
