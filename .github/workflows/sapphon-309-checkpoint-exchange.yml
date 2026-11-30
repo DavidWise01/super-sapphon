@@ -1,0 +1,40 @@
+name: SAPPHON-309 Detached Checkpoint Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-309/**'
+      - 'tools/test_sapphon_309_checkpoint_exchange.py'
+      - '.github/workflows/sapphon-309-checkpoint-exchange.yml'
+      - 'docs/sapphon/phase-xx/309/**'
+permissions:
+  contents: read
+jobs:
+  detached-two-checkpoint-exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-308/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-309/Cargo.toml --offline --locked
+      - name: Build qualified receipt ancestry chain
+        run: |
+          cargo build --manifest-path rust/sapphon-307/Cargo.toml --offline --locked --release
+          cargo build --manifest-path rust/sapphon-308/Cargo.toml --offline --locked --release
+          cargo build --manifest-path rust/sapphon-309/Cargo.toml --offline --locked --release
+      - name: Verify paired checkpoint references, divergent challenges, rollback and total rewrite
+        run: |
+          python3 tools/test_sapphon_309_checkpoint_exchange.py rust/sapphon-309/target/release/sapphon-309 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/309-checkpoint-exchange-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-309-two-checkpoint-exchange-hold
+          path: qualification-evidence/309-*.json
+          retention-days: 30
+          if-no-files-found: warn
