@@ -1,0 +1,40 @@
+name: SAPPHON-324 Frozen Minority Challenge Replay Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-324/**'
+      - 'tools/test_sapphon_324_minority_challenges.py'
+      - '.github/workflows/sapphon-324-minority-challenges.yml'
+      - 'docs/sapphon/phase-xx/324/**'
+permissions:
+  contents: read
+jobs:
+  frozen-minority-session-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-323/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-324/Cargo.toml --offline --locked
+      - name: Build native ancestry and minority replay pipeline
+        run: |
+          for n in 319 320 321 322 323 324; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two distinct challenges, replay rejection, retained pin and minority rewriting
+        run: |
+          python3 tools/test_sapphon_324_minority_challenges.py rust/sapphon-324/target/release/sapphon-324 rust/sapphon-323/target/release/sapphon-323 rust/sapphon-322/target/release/sapphon-322 rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 qualification-evidence/324-minority-challenges-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-324-minority-replay-hold
+          path: qualification-evidence/324-*.json
+          if-no-files-found: warn
+          retention-days: 30
