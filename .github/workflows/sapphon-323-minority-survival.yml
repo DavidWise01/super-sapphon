@@ -1,0 +1,40 @@
+name: SAPPHON-323 Frozen Minority Survival Across Sessions HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-323/**'
+      - 'tools/test_sapphon_323_minority_survival.py'
+      - '.github/workflows/sapphon-323-minority-survival.yml'
+      - 'docs/sapphon/phase-xx/323/**'
+permissions:
+  contents: read
+jobs:
+  preserved-minority-c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-322/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-323/Cargo.toml --offline --locked
+      - name: Build historical ancestry verification chain
+        run: |
+          for n in 319 320 321 322 323; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Frozen minority preservation and coordinated all-reference rewriting
+        run: |
+          python3 tools/test_sapphon_323_minority_survival.py rust/sapphon-323/target/release/sapphon-323 rust/sapphon-322/target/release/sapphon-322 rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 qualification-evidence/323-minority-survival-HOLD.json
+      - name: Preserve source-owned verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-323-minority-survival-hold
+          path: qualification-evidence/323-*.json
+          retention-days: 30
+          if-no-files-found: warn
