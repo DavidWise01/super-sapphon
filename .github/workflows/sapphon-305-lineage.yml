@@ -1,0 +1,39 @@
+name: SAPPHON-305 Detached Issuance Lineage HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-305/**'
+      - 'tools/test_sapphon_305_lineage.py'
+      - '.github/workflows/sapphon-305-lineage.yml'
+      - 'docs/sapphon/phase-xx/305/**'
+permissions:
+  contents: read
+jobs:
+  retained-issuance-lineage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-304/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-305/Cargo.toml --offline --locked
+      - name: Build source-owned issuance chain
+        run: |
+          cargo build --manifest-path rust/sapphon-304/Cargo.toml --offline --locked --release
+          cargo build --manifest-path rust/sapphon-305/Cargo.toml --offline --locked --release
+      - name: Challenge ancestry, valid extension, rollback and full replacement
+        run: |
+          python3 tools/test_sapphon_305_lineage.py rust/sapphon-305/target/release/sapphon-305 rust/sapphon-304/target/release/sapphon-304 qualification-evidence/305-lineage-HOLD.json
+      - name: Retain structural qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-305-detached-issuance-lineage-hold
+          path: qualification-evidence/305-*.json
+          retention-days: 30
+          if-no-files-found: warn
