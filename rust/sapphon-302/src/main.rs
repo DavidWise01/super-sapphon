@@ -69,18 +69,18 @@ fn pin(p:&Path)->Result<Pin,String>{
 }
 fn operate(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
-  (Some("capture"),12)=>{
+  (Some("capture"),13)=>{
    // capture <300> <299> <298> A anchorA B anchorB C anchorC nonce stdout
-   if a[11]!="stdout"{return Err("STDOUT_ONLY_HOLD".into());}
-   let (class,heads)=trio(Path::new(&a[2]),&a[3..10])?;
-   let body=pin_body(&class,&heads,&a[10])?;
+   if a[12]!="stdout"{return Err("STDOUT_ONLY_HOLD".into());}
+   let (class,heads)=trio(Path::new(&a[2]),&a[3..11])?;
+   let body=pin_body(&class,&heads,&a[11])?;
    Ok(format!("{}PIN_SHA256|{}",body,sha(body.as_bytes())?).trim_end_matches('\n').into())
   },
-  (Some("verify"),12)=>{
+  (Some("verify"),13)=>{
    // verify <pin> <300> <299> <298> A anchorA B anchorB C anchorC challenge
    let reference=pin(Path::new(&a[2]))?;
-   if !h64(&a[11])||reference.challenge!=a[11]{return Err("PIN_CHALLENGE_MISMATCH_HOLD".into());}
-   let (class,heads)=trio(Path::new(&a[3]),&a[4..11])?;
+   if !h64(&a[12])||reference.challenge!=a[12]{return Err("PIN_CHALLENGE_MISMATCH_HOLD".into());}
+   let (class,heads)=trio(Path::new(&a[3]),&a[4..12])?;
    if heads!=reference.heads||class!=reference.class{return Err("COORDINATED_REWRITE_DETECTED_BY_RETAINED_PIN_HOLD".into());}
    Ok(format!("SAPPHON302|1|verification=EXACT_CALLER_PINNED_HIGHWATER|pin_sha256={}|head_a={}|head_b={}|head_c={}|challenge={}|independent_custody=UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",reference.digest,heads[0],heads[1],heads[2],reference.challenge))
   },
