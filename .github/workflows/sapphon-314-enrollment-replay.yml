@@ -1,0 +1,40 @@
+name: SAPPHON-314 Pinned Custody Enrollment and Challenge Replay HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-314/**'
+      - 'tools/test_sapphon_314_enrollment_replay.py'
+      - '.github/workflows/sapphon-314-enrollment-replay.yml'
+      - 'docs/sapphon/phase-xx/314/**'
+permissions:
+  contents: read
+jobs:
+  challenge-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-313/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-314/Cargo.toml --offline --locked
+      - name: Native signing and historical ancestry chain
+        run: |
+          for n in 307 308 311 312 313 314; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Pinned enrollment and real Ed25519 replay qualification
+        run: |
+          python3 tools/test_sapphon_314_enrollment_replay.py rust/sapphon-314/target/release/sapphon-314 rust/sapphon-313/target/release/sapphon-313 rust/sapphon-312/target/release/sapphon-312 rust/sapphon-311/target/release/sapphon-311 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/314-custodian-replay-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-314-enrollment-replay-hold
+          path: qualification-evidence/314-*.json
+          retention-days: 30
+          if-no-files-found: warn
