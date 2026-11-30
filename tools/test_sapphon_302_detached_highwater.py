@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon302-") as t:
  assert "PIN_CHALLENGE_MISMATCH_HOLD" in verify(pin,"2"*64,ok=False).stderr
  tampered=root/"tampered.pin"
  tampered.write_text(pin.read_text().replace("head_a=","head_x=",1))
- assert "PIN_SCHEMA_HOLD" in verify(tampered,ok=False).stderr
+ assert "PIN_HEAD_A_HOLD" in verify(tampered,ok=False).stderr
  shortened=root/"short.pin";shortened.write_bytes(old[:-2])
  assert "PIN_LINES_HOLD" in verify(shortened,ok=False).stderr
  # Full rollback to the original source-owned record makes the original pin match again.
