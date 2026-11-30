@@ -1,0 +1,39 @@
+name: SAPPHON-299 Signed Challenge Archive Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-299/**'
+      - 'tools/test_sapphon_299_cross_archive.py'
+      - '.github/workflows/sapphon-299-reconcile.yml'
+      - 'docs/sapphon/phase-xx/299/**'
+permissions:
+  contents: read
+jobs:
+  source-owned-cross-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-299/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-298/Cargo.toml --locked --offline
+      - name: Build native structural audit chain
+        run: |
+          cargo build --manifest-path rust/sapphon-298/Cargo.toml --locked --offline --release
+          cargo build --manifest-path rust/sapphon-299/Cargo.toml --locked --offline --release
+      - name: Qualify exact anchor, divergent suffix and rollback behavior
+        run: |
+          python3 tools/test_sapphon_299_cross_archive.py rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/299-structural-HOLD.json
+      - name: Preserve structural qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-299-source-owned-reconciliation-hold
+          path: qualification-evidence/299-*.json
+          retention-days: 30
+          if-no-files-found: warn
