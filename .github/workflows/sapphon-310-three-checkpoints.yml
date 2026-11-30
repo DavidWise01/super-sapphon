@@ -1,0 +1,40 @@
+name: SAPPHON-310 Three-Session Checkpoint Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-310/**'
+      - 'tools/test_sapphon_310_three_checkpoints.py'
+      - '.github/workflows/sapphon-310-three-checkpoints.yml'
+      - 'docs/sapphon/phase-xx/310/**'
+permissions:
+  contents: read
+jobs:
+  three-session-source-owned-claims:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-309/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-310/Cargo.toml --locked --offline
+      - name: Build native checkpoint qualification chain
+        run: |
+          for n in 307 308 309 310; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Three-way ancestry, minority retention, replay and coordinated rewrite
+        run: |
+          python3 tools/test_sapphon_310_three_checkpoints.py rust/sapphon-310/target/release/sapphon-310 rust/sapphon-309/target/release/sapphon-309 rust/sapphon-308/target/release/sapphon-308 rust/sapphon-307/target/release/sapphon-307 qualification-evidence/310-checkpoint-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-310-three-checkpoint-hold
+          path: qualification-evidence/310-*.json
+          retention-days: 30
+          if-no-files-found: warn
