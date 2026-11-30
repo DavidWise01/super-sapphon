@@ -1,0 +1,40 @@
+name: SAPPHON-304 Persistent Issuance and Replay HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-304/**'
+      - 'tools/test_sapphon_304_issuance.py'
+      - '.github/workflows/sapphon-304-issuance.yml'
+      - 'docs/sapphon/phase-xx/304/**'
+permissions:
+  contents: read
+jobs:
+  persistent-challenge-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests
+        run: |
+          cargo test --manifest-path rust/sapphon-304/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-303/Cargo.toml --locked --offline
+      - name: Build historical signature and archive chain
+        run: |
+          for n in 298 299 300 302 303 304; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Real signed challenge issuance, restart replay and coordinated rewriting
+        run: |
+          python3 tools/test_sapphon_304_issuance.py rust/sapphon-304/target/release/sapphon-304 rust/sapphon-303/target/release/sapphon-303 rust/sapphon-302/target/release/sapphon-302 rust/sapphon-300/target/release/sapphon-300 rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/304-issued-challenge-HOLD.json
+      - name: Preserve signed source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-304-persistent-issuance-hold
+          path: qualification-evidence/304-*.json
+          retention-days: 30
+          if-no-files-found: warn
