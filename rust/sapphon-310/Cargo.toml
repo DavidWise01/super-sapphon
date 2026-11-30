@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-310-three-checkpoints"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-310"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
