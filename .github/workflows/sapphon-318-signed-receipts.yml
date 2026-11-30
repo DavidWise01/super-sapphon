@@ -1,0 +1,40 @@
+name: SAPPHON-318 Paired Signed Custody Receipt Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-318/**'
+      - 'tools/test_sapphon_318_signed_receipts.py'
+      - '.github/workflows/sapphon-318-signed-receipts.yml'
+      - 'docs/sapphon/phase-xx/318/**'
+permissions:
+  contents: read
+jobs:
+  two-signed-receipts-no-independent-witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-317/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-318/Cargo.toml --offline --locked
+      - name: Build historical native verification chain
+        run: |
+          for n in 315 316 317 318; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 receipt exchange and coordinated full reference substitution
+        run: |
+          python3 tools/test_sapphon_318_signed_receipts.py rust/sapphon-318/target/release/sapphon-318 rust/sapphon-317/target/release/sapphon-317 rust/sapphon-316/target/release/sapphon-316 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/318-two-signed-receipts-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-318-two-signed-custody-receipts-hold
+          path: qualification-evidence/318-*.json
+          retention-days: 30
+          if-no-files-found: warn
