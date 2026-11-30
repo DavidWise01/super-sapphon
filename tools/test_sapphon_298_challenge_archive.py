@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon298-") as t:
  first=signed("custodyA",proof_a,"custodianA",sk,sp,cnonce)
  contradictory=signed("custodyA-fork",proof_b,"custodianA",sk,sp,cnonce)
  cross=signed("custodyB",proof_b,"custodianB",vk,vp,cnonce)
- later=signed("custodyA-next",proof_a,"custodianA",sk,sp,"4"*64)
+ later=signed("custodyA-next",proof_b,"custodianA",sk,sp,"4"*64)
  archive=root/"signed-archive";archive.mkdir()
  def append(claim,ok=True):return run(B298,"append",archive,B297,*claim,ok=ok)
  assert "SOURCE_OWNED_RECORD_HOLD" in append(first).stdout
