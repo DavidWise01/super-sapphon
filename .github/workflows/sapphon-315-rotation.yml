@@ -1,0 +1,38 @@
+name: SAPPHON-315 Protected Enrollment Highwater and Rotation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-315/**'
+      - 'tools/test_sapphon_315_rotation.py'
+      - '.github/workflows/sapphon-315-rotation.yml'
+      - 'docs/sapphon/phase-xx/315/**'
+permissions:
+  contents: read
+jobs:
+  rotation-and-retired-key-quarantine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-314/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-315/Cargo.toml --locked --offline
+      - name: Build native key rotation verifier
+        run: |
+          cargo build --manifest-path rust/sapphon-315/Cargo.toml --locked --offline --release
+      - name: Ed25519 dual signatures, key history, replay and protected reference checks
+        run: |
+          python3 tools/test_sapphon_315_rotation.py rust/sapphon-315/target/release/sapphon-315 qualification-evidence/315-rotation-HOLD.json
+      - name: Preserve source-owned adversarial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-315-enrollment-rotation-hold
+          path: qualification-evidence/315-*.json
+          retention-days: 30
+          if-no-files-found: warn
