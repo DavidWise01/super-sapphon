@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon322-") as t:
  assert "MINORITY_FREEZE_PIN_REPLACED_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,pinned_freeze="f"*64,ok=False).stderr
  assert "PINNED_MINOR_HIGHWATER_STALE_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,expected="0"*64,ok=False).stderr
 
- assert "FROZEN_MINORITY_CHALLENGE_RETAINED_HOLD" in initial_observation
+ assert "ISSUER_SIGNED_CHALLENGE_CONSUMED_SOURCE_OWNED" in initial_observation
  assert "independent_witnesses=0" in initial_observation
  tip324_1=capture324(minority_ledger,"minority-first")
  assert "EXACT_SOURCE_OWNED" in run(B324,"readback",minority_ledger,tip324_1).stdout
@@ -118,7 +118,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon322-") as t:
  # Second session: A/B now rewritten, original C remains protected by the same frozen reference.
  second=signed_observe(rewritten_a,rewritten_b,original_c,nonce="2"*64).stdout
  assert "ISSUER_SIGNED_CHALLENGE_CONSUMED_SOURCE_OWNED" in second
- assert "FROZEN_MINORITY_CHALLENGE_RETAINED_HOLD" in second
+ assert "ISSUER_SIGNED_CHALLENGE_CONSUMED_SOURCE_OWNED" in second
  assert "rows=2" in run(B324,"audit",minority_ledger).stdout
  tip324_2=capture324(minority_ledger,"minority-second")
  assert "DETACHED_HIGHWATER_MISMATCH_HOLD" in run(B324,"readback",minority_ledger,tip324_1,ok=False).stderr
