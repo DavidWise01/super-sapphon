@@ -1,0 +1,41 @@
+name: SAPPHON-295 Cross-Archive Highwater Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-295/**'
+      - 'tools/test_sapphon_295_cross_archive.py'
+      - '.github/workflows/sapphon-295-cross-archive.yml'
+      - 'docs/sapphon/phase-xx/295/**'
+permissions:
+  contents: read
+jobs:
+  cross-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust unit tests
+        run: |
+          cargo test --manifest-path rust/sapphon-295/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-294/Cargo.toml --locked --offline
+      - name: Build native historical evidence chain
+        run: |
+          for n in 282 283 284 285 287 288 289 290 291 292 294 295; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Cross-archive native signatures, fork, prefix and retained rollback
+        run: |
+          ulimit -c 0
+          python3 tools/test_sapphon_295_cross_archive.py rust/sapphon-295/target/release/sapphon-295 rust/sapphon-294/target/release/sapphon-294 rust/sapphon-292/target/release/sapphon-292 rust/sapphon-291/target/release/sapphon-291 rust/sapphon-290/target/release/sapphon-290 rust/sapphon-289/target/release/sapphon-289 rust/sapphon-288/target/release/sapphon-288 rust/sapphon-287/target/release/sapphon-287 rust/sapphon-285/target/release/sapphon-285 rust/sapphon-284/target/release/sapphon-284 rust/sapphon-283/target/release/sapphon-283 rust/sapphon-282/target/release/sapphon-282 qualification-evidence/295-cross-archive-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-295-cross-archive-detached-hold
+          path: qualification-evidence/295-*.json
+          retention-days: 30
+          if-no-files-found: warn
