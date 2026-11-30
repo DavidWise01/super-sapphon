@@ -1,0 +1,41 @@
+name: SAPPHON-303 Signed Pin Custody Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-303/**'
+      - 'tools/test_sapphon_303_signed_pin.py'
+      - '.github/workflows/sapphon-303-signed-pin.yml'
+      - 'docs/sapphon/phase-xx/303/**'
+permissions:
+  contents: read
+jobs:
+  signed-source-owned-pin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit tests
+        run: |
+          for n in 302 303; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline
+          done
+      - name: Compile native verification chain
+        run: |
+          for n in 298 299 300 302 303; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Verify signed pin challenge and shared-controller rewrite
+        run: |
+          python3 tools/test_sapphon_303_signed_pin.py rust/sapphon-303/target/release/sapphon-303 rust/sapphon-302/target/release/sapphon-302 rust/sapphon-300/target/release/sapphon-300 rust/sapphon-299/target/release/sapphon-299 rust/sapphon-298/target/release/sapphon-298 qualification-evidence/303-signed-pin-HOLD.json
+      - name: Retain source-owned qualification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-303-signed-pin-hold
+          path: qualification-evidence/303-*.json
+          retention-days: 30
+          if-no-files-found: warn
