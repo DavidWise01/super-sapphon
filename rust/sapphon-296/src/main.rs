@@ -83,7 +83,8 @@ fn proof(cp:&Checkpoint,history:&History,nonce:&str)->Result<String,String>{
  let observed_head=prefix.last().and_then(|r|r.rsplit('|').next()).ok_or("ANCESTOR_HEAD_MISSING_HOLD")?;
  if observed_head!=cp.head||hash((prefix.join("\n")+"\n").as_bytes())?!=cp.prefix{return Err("SUBSTITUTED_ANCESTRY_HOLD".into());}
  let suffix=&history.rows[cp.rows..];
- let suffix_hash=hash(if suffix.is_empty(){b"".as_slice()}else{(suffix.join("\n")+"\n").as_bytes()})?;
+ let suffix_bytes=if suffix.is_empty(){String::new()}else{suffix.join("\n")+"\n"};
+ let suffix_hash=hash(suffix_bytes.as_bytes())?;
  let body=format!("SAPPHON296PROOF|1|checkpoint_sha256={}|checkpoint_rows={}|checkpoint_head={}|tip_rows={}|tip_head={}|suffix_rows={}|suffix_sha256={suffix_hash}|challenge={nonce}|proof=SOURCE_OWNED_INCLUSION|independent_authentication=UNVERIFIED|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw\n",cp.digest,cp.rows,cp.head,history.rows.len(),history.head,suffix.len());
  sealed(&body,"PROOF_SHA256")
 }
