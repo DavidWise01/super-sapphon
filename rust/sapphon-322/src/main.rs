@@ -77,7 +77,8 @@ fn load(slot:&str,bin320:&Path,bin319:&Path,cp:&Path,pin:&Path,dir:&Path,tip:&Pa
  if rows.len()<n||rows.len()>1024{return Err("ARCHIVE_ROWS_HOLD".into());}
  let actual=rows.last().and_then(|r|r.rsplit('|').next()).ok_or("ARCHIVE_EMPTY_HOLD")?;
  if !h64(actual)||field(&s,"current_head")!=Some(actual){return Err("ARCHIVE_CURRENT_HEAD_MISMATCH_HOLD".into());}
- Ok(Copy{slot:slot.into(),rows,cp_rows:n,cp_head:head,cp_digest:digest,cp_session:session,archive_head:actual.into()})
+ let current_head=actual.to_owned();
+ Ok(Copy{slot:slot.into(),rows,cp_rows:n,cp_head:head,cp_digest:digest,cp_session:session,archive_head:current_head})
 }
 fn relationship(a:&Copy,b:&Copy)->&'static str{
  let min=a.rows.len().min(b.rows.len());
