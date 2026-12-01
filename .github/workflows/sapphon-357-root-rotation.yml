@@ -1,0 +1,35 @@
+name: SAPPHON-357 Trust Root Rotation and Coordinated Repinning HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-357/**'
+      - 'tools/test_sapphon_357_root_rotation.py'
+      - '.github/workflows/sapphon-357-root-rotation.yml'
+      - 'docs/sapphon/phase-xx/357/**'
+permissions:
+  contents: read
+jobs:
+  trust-root-rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests and release
+        run: |
+          cargo test --manifest-path rust/sapphon-357/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-357/Cargo.toml --offline --locked --release
+      - name: Dual Ed25519 rotation, original pins and coordinated repinning negatives
+        run: |
+          python3 tools/test_sapphon_357_root_rotation.py rust/sapphon-357/target/release/sapphon-357 qualification-evidence/357-root-rotation-HOLD.json
+      - name: Preserve qualification fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-357-root-rotation-hold
+          path: qualification-evidence/357-*.json
+          retention-days: 30
+          if-no-files-found: warn
