@@ -1,0 +1,37 @@
+name: SAPPHON-362 Pinned Custodian Enrollment & Historical Retrieval HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-362/**'
+      - 'tools/test_sapphon_362_enrollment.py'
+      - '.github/workflows/sapphon-362-custodian-enrollment.yml'
+      - 'docs/sapphon/phase-xx/362/**'
+permissions:
+  contents: read
+jobs:
+  pinned-custodian-enrollment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests and release builds
+        run: |
+          for n in 360 361 362; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Genuine Ed25519 enrollment and receipt, revocation and rollback negatives
+        run: |
+          python3 tools/test_sapphon_362_enrollment.py rust/sapphon-362/target/release/sapphon-362 rust/sapphon-361/target/release/sapphon-361 rust/sapphon-360/target/release/sapphon-360 qualification-evidence/362-enrollment-HOLD.json
+      - name: Preserve evidence without granting admission
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-362-enrollment-hold
+          path: qualification-evidence/362-*.json
+          retention-days: 30
+          if-no-files-found: warn
