@@ -62,17 +62,17 @@ fn claim(bytes:&[u8],witness:&str,e:&Enrollment)->Result<(),String>{
 fn verify(a:&[String])->Result<String,String>{
  // verify <enroll> <enrollsig> <authoritypub> <authoritypin> <claim343> <claimsig> <witnesspub> <witnesspin> <expectedfreeze> <expectedchallenge>
  let authority=&a[5];let witness=&a[9];
- if !hex(&a[11])||!hex(&a[12]){return Err("EXPECTED_CONTEXT_FORMAT_HOLD".into())}
+ if !hex(&a[10])||!hex(&a[11]){return Err("EXPECTED_CONTEXT_FORMAT_HOLD".into())}
  if authority==witness{return Err("KEY_ROLES_COLLAPSED_HOLD".into())}
  let en= signed(Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]),authority)?;
  let e=enrollment(&en,authority)?;
- if e.witness!=*witness||e.freeze!=a[11]||e.challenge!=a[12]{return Err("ENROLLMENT_EXPECTED_CONTEXT_HOLD".into())}
+ if e.witness!=*witness||e.freeze!=a[10]||e.challenge!=a[11]{return Err("ENROLLMENT_EXPECTED_CONTEXT_HOLD".into())}
  let c=signed(Path::new(&a[6]),Path::new(&a[7]),Path::new(&a[8]),witness)?;
  claim(&c,witness,&e)?;
  Ok(format!("SAPPHON344|1|enrollment=AUTHORITY_SIGNATURE_VALID|witness_claim=ED25519_VALID|role_separation=TWO_DISTINCT_PUBLIC_KEYS|epoch={}|custody=INDEPENDENCE_UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",e.epoch))
 }
 fn run(a:&[String])->Result<String,String>{match(a.get(1).map(String::as_str),a.len()){
- (Some("verify"),13)=>verify(a),
+ (Some("verify"),12)=>verify(a),
  _=>Err("USAGE verify <enroll344> <enrollsig> <authoritypub> <authoritysha256> <claim343> <claimsig> <witnesspub> <witnesssha256> <expectedfreeze64> <expectedchallenge64>".into())
 }}
 fn main(){let a:Vec<_>=env::args().collect();match run(&a){Ok(t)=>println!("{t}"),Err(e)=>{eprintln!("HOLD:{e}");exit(2)}}}
