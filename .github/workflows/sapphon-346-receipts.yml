@@ -1,0 +1,37 @@
+name: SAPPHON-346 Persistent External-Receipt Qualification HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-346/**'
+      - 'tools/test_sapphon_346_receipts.py'
+      - '.github/workflows/sapphon-346-receipts.yml'
+      - 'docs/sapphon/phase-xx/346/**'
+permissions:
+  contents: read
+jobs:
+  persistent-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust test and release builds
+        run: |
+          for n in 344 345 346; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Multi-session signed attestation, replay and rollback qualification
+        run: |
+          python3 tools/test_sapphon_346_receipts.py rust/sapphon-346/target/release/sapphon-346 rust/sapphon-345/target/release/sapphon-345 rust/sapphon-344/target/release/sapphon-344 qualification-evidence/346-receipt-journal-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-346-receipts-hold
+          path: qualification-evidence/346-*.json
+          retention-days: 30
+          if-no-files-found: warn
