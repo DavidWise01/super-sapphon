@@ -1,0 +1,37 @@
+name: SAPPHON-356 Root-Delegated Custodian Retrieval HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-356/**'
+      - 'tools/test_sapphon_356_retrieval.py'
+      - '.github/workflows/sapphon-356-root-retrieval.yml'
+      - 'docs/sapphon/phase-xx/356/**'
+permissions:
+  contents: read
+jobs:
+  root-delegated-retrieval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust test and release
+        run: |
+          for n in 354 355 356; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 delegated retrieval and adversarial proof
+        run: |
+          python3 tools/test_sapphon_356_retrieval.py rust/sapphon-356/target/release/sapphon-356 rust/sapphon-355/target/release/sapphon-355 rust/sapphon-354/target/release/sapphon-354 qualification-evidence/356-root-retrieval-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-356-root-retrieval-hold
+          path: qualification-evidence/356-*.json
+          retention-days: 30
+          if-no-files-found: warn
