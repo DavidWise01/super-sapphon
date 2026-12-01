@@ -1,0 +1,37 @@
+name: SAPPHON-339 Three Frozen Issuer-Signed History References HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-339/**'
+      - 'tools/test_sapphon_339_three_frozen.py'
+      - '.github/workflows/sapphon-339-three-frozen.yml'
+      - 'docs/sapphon/phase-xx/339/**'
+permissions:
+  contents: read
+jobs:
+  three-frozen-signed-histories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline predecessor and current Rust tests
+        run: |
+          for n in 337 338 339; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Six-direction signed-highwater triangulation, frozen C and coordinated A B rewrite
+        run: |
+          python3 tools/test_sapphon_339_three_frozen.py rust/sapphon-339/target/release/sapphon-339 rust/sapphon-338/target/release/sapphon-338 rust/sapphon-337/target/release/sapphon-337 qualification-evidence/339-three-frozen-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-339-three-frozen-hold
+          path: qualification-evidence/339-*.json
+          retention-days: 30
+          if-no-files-found: warn
