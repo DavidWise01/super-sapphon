@@ -1,0 +1,37 @@
+name: SAPPHON-352 Signed Revocation Witness Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-352/**'
+      - 'tools/test_sapphon_352_witnesses.py'
+      - '.github/workflows/sapphon-352-witnesses.yml'
+      - 'docs/sapphon/phase-xx/352/**'
+permissions:
+  contents: read
+jobs:
+  signed-historical-witnesses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests and release builds
+        run: |
+          for n in 351 352; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 witness consistency and historical rollback negatives
+        run: |
+          python3 tools/test_sapphon_352_witnesses.py rust/sapphon-352/target/release/sapphon-352 rust/sapphon-351/target/release/sapphon-351 qualification-evidence/352-signed-witnesses-HOLD.json
+      - name: Preserve signed-witness qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-352-witness-hold
+          path: qualification-evidence/352-*.json
+          retention-days: 30
+          if-no-files-found: warn
