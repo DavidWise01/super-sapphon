@@ -102,8 +102,10 @@ with tempfile.TemporaryDirectory(prefix="sapphon322-") as t:
   run("openssl","pkeyutl","-sign","-rawin","-inkey",key,"-in",msg,"-out",sig)
   envelope=root/(msg.stem+".generation")
   # prepare fails closed for retired issuers/stale registry anchors.
-  proposed=run(B326,"prepare",B315,issuer_reg,issuer_ref,public,frozen,h,nonce,"stdout",ok=ok)
-  if not ok and proposed.returncode!=0:return proposed
+  proposed=subprocess.run([str(x) for x in (B326,"prepare",B315,issuer_reg,issuer_ref,public,frozen,h,nonce,"stdout")],text=True,capture_output=True,timeout=30)
+  if proposed.returncode!=0:
+   if ok:raise AssertionError(("prepare rejected unexpected",proposed.stderr))
+   return proposed
   envelope.write_text(proposed.stdout)
   generation_sig=root/(msg.stem+".generation.sig")
   run("openssl","pkeyutl","-sign","-rawin","-inkey",key,"-in",envelope,"-out",generation_sig)
