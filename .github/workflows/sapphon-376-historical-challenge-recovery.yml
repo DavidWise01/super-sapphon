@@ -1,0 +1,37 @@
+name: SAPPHON-376 Complete Signed Challenge Recovery HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-376/**'
+      - 'tools/test_sapphon_376_recovery.py'
+      - '.github/workflows/sapphon-376-historical-challenge-recovery.yml'
+      - 'docs/sapphon/phase-xx/376/**'
+permissions:
+  contents: read
+jobs:
+  historical-challenge-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release qualification
+        run: |
+          for n in 375 376; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Fresh-process historical Ed25519 challenge re-verification and recovery attacks
+        run: |
+          python3 tools/test_sapphon_376_recovery.py rust/sapphon-376/target/release/sapphon-376 rust/sapphon-375/target/release/sapphon-375 qualification-evidence/376-historical-response-HOLD.json
+      - name: Retain qualified source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-376-challenge-recovery-hold
+          path: qualification-evidence/376-*.json
+          retention-days: 30
+          if-no-files-found: warn
