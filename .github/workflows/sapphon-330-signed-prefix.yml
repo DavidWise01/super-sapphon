@@ -1,0 +1,41 @@
+name: SAPPHON-330 Signed Challenge Historical Prefix HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-330/**'
+      - 'tools/test_sapphon_330_signed_prefix.py'
+      - '.github/workflows/sapphon-330-signed-prefix.yml'
+      - 'docs/sapphon/phase-xx/330/**'
+permissions:
+  contents: read
+jobs:
+  frozen-signed-challenge-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests
+        run: |
+          for n in 315 324 327 328 329 330; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline
+          done
+      - name: Native Rust release verification chain
+        run: |
+          for n in 315 324 327 328 329 330; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Actual signed challenges plus historical prefix adversarial qualification
+        run: |
+          python3 tools/test_sapphon_330_signed_prefix.py rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 rust/sapphon-328/target/release/sapphon-328 rust/sapphon-327/target/release/sapphon-327 rust/sapphon-315/target/release/sapphon-315 rust/sapphon-324/target/release/sapphon-324 qualification-evidence/330-signed-prefix-HOLD.json
+      - name: Retain qualification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-330-signed-challenge-prefix-hold
+          path: qualification-evidence/330-*.json
+          retention-days: 30
+          if-no-files-found: warn
