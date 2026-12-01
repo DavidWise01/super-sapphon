@@ -1,0 +1,35 @@
+name: SAPPHON-351 Externally Pinned Revocation Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-351/**'
+      - 'tools/test_sapphon_351_revocation_anchor.py'
+      - '.github/workflows/sapphon-351-revocation-anchor.yml'
+      - 'docs/sapphon/phase-xx/351/**'
+permissions:
+  contents: read
+jobs:
+  anchored-revocation-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release
+        run: |
+          cargo test --manifest-path rust/sapphon-351/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-351/Cargo.toml --offline --locked --release
+      - name: Rollback, fork, replay, re-anchor and revoked identity qualification
+        run: |
+          python3 tools/test_sapphon_351_revocation_anchor.py rust/sapphon-351/target/release/sapphon-351 qualification-evidence/351-revocation-anchor-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-351-revocation-highwater-hold
+          path: qualification-evidence/351-*.json
+          retention-days: 30
+          if-no-files-found: warn
