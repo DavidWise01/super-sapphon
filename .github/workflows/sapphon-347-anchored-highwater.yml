@@ -1,0 +1,35 @@
+name: SAPPHON-347 Anchored Highwater & Coordinated Rollback HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-347/**'
+      - 'tools/test_sapphon_347_anchor.py'
+      - '.github/workflows/sapphon-347-anchored-highwater.yml'
+      - 'docs/sapphon/phase-xx/347/**'
+permissions:
+  contents: read
+jobs:
+  anchored-journal-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust test and release qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-347/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-347/Cargo.toml --offline --locked --release
+      - name: Coordinated rollback, fork, pin substitution regression
+        run: |
+          python3 tools/test_sapphon_347_anchor.py rust/sapphon-347/target/release/sapphon-347 qualification-evidence/347-highwater-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-347-anchored-highwater-hold
+          path: qualification-evidence/347-*.json
+          retention-days: 30
+          if-no-files-found: warn
