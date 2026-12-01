@@ -135,7 +135,7 @@ fn main(){let a:Vec<_>=env::args().collect();match run(&a){Ok(t)=>println!("{t}"
 #[cfg(test)]mod tests{
  use super::*;
  #[test]fn hash_vector(){assert_eq!(sha(b"abc").unwrap(),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")}
- #[test]fn no_resurrection(){let f="a".repeat(64);let g="b".repeat(64);let a="c".repeat(64);let b="d".repeat(64);let mut ledger=header(&f,&g).into_bytes();let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(1,&g,&a,1,2,&"e".repeat(64),&s.head,&f).unwrap().bytes());let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(2,&a,&g,2,3,&"f".repeat(64),&s.head,&f).unwrap().bytes());assert!(parse(&ledger,&f,&g).is_err());let _=b}
+ #[test]fn no_resurrection(){let f="a".repeat(64);let g="b".repeat(64);let a="c".repeat(64);let b="d".repeat(64);let mut ledger=header(&f,&g).into_bytes();let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(1,&g,&a,1,2,&"e".repeat(64),&s.head,&f).unwrap().bytes());let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(2,&a,&g,2,3,&"f".repeat(64),&s.head,&f).unwrap().bytes());assert!(parse(&ledger,&f,&g).is_err());let _=b;}
  #[test]fn refuse_duplicate_rotation(){let f="a".repeat(64);let g="b".repeat(64);let a="c".repeat(64);let b="d".repeat(64);let mut ledger=header(&f,&g).into_bytes();let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(1,&g,&a,1,2,&"e".repeat(64),&s.head,&f).unwrap().bytes());let s=parse(&ledger,&f,&g).unwrap();ledger.extend(entry(2,&a,&b,2,3,&"e".repeat(64),&s.head,&f).unwrap().bytes());assert!(parse(&ledger,&f,&g).is_err())}
  #[test]fn reject_truncation(){let f="a".repeat(64);let g="b".repeat(64);let mut b=header(&f,&g).into_bytes();b.pop();assert!(parse(&b,&f,&g).is_err())}
 }
