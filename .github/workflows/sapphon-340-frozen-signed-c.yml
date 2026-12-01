@@ -1,0 +1,37 @@
+name: SAPPHON-340 Original Signed-Minority C Survival HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-340/**'
+      - 'tools/test_sapphon_340_frozen_signed_c.py'
+      - '.github/workflows/sapphon-340-frozen-signed-c.yml'
+      - 'docs/sapphon/phase-xx/340/**'
+permissions:
+  contents: read
+jobs:
+  original-signed-c-survival:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust tests and release builds
+        run: |
+          for n in 337 338 339 340; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Frozen C survives A/B rewrite, rejects C replacement and preserves HOLD
+        run: |
+          python3 tools/test_sapphon_340_frozen_signed_c.py rust/sapphon-340/target/release/sapphon-340 rust/sapphon-339/target/release/sapphon-339 rust/sapphon-338/target/release/sapphon-338 rust/sapphon-337/target/release/sapphon-337 qualification-evidence/340-frozen-signed-c-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-340-frozen-signed-c-hold
+          path: qualification-evidence/340-*.json
+          retention-days: 30
+          if-no-files-found: warn
