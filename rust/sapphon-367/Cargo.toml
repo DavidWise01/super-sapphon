@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-367-finality-registry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-367"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
