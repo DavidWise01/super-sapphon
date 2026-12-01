@@ -1,0 +1,37 @@
+name: SAPPHON-360 Witness Enrollment & Cross-Session Non-Equivocation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-360/**'
+      - 'tools/test_sapphon_360_witness_history.py'
+      - '.github/workflows/sapphon-360-witness-history.yml'
+      - 'docs/sapphon/phase-xx/360/**'
+permissions:
+  contents: read
+jobs:
+  witness-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release
+        run: |
+          for n in 358 359 360; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two signed sessions, replay, fork, and fixed highwater adversarial regression
+        run: |
+          python3 tools/test_sapphon_360_witness_history.py rust/sapphon-360/target/release/sapphon-360 rust/sapphon-359/target/release/sapphon-359 rust/sapphon-358/target/release/sapphon-358 qualification-evidence/360-witness-history-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-360-witness-history-hold
+          path: qualification-evidence/360-*.json
+          retention-days: 30
+          if-no-files-found: warn
