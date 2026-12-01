@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-329-signed-dual-challenge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-329"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
