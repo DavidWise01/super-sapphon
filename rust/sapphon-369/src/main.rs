@@ -119,12 +119,12 @@ fn record(a:&[String])->Result<String,String>{
  // record <registry369> <root> <enrollment367> <signerA> <signerB> <custA> <custB> <authority>
  // <rust368> <rust367> <history367> <checkpoint367> <outsidepin367> <challenge> <minimum_records>
  // <enrollment368_doc> <enrollment_sig> <authority_pub> <ackA> <sigA> <pubA> <ackB> <sigB> <pubB>
- if a.len()!=27{return Err("RECORD_ARGUMENTS_HOLD".into())}
+ if a.len()!=26{return Err("RECORD_ARGUMENTS_HOLD".into())}
  let c=id(a)?;let p=Path::new(&a[2]);let _l=lock(p)?;
  let before=read(p,CAP)?;let h=parse(&before)?;check(&h,&c)?;
  let minimum=num(&a[16])?;
  let enroll=read(Path::new(&a[17]),4096)?;
- let ra=read(Path::new(&a[21]),4096)?;let rb=read(Path::new(&a[24]),4096)?;
+ let ra=read(Path::new(&a[20]),4096)?;let rb=read(Path::new(&a[23]),4096)?;
  let enroll_hash=sha(&enroll)?;let da=sha(&ra)?;let db=sha(&rb)?;
  if !hex(&a[14])||!hex(&a[15])||minimum==0||da==db||
  h.seen.contains(&a[15])||h.acknowledgments.contains(&da)||h.acknowledgments.contains(&db)||
@@ -132,7 +132,7 @@ fn record(a:&[String])->Result<String,String>{
  let result=Command::new(&a[10]).arg("verify").args([
  &a[12],&a[13],&a[14],&a[3],&a[4],&a[5],&a[6],&a[11],&a[15],&a[16],
  &a[17],&a[18],&a[19],&a[9],&enroll_hash,
- &a[21],&a[22],&a[23],&a[7],&a[24],&a[25],&a[26],&a[8]
+ &a[20],&a[21],&a[22],&a[7],&a[23],&a[24],&a[25],&a[8]
  ]).output().map_err(|_|"NATIVE368_UNAVAILABLE_HOLD")?;
  if !result.status.success(){return Err("NATIVE368_CUSTODY_REJECTED_HOLD".into())}
  let proof=String::from_utf8(result.stdout).map_err(|_|"NATIVE368_UTF8_HOLD")?;
@@ -140,7 +140,7 @@ fn record(a:&[String])->Result<String,String>{
  !proof.contains(&format!("|pinned_records={minimum}|"))||
  !["|independent_witnesses=0|","|quorum_authority=NONE|","|admission=DENY|","|winner=NONE|","|recovery_authorized=false|","|decision=HOLD|watermark=.dlw"].iter().all(|s|proof.contains(s)){return Err("NATIVE368_BOUNDARY_HOLD".into())}
  if before!=read(p,CAP)?||enroll!=read(Path::new(&a[17]),4096)?||
- ra!=read(Path::new(&a[21]),4096)?||rb!=read(Path::new(&a[24]),4096)?{return Err("PREWRITE_SOURCE_CHANGED_HOLD".into())}
+ ra!=read(Path::new(&a[20]),4096)?||rb!=read(Path::new(&a[23]),4096)?{return Err("PREWRITE_SOURCE_CHANGED_HOLD".into())}
  let seq=u64::try_from(h.heads.len()).map_err(|_|"SEQUENCE_OVERFLOW_HOLD")?;
  let observation=Observation{records:minimum,challenge:a[15].clone(),checkpoint:a[14].clone(),enrollment:enroll_hash,a:da,b:db};
  let entry=row(seq,&observation,h.heads.last().ok_or("HEAD_MISSING_HOLD")?)?;
@@ -155,7 +155,7 @@ fn run(a:&[String])->Result<String,String>{match(a.get(1).map(String::as_str),a.
  (Some("init"),10)=>init(a),(Some("audit"),10)=>audit(a),
  (Some("capture"),3)=>capture(Path::new(&a[2])),
  (Some("compare"),7)=>compare(Path::new(&a[2]),Path::new(&a[3]),&a[4],&a[5],&a[6]),
- (Some("record"),27)=>record(a),
+ (Some("record"),26)=>record(a),
  _=>Err("USAGE init|audit <registry> <root> <enroll367> <signerA> <signerB> <custodianA> <custodianB> <authority> | capture <registry> | compare <registry> <checkpoint369> <fixed_pin> <custodianA> <custodianB> | record <registry> <root> <enroll367> <signerA> <signerB> <custodianA> <custodianB> <authority> <rust368> <rust367> <history367> <checkpoint367> <outsidepin> <challenge> <min_records> <enrolldoc> <enrollsig> <authoritypub> <ackA> <sigA> <pubA> <ackB> <sigB> <pubB>".into())
 }}
 fn main(){let a:Vec<_>=env::args().collect();match run(&a){Ok(s)=>println!("{s}"),Err(e)=>{eprintln!("HOLD:{e}");exit(2)}}}
