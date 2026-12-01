@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon339-") as d:
  # A+B rewrite first historical row and extend; C retains original frozen record.
  for s in "AB":install(s,nonces[:2],"attacker-same")
  evil_a=bundle("A","evil-A");evil_b=bundle("B","evil-B")
- assert "NATIVE330_A_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(original["A"],evil_b,original["C"],ok=False).stderr
+ assert "NATIVE338_A_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(original["A"],evil_b,original["C"],ok=False).stderr
  majority=compare(evil_a,evil_b,original["C"]).stdout
  assert "TWO_MATCHING_AB_DIVERGENT_C_HOLD" in majority
  assert "ab=EQUAL" in majority and "ba=EQUAL" in majority
@@ -57,12 +57,12 @@ with tempfile.TemporaryDirectory(prefix="sapphon339-") as d:
  damaged=root/"damaged.ref339"
  damaged.write_text(evil_b[1].read_text().replace("rows=2","rows=9"))
  assert "REFERENCE_B_SUBSTITUTED_HOLD" in compare(evil_a,(evil_b[0],damaged,evil_b[2],evil_b[3]),original["C"],ok=False).stderr
- # Replacing current tip with original anchor fails independent native 329 readback.
- assert "NATIVE330_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,(evil_b[0],evil_b[1],evil_b[2],original["B"][3]),original["C"],ok=False).stderr
+ # Replacing current tip with original anchor fails independent native 337 readback.
+ assert "NATIVE338_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,(evil_b[0],evil_b[1],evil_b[2],original["B"][3]),original["C"],ok=False).stderr
  # Coordinated controller also changes C: unchanged C checkpoint must refuse replacement.
  install("C",nonces[:2],"attacker-same")
  new_c=bundle("C","evil-C")
- assert "NATIVE330_C_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,evil_b,original["C"],ok=False).stderr
+ assert "NATIVE338_C_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,evil_b,original["C"],ok=False).stderr
  forged=compare(evil_a,evil_b,new_c).stdout
  assert "THREE_MATCHING_SOURCE_OWNED_HOLD" in forged
  assert "independently_authenticated_copies=0" in forged
@@ -72,9 +72,9 @@ with tempfile.TemporaryDirectory(prefix="sapphon339-") as d:
  divergent_b=bundle("B","divergent-B")
  diverged=compare(evil_a,divergent_b,new_c).stdout
  assert "TWO_MATCHING_AC_DIVERGENT_B_HOLD" in diverged
- # Malformed row is rejected by native 329 before triangulation.
+ # Malformed row is rejected by native 337 before triangulation.
  (dirs["B"]/"dual-history-challenges-337.log").write_bytes(b"forged\n")
- assert "NATIVE330_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,divergent_b,new_c,ok=False).stderr
+ assert "NATIVE338_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,divergent_b,new_c,ok=False).stderr
  evidence={"schema":"sapphon-332-three-frozen-signed-highwater-triangulation-v1",
   "native_337_338_source_owned_ancestry":True,"six_directional_relationships":True,
   "matching_three_copies_no_quorum":True,"legitimate_ancestor_extension":True,
