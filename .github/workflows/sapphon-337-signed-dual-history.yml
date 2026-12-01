@@ -1,0 +1,41 @@
+name: SAPPHON-337 Issuer-Signed Frozen Dual Highwater and Replay HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-337/**'
+      - 'tools/test_sapphon_337_signed_dual_history.py'
+      - '.github/workflows/sapphon-337-signed-dual-history.yml'
+      - 'docs/sapphon/phase-xx/337/**'
+permissions:
+  contents: read
+jobs:
+  signed-frozen-dual-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression
+        run: |
+          for n in 315 327 329 330 332 333 334 335 336 337; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline
+          done
+      - name: Native release verification chain
+        run: |
+          for n in 315 327 329 330 332 333 334 335 336 337; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --locked --offline --release
+          done
+      - name: Real Ed25519 signed frozen dual highwater, replay and coordinated repinning
+        run: |
+          python3 tools/test_sapphon_337_signed_dual_history.py rust/sapphon-337/target/release/sapphon-337 rust/sapphon-336/target/release/sapphon-336 rust/sapphon-335/target/release/sapphon-335 rust/sapphon-334/target/release/sapphon-334 rust/sapphon-333/target/release/sapphon-333 rust/sapphon-332/target/release/sapphon-332 rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 rust/sapphon-315/target/release/sapphon-315 rust/sapphon-327/target/release/sapphon-327 qualification-evidence/337-signed-dual-highwater-HOLD.json
+      - name: Preserve qualification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-337-signed-dual-highwater-hold
+          path: qualification-evidence/337-*.json
+          retention-days: 30
+          if-no-files-found: warn
