@@ -1,0 +1,41 @@
+name: SAPPHON-326 Issuer Key Lineage and Retired Key HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-326/**'
+      - 'tools/test_sapphon_326_issuer_lineage.py'
+      - '.github/workflows/sapphon-326-issuer-lineage.yml'
+      - 'docs/sapphon/phase-xx/326/**'
+permissions:
+  contents: read
+jobs:
+  issuer-generation-lineage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust issuer and generation tests
+        run: |
+          cargo test --manifest-path rust/sapphon-315/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-325/Cargo.toml --offline --locked
+          cargo test --manifest-path rust/sapphon-326/Cargo.toml --offline --locked
+      - name: Build native Rust chain
+        run: |
+          for n in 315 319 320 322 323 324 325 326; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Qualify real dual-signed issuer rotation and generation pinned challenges
+        run: |
+          python3 tools/test_sapphon_326_issuer_lineage.py rust/sapphon-326/target/release/sapphon-326 rust/sapphon-325/target/release/sapphon-325 rust/sapphon-324/target/release/sapphon-324 rust/sapphon-323/target/release/sapphon-323 rust/sapphon-322/target/release/sapphon-322 rust/sapphon-320/target/release/sapphon-320 rust/sapphon-319/target/release/sapphon-319 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/326-issuer-lineage-HOLD.json
+      - name: Preserve native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-326-issuer-lineage-hold
+          path: qualification-evidence/326-*.json
+          retention-days: 30
+          if-no-files-found: warn
