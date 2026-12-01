@@ -1,0 +1,37 @@
+name: SAPPHON-369 Persistent Custody Acknowledgment History HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-369/**'
+      - 'tools/test_sapphon_369_custody_history.py'
+      - '.github/workflows/sapphon-369-custody-history.yml'
+      - 'docs/sapphon/phase-xx/369/**'
+permissions:
+  contents: read
+jobs:
+  cumulative-custody-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust test and release
+        run: |
+          for n in 367 368 369; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two root-enrolled signed custody sessions and rollback/repinning adversarial tests
+        run: |
+          python3 tools/test_sapphon_369_custody_history.py rust/sapphon-369/target/release/sapphon-369 rust/sapphon-368/target/release/sapphon-368 rust/sapphon-367/target/release/sapphon-367 qualification-evidence/369-custody-history-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-369-custody-history-hold
+          path: qualification-evidence/369-*.json
+          retention-days: 30
+          if-no-files-found: warn
