@@ -1,0 +1,35 @@
+name: SAPPHON-363 Persistent Custodian Revocation History HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-363/**'
+      - 'tools/test_sapphon_363_revocations.py'
+      - '.github/workflows/sapphon-363-custodian-revocation.yml'
+      - 'docs/sapphon/phase-xx/363/**'
+permissions:
+  contents: read
+jobs:
+  root-signed-custodian-revocation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests and release
+        run: |
+          cargo test --manifest-path rust/sapphon-363/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-363/Cargo.toml --offline --locked --release
+      - name: Real root-signed historical revocations and adversarial custody test
+        run: |
+          python3 tools/test_sapphon_363_revocations.py rust/sapphon-363/target/release/sapphon-363 qualification-evidence/363-revocations-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-363-revocations-hold
+          path: qualification-evidence/363-*.json
+          retention-days: 30
+          if-no-files-found: warn
