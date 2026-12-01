@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon339-") as d:
  # Malformed row is rejected by native 337 before triangulation.
  (dirs["B"]/"dual-history-challenges-337.log").write_bytes(b"forged\n")
  assert "NATIVE338_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,divergent_b,new_c,ok=False).stderr
- evidence={"schema":"sapphon-340-frozen-signed-minority-c-survival-v1","original_c_frozen_manifest":True,"ab_rewrite_original_c_survives":True,"later_c_replacement_original_frozen_prefix_rejected":True,"caller_controlled_total_repinning_locally_consistent":True,,
+ evidence={"schema":"sapphon-340-frozen-signed-minority-c-survival-v1","original_c_frozen_manifest":True,"ab_rewrite_original_c_survives":True,"later_c_replacement_original_frozen_prefix_rejected":True,"caller_controlled_total_repinning_locally_consistent":True,
   "native_337_338_source_owned_ancestry":True,"six_directional_relationships":True,
   "matching_three_copies_no_quorum":True,"legitimate_ancestor_extension":True,
   "coordinated_ab_majority_rewrite_vs_frozen_c_detected":True,
