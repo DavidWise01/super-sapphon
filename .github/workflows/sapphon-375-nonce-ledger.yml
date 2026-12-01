@@ -1,0 +1,37 @@
+name: SAPPHON-375 Persistent Custody Nonce Finality HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-375/**'
+      - 'tools/test_sapphon_375_nonces.py'
+      - '.github/workflows/sapphon-375-nonce-ledger.yml'
+      - 'docs/sapphon/phase-xx/375/**'
+permissions:
+  contents: read
+jobs:
+  persistent-nonce-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression tests and release compilation
+        run: |
+          for n in 371 372 373 374 375; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two authenticated custody sessions, replay, conflicting witnesses and rollback
+        run: |
+          python3 tools/test_sapphon_375_nonces.py rust/sapphon-375/target/release/sapphon-375 rust/sapphon-374/target/release/sapphon-374 rust/sapphon-373/target/release/sapphon-373 rust/sapphon-372/target/release/sapphon-372 rust/sapphon-371/target/release/sapphon-371 qualification-evidence/375-nonce-finality-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-375-nonce-ledger-hold
+          path: qualification-evidence/375-*.json
+          retention-days: 30
+          if-no-files-found: warn
