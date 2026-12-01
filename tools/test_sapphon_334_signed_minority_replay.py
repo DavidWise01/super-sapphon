@@ -139,7 +139,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon332-") as d:
  # Malformed row is rejected by native 329 before triangulation.
  (dirs["B"]/"signed-dual-challenges.log").write_bytes(b"forged\n")
  assert "NATIVE330_B_HISTORICAL_PREFIX_REJECTED_HOLD" in compare(evil_a,divergent_b,new_c,ok=False).stderr
- evidence={"schema":"sapphon-334-signed-minority-highwater-v1","two_consumed_challenges":True,"replay_rejected":True,"stale_expected_head_rejected":True,"fixed_original_freeze_digest_required":True,"native_333_preserved_minority_ab_rewrite":True,"original_c_rewrite_rejected":True,"detached_highwater_rollback_rejected":True,"source_owned_total_repinning_still_possible":True,,"original_frozen_c_survives_ab_rewrite":True,"frozen_c_replacement_rejected":True,"new_c_reference_substitution_rejected_against_original_freeze":True,"full_local_reference_replacement_still_non_authoritative":True,
+ evidence={"schema":"sapphon-334-signed-minority-highwater-v1","two_consumed_challenges":True,"replay_rejected":True,"stale_expected_head_rejected":True,"fixed_original_freeze_digest_required":True,"native_333_preserved_minority_ab_rewrite":True,"original_c_rewrite_rejected":True,"detached_highwater_rollback_rejected":True,"source_owned_total_repinning_still_possible":True,"original_frozen_c_survives_ab_rewrite":True,"frozen_c_replacement_rejected":True,"new_c_reference_substitution_rejected_against_original_freeze":True,"full_local_reference_replacement_still_non_authoritative":True,
   "native_329_330_source_owned_ancestry":True,"six_directional_relationships":True,
   "matching_three_copies_no_quorum":True,"legitimate_ancestor_extension":True,
   "coordinated_ab_majority_rewrite_vs_frozen_c_detected":True,
