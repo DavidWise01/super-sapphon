@@ -1,0 +1,37 @@
+name: SAPPHON-367 Persistent Signed-Finality Registry HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-367/**'
+      - 'tools/test_sapphon_367_finality_registry.py'
+      - '.github/workflows/sapphon-367-finality-registry.yml'
+      - 'docs/sapphon/phase-xx/367/**'
+permissions:
+  contents: read
+jobs:
+  source-owned-finality-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release compilation
+        run: |
+          for n in 365 366 367; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Authenticated finality sessions and adversarial highwater
+        run: |
+          python3 tools/test_sapphon_367_finality_registry.py rust/sapphon-367/target/release/sapphon-367 rust/sapphon-366/target/release/sapphon-366 rust/sapphon-365/target/release/sapphon-365 qualification-evidence/367-signed-finality-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-367-finality-registry-hold
+          path: qualification-evidence/367-*.json
+          retention-days: 30
+          if-no-files-found: warn
