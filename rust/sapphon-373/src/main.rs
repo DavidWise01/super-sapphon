@@ -54,24 +54,35 @@ fn capture(a:&[String])->Result<String,String>{
 }
 fn verify(a:&[String])->Result<String,String>{
  // verify <history371> <anchor371> <fixed_history_pin> <root> <enroll367> <ca> <cb>
- // <rust372> <archive> <records> <frozen_manifest> <fixed_manifest_pin>
- if a.len()!=14{return Err("VERIFY_ARGUMENTS_HOLD".into())}
- if ![&a[4],&a[5],&a[6],&a[7],&a[8],&a[13]].iter().all(|s|hex(s))||a[7]==a[8]{
+ // <rust372> <rust371> <archive> <records> <frozen_manifest> <fixed_manifest_pin>
+ if a.len()!=15{return Err("VERIFY_ARGUMENTS_HOLD".into())}
+ if ![&a[4],&a[5],&a[6],&a[7],&a[8],&a[14]].iter().all(|s|hex(s))||a[7]==a[8]{
   return Err("FROZEN_PINS_INVALID_HOLD".into())}
- let n=number(&a[11])?;
- let manifest_file=Path::new(&a[12]);
+ let n=number(&a[12])?;
+ let manifest_file=Path::new(&a[13]);
  let frozen=read(manifest_file,8*1024*1024)?;
- if hash(&frozen)?!=a[13]{return Err("FROZEN_ARCHIVE_PIN_MISMATCH_HOLD".into())}
- let expected=pin_manifest(&inventory(Path::new(&a[10]),n,&a[5],&a[6],&a[7],&a[8])?)?;
+ if hash(&frozen)?!=a[14]{return Err("FROZEN_ARCHIVE_PIN_MISMATCH_HOLD".into())}
+ let expected=pin_manifest(&inventory(Path::new(&a[11]),n,&a[5],&a[6],&a[7],&a[8])?)?;
  if frozen!=expected.as_bytes(){return Err("ARCHIVE_REPLACED_OR_INCOMPLETE_HOLD".into())}
  let history=read(Path::new(&a[2]),8*1024*1024)?;
  let checkpoint=read(Path::new(&a[3]),2048)?;
  let output=Command::new(&a[9]).arg("verify")
-  .args([&a[2],&a[3],&a[4],&a[5],&a[6],&a[7],&a[8],&a[9-0],&a[10],&a[11]]);
- // Native-372 expects a separate rust371 executable. This is provided by extra CLI argument.
- let _=output;
- if history.is_empty()||checkpoint.is_empty(){return Err("EMPTY_HISTORICAL_SOURCE_HOLD".into())}
- Err("NATIVE_371_EXECUTABLE_ARGUMENT_MISSING_HOLD".into())
+  .args([&a[2],&a[3],&a[4],&a[5],&a[6],&a[7],&a[8],&a[10],&a[11],&a[12]])
+  .output().map_err(|_|"NATIVE372_UNAVAILABLE_HOLD")?;
+ if !output.status.success(){return Err("NATIVE372_SIGNATURE_ARCHIVE_REJECTED_HOLD".into())}
+ let proof=String::from_utf8(output.stdout).map_err(|_|"NATIVE372_UTF8_HOLD")?;
+ if proof.lines().count()!=1||
+  !proof.starts_with("SAPPHON372|1|assessment=COMPLETE_REVERIFIED_ED25519_CUSTODY_HISTORY_HOLD|")||
+  !proof.contains(&format!("|historical_records={n}|"))||
+  !proof.contains(&format!("|signature_checks={}|",n*2))||
+  !["|independent_witnesses=0|","|quorum_authority=NONE|","|admission=DENY|","|winner=NONE|","|recovery_authorized=false|","|decision=HOLD|watermark=.dlw"].iter().all(|v|proof.contains(v)){
+  return Err("NATIVE372_BOUNDARY_HOLD".into())}
+ if history!=read(Path::new(&a[2]),8*1024*1024)?||
+ checkpoint!=read(Path::new(&a[3]),2048)?||
+ frozen!=read(manifest_file,8*1024*1024)?||
+ expected!=pin_manifest(&inventory(Path::new(&a[11]),n,&a[5],&a[6],&a[7],&a[8])?)?{
+  return Err("ARCHIVE_CHANGED_DURING_CHALLENGE_HOLD".into())}
+ Ok(format!("SAPPHON373|1|assessment=FROZEN_ARCHIVE_AND_ALL_ED25519_RECEIPTS_HOLD|historical_records={n}|verified_signatures={}|historical_retention=LOCAL_FILE_ONLY|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",n*2))
 }
 fn run(a:&[String])->Result<String,String>{match a.get(1).map(String::as_str){
  Some("capture")=>capture(a),Some("verify")=>verify(a),
