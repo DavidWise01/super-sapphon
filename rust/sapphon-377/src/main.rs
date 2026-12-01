@@ -57,7 +57,7 @@ fn verify(a:&[String])->Result<String,String>{
  let ledger=read(Path::new(&a[2]),8*1024*1024)?;
  let checkpoint=read(Path::new(&a[3]),2048)?;
  // Verify every recovered historical response, not just the pinned prefix.
- let result=Command::new(&a[9]).args([
+ let result=Command::new(&a[9]).arg("verify").args([
  &a[2],&a[3],&a[4],&a[5],&a[6],&a[7],&a[8],&a[10],&a[11],&"1".to_string()
  ]).output().map_err(|_|"NATIVE376_UNAVAILABLE_HOLD")?;
  if !result.status.success(){return Err("NATIVE376_HISTORICAL_SIGNATURES_REJECTED_HOLD".into())}
