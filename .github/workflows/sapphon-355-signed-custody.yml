@@ -1,0 +1,37 @@
+name: SAPPHON-355 Signed Custodian Checkpoint HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-355/**'
+      - 'tools/test_sapphon_355_custody.py'
+      - '.github/workflows/sapphon-355-signed-custody.yml'
+      - 'docs/sapphon/phase-xx/355/**'
+permissions:
+  contents: read
+jobs:
+  signed-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust qualification and release
+        run: |
+          for n in 354 355; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Signed delivery, stale checkpoint, equivocation and rollback negatives
+        run: |
+          python3 tools/test_sapphon_355_custody.py rust/sapphon-355/target/release/sapphon-355 rust/sapphon-354/target/release/sapphon-354 qualification-evidence/355-signed-custody-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-355-signed-custody-hold
+          path: qualification-evidence/355-*.json
+          retention-days: 30
+          if-no-files-found: warn
