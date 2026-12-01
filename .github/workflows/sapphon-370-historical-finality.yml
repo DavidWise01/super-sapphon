@@ -1,0 +1,37 @@
+name: SAPPHON-370 Cross-Custodian Historical Finality HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-370/**'
+      - 'tools/test_sapphon_370_finality.py'
+      - '.github/workflows/sapphon-370-historical-finality.yml'
+      - 'docs/sapphon/phase-xx/370/**'
+permissions:
+  contents: read
+jobs:
+  historical-finality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit tests and offline release
+        run: |
+          for n in 369 370; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Dual signed historical finality and adversarial rollback
+        run: |
+          python3 tools/test_sapphon_370_finality.py rust/sapphon-370/target/release/sapphon-370 rust/sapphon-369/target/release/sapphon-369 qualification-evidence/370-historical-finality-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-370-historical-finality-hold
+          path: qualification-evidence/370-*.json
+          retention-days: 30
+          if-no-files-found: warn
