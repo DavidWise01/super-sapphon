@@ -1,0 +1,35 @@
+name: SAPPHON-354 Externally Pinned Witness Continuity HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-354/**'
+      - 'tools/test_sapphon_354_highwater.py'
+      - '.github/workflows/sapphon-354-witness-highwater.yml'
+      - 'docs/sapphon/phase-xx/354/**'
+permissions:
+  contents: read
+jobs:
+  outside-pinned-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-354/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-354/Cargo.toml --offline --locked --release
+      - name: Fixed-pin adversarial rollback, enrollment replacement and fork
+        run: |
+          python3 tools/test_sapphon_354_highwater.py rust/sapphon-354/target/release/sapphon-354 qualification-evidence/354-highwater-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-354-highwater-hold
+          path: qualification-evidence/354-*.json
+          retention-days: 30
+          if-no-files-found: warn
