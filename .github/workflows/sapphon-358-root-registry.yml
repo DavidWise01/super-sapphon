@@ -1,0 +1,37 @@
+name: SAPPHON-358 Persistent Root Succession Registry HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-358/**'
+      - 'tools/test_sapphon_358_root_registry.py'
+      - '.github/workflows/sapphon-358-root-registry.yml'
+      - 'docs/sapphon/phase-xx/358/**'
+permissions:
+  contents: read
+jobs:
+  root-succession-and-revocation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust regression and release
+        run: |
+          for n in 357 358; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Native signed succession, revocation, coordinated repinning adversarial test
+        run: |
+          python3 tools/test_sapphon_358_root_registry.py rust/sapphon-358/target/release/sapphon-358 rust/sapphon-357/target/release/sapphon-357 qualification-evidence/358-root-succession-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-358-root-registry-hold
+          path: qualification-evidence/358-*.json
+          retention-days: 30
+          if-no-files-found: warn
