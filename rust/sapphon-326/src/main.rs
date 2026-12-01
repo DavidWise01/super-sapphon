@@ -71,7 +71,7 @@ fn accept(a:&[String])->Result<String,String>{
  // Native 325 checks real signature on its own canonical minority challenge.
  let o=Command::new(&a[7]).arg("accept").arg(&a[8]).arg(&a[9]).arg(&a[10])
   .arg(&a[5]).arg(&now.key).arg(&a[11]).arg(&a[12]).arg(&a[13])
-  .arg(&a[16]).arg(&a[17]).args(&a[18..34])
+  .arg(&a[16]).arg(&a[17]).args(&a[18..36])
   .output().map_err(|_|"NATIVE325_UNAVAILABLE_HOLD")?;
  if !o.status.success(){return Err("NATIVE325_SIGNED_CHALLENGE_OR_REPLAY_REJECTED_HOLD".into());}
  let txt=String::from_utf8(o.stdout).map_err(|_|"NATIVE325_UTF8_HOLD")?;
@@ -84,7 +84,7 @@ fn run(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
   (Some("prepare"),10) if a[9]=="stdout"=>
    Ok(envelope(Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]),Path::new(&a[5]),Path::new(&a[6]),&a[7],&a[8])?.trim_end().into()),
-  (Some("accept"),34)=>accept(a),
+  (Some("accept"),36)=>accept(a),
   _=>Err("USAGE prepare <native315> <issuer_registry> <issuer_anchor> <issuer_pub> <freeze323> <expected324head> <nonce64> stdout | accept <native315> <issuer_registry> <issuer_anchor> <issuer_pub> <expected_issuer_head> <native325> <native324> <minority_registry> <expected_minority_head> <freeze323> <pinned_freeze_sha256> <nonce64> <envelope326> <signature326> <challenge325> <signature325> <native323> <original_cpC> <original_refC> <native322> <native320> <native319> <cpA> <refA> <dirA> <tipA> <cpB> <refB> <dirB> <tipB> <cpC> <refC> <dirC> <tipC>".into())
  }
 }
