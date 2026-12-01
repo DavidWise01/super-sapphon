@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-377-frozen-challenge-archive"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-377"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
