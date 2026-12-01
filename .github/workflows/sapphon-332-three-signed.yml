@@ -1,0 +1,37 @@
+name: SAPPHON-332 Three-Copy Signed Challenge Triangulation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-332/**'
+      - 'tools/test_sapphon_332_three_signed.py'
+      - '.github/workflows/sapphon-332-three-signed.yml'
+      - 'docs/sapphon/phase-xx/332/**'
+permissions:
+  contents: read
+jobs:
+  three-copy-signed-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust qualification
+        run: |
+          for n in 329 330 331 332; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Six directional histories and coordinated AB rewrite against C
+        run: |
+          python3 tools/test_sapphon_332_three_signed.py rust/sapphon-332/target/release/sapphon-332 rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 qualification-evidence/332-three-signed-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-332-three-signed-history-hold
+          path: qualification-evidence/332-*.json
+          retention-days: 30
+          if-no-files-found: warn
