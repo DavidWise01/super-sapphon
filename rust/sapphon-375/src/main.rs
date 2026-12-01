@@ -118,7 +118,7 @@ fn record(a:&[String])->Result<String,String>{
  if a.len()!=25{return Err("RECORD_ARGUMENTS_HOLD".into())}
  let c=context(a)?;let p=Path::new(&a[2]);let _l=lock(p)?;
  if ![&a[13],&a[17],&a[18]].iter().all(|v|hex(v)){return Err("HISTORICAL_PINS_OR_NONCE_HOLD".into())}
- let _history_records=number(&a[16])?;
+ let _history_records=number(&a[15])?;
  let original=read(p,CAP)?;let h=parse(&original)?;same(&h,&c)?;
  let ar=read(Path::new(&a[19]),2048)?;let br=read(Path::new(&a[22]),2048)?;
  let ar_hash=digest(&ar)?;let br_hash=digest(&br)?;
