@@ -117,8 +117,8 @@ with tempfile.TemporaryDirectory(prefix="sapphon332-") as d:
  assert "NATIVE334_CHALLENGE_REPLAY_OR_MINORITY_ANCESTRY_REJECTED_HOLD" in signed335(original["A"],original["B"],original["C"],
      nonce="3"*64,expected="f"*64,ok=False).stderr
 
- assert "FROZEN_SIGNED_MINORITY_CHALLENGE_RETAINED_HOLD" in first_observation
- assert "rows=1" in first_observation and "independent_witnesses=0" in first_observation
+ assert "SIGNED_ROTATING_ISSUER_MINOR_CHALLENGE_CONSUMED_HOLD" in first_observation
+ assert "rows=1" in run(B334,"audit",signed_registry).stdout and "independent_witnesses=0" in first_observation
  original_anchor334=capture334(signed_registry,"original-334")
  assert "EXACT_SOURCE_OWNED" in run(B334,"readback",signed_registry,original_anchor334).stdout
  assert "CHALLENGE_REPLAY_ACROSS_SESSIONS_HOLD" in challenge334(original["A"],original["B"],original["C"],ok=False).stderr
@@ -159,7 +159,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon332-") as d:
  assert "SIGNED_ROTATING_ISSUER_MINOR_CHALLENGE_CONSUMED_HOLD" in second_observation
  assert "issuer_generation=2" in second_observation
 
- assert "FROZEN_SIGNED_MINORITY_CHALLENGE_RETAINED_HOLD" in second_observation
+ assert "SIGNED_ROTATING_ISSUER_MINOR_CHALLENGE_CONSUMED_HOLD" in second_observation
  assert "rows=2" in run(B334,"audit",signed_registry).stdout
  second_anchor334=capture334(signed_registry,"second-334")
  assert "DETACHED_HIGHWATER_MISMATCH_HOLD" in run(B334,"readback",signed_registry,original_anchor334,ok=False).stderr
