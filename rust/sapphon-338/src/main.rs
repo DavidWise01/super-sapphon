@@ -71,7 +71,7 @@ fn parse(path:&Path)->Result<Freeze,String>{
  if rows==0||rows>1024||rows.to_string()!=str_rows{return Err("CHECKPOINT_ROWS_BOUND_HOLD".into());}
  let seal=ls[1].strip_prefix("CHECKPOINT_SHA256|").ok_or("CHECKPOINT_SEAL_LABEL_HOLD")?;
  if !hex(seal)||hash(format!("{}\n",ls[0]).as_bytes())?!=seal{return Err("CHECKPOINT_SEAL_CHANGED_HOLD".into());}
- Ok(Freeze{rows,head:v(3,"head")?,prefix:v(4,"prefix_sha256")?,cp:v(5,"first_dual_checkpoint_sha256")?,last:v(6,"last_consumed_challenge")?,nonce:v(7,"session_challenge")?,seal:seal.into()})
+ Ok(Freeze{rows,head:v(3,"head")?,prefix:v(4,"prefix_sha256")?,cp:v(5,"first_frozen_dual_checkpoint_sha256")?,last:v(6,"last_consumed_challenge")?,nonce:v(7,"session_challenge")?,seal:seal.into()})
 }
 fn verify(f:&Freeze,c:&Chain,nonce:&str)->Result<String,String>{
  if !hex(nonce)||nonce!=f.nonce{return Err("SESSION_CHALLENGE_MISMATCH_HOLD".into());}
@@ -85,7 +85,7 @@ fn verify(f:&Freeze,c:&Chain,nonce:&str)->Result<String,String>{
   return Err("SIGNED_CHALLENGE_HISTORICAL_PREFIX_REWRITTEN_HOLD".into());
  }
  let classification=if c.rows.len()==f.rows{"EXACT_SIGNED_CHALLENGE_HISTORY_HOLD"}else{"APPEND_ONLY_SIGNED_CHALLENGE_EXTENSION_HOLD"};
- Ok(format!("SAPPHON338|1|verification={classification}|frozen_rows={}|current_rows={}|frozen_head={}|current_head={}|checkpoint_sha256={}|first_dual_checkpoint_sha256={}|session_challenge={nonce}|historical_prefix=EXACT_SOURCE_OWNED|independent_authentication=UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",f.rows,c.rows.len(),f.head,c.head,f.seal,f.cp))
+ Ok(format!("SAPPHON338|1|verification={classification}|frozen_rows={}|current_rows={}|frozen_head={}|current_head={}|checkpoint_sha256={}|first_frozen_dual_checkpoint_sha256={}|session_challenge={nonce}|historical_prefix=EXACT_SOURCE_OWNED|independent_authentication=UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw",f.rows,c.rows.len(),f.head,c.head,f.seal,f.cp))
 }
 fn run(a:&[String])->Result<String,String>{
  match (a.get(1).map(String::as_str),a.len()){
