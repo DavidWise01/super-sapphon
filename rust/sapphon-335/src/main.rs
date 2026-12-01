@@ -77,7 +77,7 @@ fn accept(a:&[String])->Result<String,String>{
  // Strict sequence: verify enrolled CURRENT issuer, its signed historical challenge,
  // then delegate replay/ancestry mutation to SAPPHON-334's serializing gate.
  let outcome=Command::new(&a[7]).arg("observe").arg(&a[8]).arg(&a[9])
-  .arg(&a[11]).arg(&a[12]).arg(&a[10]).args(&a[15..33])
+  .arg(&a[11]).arg(&a[12]).arg(&a[15]).arg(&a[10]).args(&a[16..33])
   .output().map_err(|_|"NATIVE334_UNAVAILABLE_HOLD")?;
  if !outcome.status.success(){
   return Err("NATIVE334_CHALLENGE_REPLAY_OR_MINORITY_ANCESTRY_REJECTED_HOLD".into());
