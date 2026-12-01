@@ -1,0 +1,57 @@
+name: SAPPHON-341 Persistent Challenge Consumption HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-341/**'
+      - '.github/workflows/sapphon-341-challenge-registry.yml'
+      - 'docs/sapphon/phase-xx/341/**'
+permissions:
+  contents: read
+jobs:
+  persistent-challenge-registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit and release qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-341/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-341/Cargo.toml --offline --locked --release
+      - name: Verify rejection of replay, corruption and reset
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import tempfile, subprocess, hashlib, pathlib
+          exe = 'rust/sapphon-341/target/release/sapphon-341'
+          def run(*args, ok=True):
+              p=subprocess.run([exe,*map(str,args)],capture_output=True,text=True)
+              assert (p.returncode==0)==ok, (args,p.stdout,p.stderr)
+              return p
+          with tempfile.TemporaryDirectory() as d:
+              d=pathlib.Path(d); freeze=d/'freeze'; reg=d/'registry'
+              body='SAPPHON340FREEZE|1|minority=C|decision=HOLD|watermark=.dlw\n'
+              freeze.write_text(body+'FREEZE_SHA256|'+hashlib.sha256(body.encode()).hexdigest()+'\n')
+              run('init',reg,freeze)
+              run('audit',reg,freeze)
+              run('init',reg,freeze,ok=False)
+              raw=reg.read_bytes()
+              reg.write_bytes(raw[:-1])
+              run('audit',reg,freeze,ok=False)
+              reg.write_bytes(raw)
+              wrong=d/'wrong'
+              wrong.write_text((body.replace('minority=C','minority=B'))+'FREEZE_SHA256|'+hashlib.sha256(body.replace('minority=C','minority=B').encode()).hexdigest()+'\n')
+              run('audit',reg,wrong,ok=False)
+              reg.with_suffix('.lock').write_text('held')
+              run('audit',reg,freeze,ok=False)
+              reg.with_suffix('.lock').unlink()
+              # Native predecessor must be required before any consumption can occur.
+              args=['assess-consume',reg,'a'*64,'/nonexistent/rust340',freeze]+['missing']*17
+              run(*args,ok=False)
+              assert reg.read_bytes()==raw
+              print('SAPPHON341 REGISTRY NEGATIVE QUALIFICATION PASS; CUSTODY HOLD')
+          PY
