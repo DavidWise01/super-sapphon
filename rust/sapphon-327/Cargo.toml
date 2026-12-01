@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-327-issuer-lineage-highwater"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-327"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
