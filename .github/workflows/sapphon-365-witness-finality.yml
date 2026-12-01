@@ -1,0 +1,37 @@
+name: SAPPHON-365 Witness Enrollment and Cross-Session Finality HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-365/**'
+      - 'tools/test_sapphon_365_witness_finality.py'
+      - '.github/workflows/sapphon-365-witness-finality.yml'
+      - 'docs/sapphon/phase-xx/365/**'
+permissions:
+  contents: read
+jobs:
+  cross-session-witness-finality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline unit tests and release
+        run: |
+          for n in 363 364 365; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real signed sessions, retirement ancestry, replay and fixed highwater adversarial tests
+        run: |
+          python3 tools/test_sapphon_365_witness_finality.py rust/sapphon-365/target/release/sapphon-365 rust/sapphon-364/target/release/sapphon-364 rust/sapphon-363/target/release/sapphon-363 qualification-evidence/365-witness-finality-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-365-witness-finality-hold
+          path: qualification-evidence/365-*.json
+          retention-days: 30
+          if-no-files-found: warn
