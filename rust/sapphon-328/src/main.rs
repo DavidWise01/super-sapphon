@@ -55,7 +55,8 @@ fn minority(bin324:&Path,registry:&Path,tip:&Path)->Result<Minority,String>{
    rows.iter().any(|s|s.split('|').nth(4)!=Some(freeze)){
   return Err("MINORITY_NATIVE_LEDGER_BINDING_HOLD".into());
  }
- Ok(Minority{rows,head:head.into(),freeze:freeze.into(),bytes:before})
+ let frozen_digest=freeze.to_owned();
+ Ok(Minority{rows,head:head.into(),freeze:frozen_digest,bytes:before})
 }
 fn issuer(bin327:&Path,checkpoint:&Path,bin315:&Path,registry:&Path,anchor:&Path,nonce:&str)->Result<String,String>{
  let s=native(bin327,&[checkpoint,bin315,registry,anchor],"verify",Some(nonce))?;
