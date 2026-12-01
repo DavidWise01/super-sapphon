@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-335-rotating-issuer-signed-minority"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-335"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
