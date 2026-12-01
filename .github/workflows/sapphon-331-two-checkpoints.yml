@@ -1,0 +1,37 @@
+name: SAPPHON-331 Two-Checkpoint Signed Receipt Exchange HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-331/**'
+      - 'tools/test_sapphon_331_two_checkpoints.py'
+      - '.github/workflows/sapphon-331-two-checkpoints.yml'
+      - 'docs/sapphon/phase-xx/331/**'
+permissions:
+  contents: read
+jobs:
+  two-retained-signed-prefixes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust 329–331 qualification
+        run: |
+          for n in 329 330 331; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two historical signed-prefix references, rollback, rewrite and local repin
+        run: |
+          python3 tools/test_sapphon_331_two_checkpoints.py rust/sapphon-331/target/release/sapphon-331 rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 qualification-evidence/331-two-checkpoint-HOLD.json
+      - name: Preserve bounded qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-331-two-checkpoints-hold
+          path: qualification-evidence/331-*.json
+          retention-days: 30
+          if-no-files-found: warn
