@@ -1,0 +1,37 @@
+name: SAPPHON-366 Signed Witness-History Finality HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-366/**'
+      - 'tools/test_sapphon_366_finality.py'
+      - '.github/workflows/sapphon-366-signed-finality.yml'
+      - 'docs/sapphon/phase-xx/366/**'
+permissions:
+  contents: read
+jobs:
+  signed-historical-finality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust regression and offline release
+        run: |
+          for n in 365 366; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 finality claims, conflicting histories and coordinated repinning
+        run: |
+          python3 tools/test_sapphon_366_finality.py rust/sapphon-366/target/release/sapphon-366 rust/sapphon-365/target/release/sapphon-365 qualification-evidence/366-signed-finality-HOLD.json
+      - name: Retain source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-366-signed-finality-hold
+          path: qualification-evidence/366-*.json
+          retention-days: 30
+          if-no-files-found: warn
