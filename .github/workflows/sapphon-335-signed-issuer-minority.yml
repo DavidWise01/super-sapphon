@@ -1,0 +1,41 @@
+name: SAPPHON-335 Rotating Ed25519 Issuer Signed Minority HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-335/**'
+      - 'tools/test_sapphon_335_signed_issuer_minority.py'
+      - '.github/workflows/sapphon-335-signed-issuer-minority.yml'
+      - 'docs/sapphon/phase-xx/335/**'
+permissions:
+  contents: read
+jobs:
+  signed-issuer-generation-frozen-minority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline unit tests
+        run: |
+          for n in 315 329 330 332 333 334 335; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+          done
+      - name: Native Rust release verification binaries
+        run: |
+          for n in 315 329 330 332 333 334 335; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 issuer-key rotation, signature verification and frozen minority replay
+        run: |
+          python3 tools/test_sapphon_335_signed_issuer_minority.py rust/sapphon-335/target/release/sapphon-335 rust/sapphon-334/target/release/sapphon-334 rust/sapphon-333/target/release/sapphon-333 rust/sapphon-332/target/release/sapphon-332 rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/335-signed-issuer-minority-HOLD.json
+      - name: Retain bounded qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-335-issuer-signed-minority-hold
+          path: qualification-evidence/335-*.json
+          retention-days: 30
+          if-no-files-found: warn
