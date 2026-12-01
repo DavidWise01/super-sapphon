@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-355-signed-custody-checkpoint"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-355"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
