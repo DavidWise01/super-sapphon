@@ -1,0 +1,37 @@
+name: SAPPHON-349 Custodian Rotation & Historical Continuity HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-349/**'
+      - 'tools/test_sapphon_349_rotation.py'
+      - '.github/workflows/sapphon-349-custodian-rotation.yml'
+      - 'docs/sapphon/phase-xx/349/**'
+permissions:
+  contents: read
+jobs:
+  dual-signed-rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline qualification
+        run: |
+          for n in 347 348 349; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 dual-signature, continuity and adversarial rotation qualification
+        run: |
+          python3 tools/test_sapphon_349_rotation.py rust/sapphon-349/target/release/sapphon-349 rust/sapphon-348/target/release/sapphon-348 rust/sapphon-347/target/release/sapphon-347 qualification-evidence/349-rotation-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-349-rotation-hold
+          path: qualification-evidence/349-*.json
+          retention-days: 30
+          if-no-files-found: warn
