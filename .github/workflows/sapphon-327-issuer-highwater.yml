@@ -1,0 +1,40 @@
+name: SAPPHON-327 Issuer Historical Prefix and Coordinated Rewrite HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-327/**'
+      - 'tools/test_sapphon_327_issuer_highwater.py'
+      - '.github/workflows/sapphon-327-issuer-highwater.yml'
+      - 'docs/sapphon/phase-xx/327/**'
+permissions:
+  contents: read
+jobs:
+  issuer-retained-prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline issuer-registry tests
+        run: |
+          cargo test --manifest-path rust/sapphon-315/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-326/Cargo.toml --locked --offline
+          cargo test --manifest-path rust/sapphon-327/Cargo.toml --locked --offline
+      - name: Build issuer rotation and prefix binaries
+        run: |
+          cargo build --manifest-path rust/sapphon-315/Cargo.toml --locked --offline --release
+          cargo build --manifest-path rust/sapphon-327/Cargo.toml --locked --offline --release
+      - name: Qualify real dual-signed rotations with pinned historical issuer ancestry
+        run: |
+          python3 tools/test_sapphon_327_issuer_highwater.py rust/sapphon-327/target/release/sapphon-327 rust/sapphon-315/target/release/sapphon-315 qualification-evidence/327-issuer-prefix-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-327-issuer-prefix-hold
+          path: qualification-evidence/327-*.json
+          retention-days: 30
+          if-no-files-found: warn
