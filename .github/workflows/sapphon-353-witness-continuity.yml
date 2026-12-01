@@ -1,0 +1,37 @@
+name: SAPPHON-353 Witness Enrollment & Cross-Session Non-Equivocation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-353/**'
+      - 'tools/test_sapphon_353_continuity.py'
+      - '.github/workflows/sapphon-353-witness-continuity.yml'
+      - 'docs/sapphon/phase-xx/353/**'
+permissions:
+  contents: read
+jobs:
+  enrollment-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests and release builds
+        run: |
+          for n in 351 353; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Ed25519 enrollment, historical ancestry and replay regression
+        run: |
+          python3 tools/test_sapphon_353_continuity.py rust/sapphon-353/target/release/sapphon-353 rust/sapphon-351/target/release/sapphon-351 qualification-evidence/353-witness-continuity-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-353-witness-continuity-hold
+          path: qualification-evidence/353-*.json
+          retention-days: 30
+          if-no-files-found: warn
