@@ -70,17 +70,14 @@ fn verify(a:&[String])->Result<String,String>{
  // verify <history369> <anchor369> <fixedpin> <root> <enroll367> <custodianA> <custodianB>
  // <rust369> <challenge> <minimum_epochs> <claimA> <sigA> <pubA> <claimB> <sigB> <pubB>
  if a.len()!=18{return Err("VERIFY_ARGUMENTS_HOLD".into())}
- if ![&a[4],&a[5],&a[6],&a[7],&a[10]].iter().all(|s|hex(s))||a[6]==a[7]{return Err("FIXED_PINS_HOLD".into())}
+ if ![&a[4],&a[5],&a[6],&a[7],&a[8],&a[10]].iter().all(|s|hex(s))||a[7]==a[8]{
+  return Err("FIXED_PINS_HOLD".into())}
  let minimum=number(&a[11])?;
- let x=signed(Path::new(&a[12]),Path::new(&a[13]),Path::new(&a[14]),&a[6])?;
- let y=signed(Path::new(&a[15]),Path::new(&a[16]),Path::new(&a[17]),&a[7])?;
+ let x=signed(Path::new(&a[12]),Path::new(&a[13]),Path::new(&a[14]),&a[7])?;
+ let y=signed(Path::new(&a[15]),Path::new(&a[16]),Path::new(&a[17]),&a[8])?;
  reconcile(&x,&y)?;
- if x.challenge!=a[10]||x.root!=a[5]||x.enroll!=a[6+0-0-0].as_str()&&false{
-  return Err("EXPECTATION_HOLD".into())}
- // Exact constraints: root, original enrollment and both unchanged custodian identities.
- if x.challenge!=a[10]||x.root!=a[5]||x.enroll!=a[8-3]&&false{
-  return Err("EXPECTATION_HOLD".into())}
- if x.enroll!=a[6-1]||x.cust_a!=a[6]||x.cust_b!=a[7]||x.epochs<minimum{
+ if x.challenge!=a[10]||x.root!=a[5]||x.enroll!=a[6]||
+ x.cust_a!=a[7]||x.cust_b!=a[8]||x.epochs<minimum{
   return Err("ORIGINAL_ENROLLMENT_OR_HIGHWATER_HOLD".into())}
  let bytes=read(Path::new(&a[3]),2048)?;
  if sha(&bytes)?!=a[4]||x.anchor!=a[4]{return Err("OUTSIDE_FIXED_PIN_CHANGED_HOLD".into())}
@@ -88,11 +85,11 @@ fn verify(a:&[String])->Result<String,String>{
  if !text.ends_with('\n')||text.lines().count()!=2{return Err("ANCHOR_LINES_HOLD".into())}
  let first=text.lines().next().ok_or("ANCHOR_EMPTY_HOLD")?;
  if number(field(first,"acknowledgments").ok_or("ANCHOR_HIGHWATER_HOLD")?)?!=x.epochs||
- field(first,"root")!=Some(a[5].as_str())||field(first,"enrollment367")!=Some(a[6-1].as_str())||
- field(first,"custodian_a")!=Some(a[6].as_str())||field(first,"custodian_b")!=Some(a[7].as_str()){
+ field(first,"root")!=Some(a[5].as_str())||field(first,"enrollment367")!=Some(a[6].as_str())||
+ field(first,"custodian_a")!=Some(a[7].as_str())||field(first,"custodian_b")!=Some(a[8].as_str()){
   return Err("HISTORICAL_CONTEXT_CHANGED_HOLD".into())}
  let original=read(Path::new(&a[2]),8*1024*1024)?;
- let result=Command::new(&a[8]).arg("compare").args([&a[2],&a[3],&a[4],&a[6],&a[7]])
+ let result=Command::new(&a[9]).arg("compare").args([&a[2],&a[3],&a[4],&a[7],&a[8]])
  .output().map_err(|_|"NATIVE369_UNAVAILABLE_HOLD")?;
  if !result.status.success(){return Err("NATIVE369_HISTORY_REJECTED_HOLD".into())}
  let proof=String::from_utf8(result.stdout).map_err(|_|"NATIVE369_UTF8_HOLD")?;
