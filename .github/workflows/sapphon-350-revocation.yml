@@ -1,0 +1,37 @@
+name: SAPPHON-350 Cumulative Revocation & Rotation History HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-350/**'
+      - 'tools/test_sapphon_350_history.py'
+      - '.github/workflows/sapphon-350-revocation.yml'
+      - 'docs/sapphon/phase-xx/350/**'
+permissions:
+  contents: read
+jobs:
+  cumulative-revocation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release
+        run: |
+          for n in 347 348 349 350; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Native dual-signed rotation and cumulative revocation negatives
+        run: |
+          python3 tools/test_sapphon_350_history.py rust/sapphon-350/target/release/sapphon-350 rust/sapphon-349/target/release/sapphon-349 rust/sapphon-348/target/release/sapphon-348 rust/sapphon-347/target/release/sapphon-347 qualification-evidence/350-revocation-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-350-revocation-hold
+          path: qualification-evidence/350-*.json
+          retention-days: 30
+          if-no-files-found: warn
