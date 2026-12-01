@@ -1,0 +1,35 @@
+name: SAPPHON-344 Witness Enrollment HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-344/**'
+      - 'tools/test_sapphon_344_enrollment.py'
+      - '.github/workflows/sapphon-344-enrollment.yml'
+      - 'docs/sapphon/phase-xx/344/**'
+permissions:
+  contents: read
+jobs:
+  separate-role-enrollment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust qualification
+        run: |
+          cargo test --manifest-path rust/sapphon-344/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-344/Cargo.toml --offline --locked --release
+      - name: Real Ed25519 enrollment, key substitution and challenge negatives
+        run: |
+          python3 tools/test_sapphon_344_enrollment.py rust/sapphon-344/target/release/sapphon-344 qualification-evidence/344-enrollment-HOLD.json
+      - name: Preserve source-owned qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-344-enrollment-hold
+          path: qualification-evidence/344-*.json
+          retention-days: 30
+          if-no-files-found: warn
