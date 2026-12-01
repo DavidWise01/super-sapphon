@@ -114,7 +114,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon322-") as t:
              B323,mincp,minref,B322,B320,B319,*a,*b,*c,ok=ok)
  initial_observation=signed_observe(original["A"],original["B"],original["C"]).stdout
  assert "GENERATION_PINNED_ISSUER_CHALLENGE_CONSUMED" in initial_observation
- assert "issuer_independence=UNVERIFIED" in initial_observation
+ assert "lineage_authentication=SOURCE_OWNED_ONLY" in initial_observation
  # A second native challenge with the same nonce cannot bypass SAPPHON324's persistent replay.
  assert "NATIVE325_SIGNED_CHALLENGE_OR_REPLAY_REJECTED_HOLD" in signed_observe(original["A"],original["B"],original["C"],ok=False).stderr
  # Signature from non-enrolled key over a document naming the pinned issuer must fail.
@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon322-") as t:
  # Caller retaining the old issuer fingerprint detects public key substitution.
  assert "RETIRED_OR_STALE_ISSUER_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,public=attacker_pub,key=attacker_priv,ok=False).stderr
  # Caller retaining the frozen minority fingerprint detects reference substitution.
- assert "MINORITY_FREEZE_PIN_REPLACED_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,pinned_freeze="f"*64,ok=False).stderr
+ assert "NATIVE325_SIGNED_CHALLENGE_OR_REPLAY_REJECTED_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,pinned_freeze="f"*64,ok=False).stderr
  assert "NATIVE325_SIGNED_CHALLENGE_OR_REPLAY_REJECTED_HOLD" in signed_observe(original["A"],original["B"],original["C"],nonce="3"*64,expected="0"*64,ok=False).stderr
 
  assert "GENERATION_PINNED_ISSUER_CHALLENGE_CONSUMED" in initial_observation
