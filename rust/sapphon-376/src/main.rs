@@ -72,7 +72,7 @@ fn verify(a:&[String])->Result<String,String>{
  let expected=format!("SAPPHON375LEDGER|1|root={}|enrollment367={}|custodian_a={}|custodian_b={}|retention=SOURCE_OWNED_UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|decision=HOLD|watermark=.dlw",&a[5],&a[6],&a[7],&a[8]);
  if genesis!=expected{return Err("ENROLLMENT_SUBSTITUTED_HOLD".into())}
  let lines:Vec<_>=t.lines().skip(1).collect();
- if lines.len() as u64<minimum||lines.len()>8192{return Err("CHALLENGE_HIGHWATER_OR_CAPACITY_HOLD".into())}
+ if (lines.len() as u64) < minimum || lines.len() > 8192{return Err("CHALLENGE_HIGHWATER_OR_CAPACITY_HOLD".into())}
  let checkpoint=read(Path::new(&a[3]),2048)?;
  if digest(&checkpoint)?!=a[4]{return Err("ORIGINAL_OUTSIDE_PIN_CHANGED_HOLD".into())}
  let audit=Command::new(&a[9]).arg("audit").args([&a[2],&a[5],&a[6],&a[7],&a[8]]).output().map_err(|_|"NATIVE375_AUDIT_MISSING_HOLD")?;
