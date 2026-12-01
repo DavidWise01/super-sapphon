@@ -1,0 +1,37 @@
+name: SAPPHON-359 Signed Root Registry Checkpoint Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-359/**'
+      - 'tools/test_sapphon_359_root_witnesses.py'
+      - '.github/workflows/sapphon-359-root-witnesses.yml'
+      - 'docs/sapphon/phase-xx/359/**'
+permissions:
+  contents: read
+jobs:
+  signed-root-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust tests and offline release builds
+        run: |
+          for n in 358 359; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Signed root witnesses, fixed-pin rollback and conflicting claims
+        run: |
+          python3 tools/test_sapphon_359_root_witnesses.py rust/sapphon-359/target/release/sapphon-359 rust/sapphon-358/target/release/sapphon-358 qualification-evidence/359-signed-root-witnesses-HOLD.json
+      - name: Retain source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-359-root-witnesses-hold
+          path: qualification-evidence/359-*.json
+          retention-days: 30
+          if-no-files-found: warn
