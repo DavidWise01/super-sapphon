@@ -1,0 +1,37 @@
+name: SAPPHON-343 Authenticated Custody Claim HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-343/**'
+      - 'tools/test_sapphon_343_custody.py'
+      - '.github/workflows/sapphon-343-custody.yml'
+      - 'docs/sapphon/phase-xx/343/**'
+permissions:
+  contents: read
+jobs:
+  ed25519-custody-claim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust tests and release builds
+        run: |
+          for n in 342 343; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 signatures, challenge identity and equivocation qualification
+        run: |
+          python3 tools/test_sapphon_343_custody.py rust/sapphon-343/target/release/sapphon-343 rust/sapphon-342/target/release/sapphon-342 qualification-evidence/343-signed-custody-HOLD.json
+      - name: Preserve source-owned qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-343-signed-custody-hold
+          path: qualification-evidence/343-*.json
+          retention-days: 30
+          if-no-files-found: warn
