@@ -1,0 +1,35 @@
+name: SAPPHON-342 External Highwater Comparison HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-342/**'
+      - 'tools/test_sapphon_342_highwater.py'
+      - '.github/workflows/sapphon-342-highwater.yml'
+      - 'docs/sapphon/phase-xx/342/**'
+permissions:
+  contents: read
+jobs:
+  externally-pinned-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline Rust test and release build
+        run: |
+          cargo test --manifest-path rust/sapphon-342/Cargo.toml --offline --locked
+          cargo build --manifest-path rust/sapphon-342/Cargo.toml --offline --locked --release
+      - name: Adversarial native rollback and repinning qualification
+        run: |
+          python3 tools/test_sapphon_342_highwater.py rust/sapphon-342/target/release/sapphon-342 qualification-evidence/342-highwater-HOLD.json
+      - name: Publish source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-342-highwater-hold
+          path: qualification-evidence/342-*.json
+          retention-days: 30
+          if-no-files-found: warn
