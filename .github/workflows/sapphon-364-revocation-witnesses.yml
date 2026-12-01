@@ -1,0 +1,37 @@
+name: SAPPHON-364 Signed Revocation Witness Checkpoint Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-364/**'
+      - 'tools/test_sapphon_364_revocation_witnesses.py'
+      - '.github/workflows/sapphon-364-revocation-witnesses.yml'
+      - 'docs/sapphon/phase-xx/364/**'
+permissions:
+  contents: read
+jobs:
+  signed-revocation-checkpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust offline unit tests and release builds
+        run: |
+          for n in 363 364; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Two signed witness checkpoints and source-owned rollback negatives
+        run: |
+          python3 tools/test_sapphon_364_revocation_witnesses.py rust/sapphon-364/target/release/sapphon-364 rust/sapphon-363/target/release/sapphon-363 qualification-evidence/364-revocation-witnesses-HOLD.json
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-364-revocation-witnesses-hold
+          path: qualification-evidence/364-*.json
+          retention-days: 30
+          if-no-files-found: warn
