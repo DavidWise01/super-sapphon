@@ -77,7 +77,7 @@ fn accept(a:&[String])->Result<String,String>{
  // Strict sequence: verify enrolled CURRENT issuer, its signed historical challenge,
  // then delegate replay/ancestry mutation to SAPPHON-334's serializing gate.
  let outcome=Command::new(&a[7]).arg("observe").arg(&a[8]).arg(&a[9])
-  .arg(&a[11]).arg(&a[12]).args(&a[15..34])
+  .arg(&a[11]).arg(&a[12]).args(&a[15..33])
   .output().map_err(|_|"NATIVE334_UNAVAILABLE_HOLD")?;
  if !outcome.status.success(){
   return Err("NATIVE334_CHALLENGE_REPLAY_OR_MINORITY_ANCESTRY_REJECTED_HOLD".into());
@@ -97,7 +97,7 @@ fn run(a:&[String])->Result<String,String>{
  match(a.get(1).map(String::as_str),a.len()){
   (Some("prepare"),10) if a[9]=="stdout"=>
    Ok(envelope(Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]),Path::new(&a[5]),Path::new(&a[6]),&a[7],&a[8])?.trim_end().into()),
-  (Some("accept"),34)=>accept(a),
+  (Some("accept"),33)=>accept(a),
   _=>Err("USAGE prepare <rust315> <issuer_registry> <issuer_anchor> <issuer_pub> <freeze333> <expected_minor_head64> <nonce64> stdout | accept <rust315> <issuer_registry> <issuer_anchor> <issuer_pub> <expected_issuer_head> <rust334> <minority_registry> <expected_minor_head64> <freeze333> <pinned_freeze_sha256> <nonce64> <signed_envelope> <signature> <rust333> <frozen_cpC> <frozen_refC> <rust332> <rust330> <rust329> <cpA> <refA> <dirA> <tipA> <cpB> <refB> <dirB> <tipB> <cpC> <refC> <dirC> <tipC>".into())
  }
 }
