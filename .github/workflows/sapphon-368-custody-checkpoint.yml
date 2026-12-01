@@ -1,0 +1,37 @@
+name: SAPPHON-368 Root-Enrolled Custody Checkpoint Retrieval HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-368/**'
+      - 'tools/test_sapphon_368_custody.py'
+      - '.github/workflows/sapphon-368-custody-checkpoint.yml'
+      - 'docs/sapphon/phase-xx/368/**'
+permissions:
+  contents: read
+jobs:
+  source-owned-custody-challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline native Rust tests and release
+        run: |
+          for n in 367 368; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Root-signed enrollment, two custody receipts and coordinated repinning negatives
+        run: |
+          python3 tools/test_sapphon_368_custody.py rust/sapphon-368/target/release/sapphon-368 rust/sapphon-367/target/release/sapphon-367 qualification-evidence/368-custody-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-368-custody-hold
+          path: qualification-evidence/368-*.json
+          retention-days: 30
+          if-no-files-found: warn
