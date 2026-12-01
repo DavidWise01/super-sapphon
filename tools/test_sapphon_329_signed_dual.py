@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory(prefix="sapphon328-") as temp:
  damaged=root/"damaged.dual328"
  damaged.write_text(dual_2.read_text().replace("minority_prefix_sha256=","altered_minor_prefix=",1))
  assert "CHECKPOINT_FIELD_NAME_HOLD" in verify(damaged,cp_a,issuer,issuer_tip_c,minor,minor_tip_3,ok=False).stderr
- evidence={"schema":"sapphon-329-signed-dual-challenge-v1","real_ed25519_issuer_dual_reference_signatures":True,"duplicate_nonce_rejected":True,"stale_prior_highwater_rejected":True,"issuer_key_pin_substitution_rejected":True,"dual_checkpoint_pin_substitution_rejected":True,"invalid_signature_rejected":True,"retired_issuer_rejected":True,"replaced_both_histories_and_local_pins_consistent_but_hold":True,,
+ evidence={"schema":"sapphon-329-signed-dual-challenge-v1","real_ed25519_issuer_dual_reference_signatures":True,"duplicate_nonce_rejected":True,"stale_prior_highwater_rejected":True,"issuer_key_pin_substitution_rejected":True,"dual_checkpoint_pin_substitution_rejected":True,"invalid_signature_rejected":True,"retired_issuer_rejected":True,"replaced_both_histories_and_local_pins_consistent_but_hold":True,
    "native_315_dual_ed25519_issuer_rotations":True,
    "native_327_historical_issuer_prefix":True,
    "native_324_minor_history_audit":True,
