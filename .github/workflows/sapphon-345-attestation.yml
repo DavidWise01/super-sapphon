@@ -1,0 +1,37 @@
+name: SAPPHON-345 External Challenge Attestation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-345/**'
+      - 'tools/test_sapphon_345_attestation.py'
+      - '.github/workflows/sapphon-345-attestation.yml'
+      - 'docs/sapphon/phase-xx/345/**'
+permissions:
+  contents: read
+jobs:
+  challenge-attestation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust unit and release qualification
+        run: |
+          for n in 344 345; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Real Ed25519 challenge attestation and adversarial substitution tests
+        run: |
+          python3 tools/test_sapphon_345_attestation.py rust/sapphon-345/target/release/sapphon-345 rust/sapphon-344/target/release/sapphon-344 qualification-evidence/345-attestation-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-345-attestation-hold
+          path: qualification-evidence/345-*.json
+          retention-days: 30
+          if-no-files-found: warn
