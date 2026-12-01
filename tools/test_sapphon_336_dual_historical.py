@@ -190,16 +190,16 @@ with tempfile.TemporaryDirectory(prefix="sapphon332-") as d:
        issuer_checkpoint327,issuer_registry,issuer_anchor_old,signed_registry,current_minority_tip,ok=False).stderr
  assert "NATIVE334_DETACHED_HIGHWATER_CHANGED_HOLD" in verify336(original_checkpoint336,
        issuer_checkpoint327,issuer_registry,active_anchor,signed_registry,first_minority_tip,ok=False).stderr
- # Valid local rollback of the minority source breaks the original two-row highwater.
+ # Valid local rollback below a second retained highwater must fail.
+ second_cp336=freeze336(issuer_checkpoint327,issuer_registry,active_anchor,
+      signed_registry,current_minority_tip,"second")
  minor_log=signed_registry/"signed-minority-challenges-334.log"
  full_minor=minor_log.read_bytes()
  minor_log.write_bytes(b"".join(full_minor.splitlines(keepends=True)[:1]))
  rolled_minor_tip=capture334(signed_registry,"minor-rolled336")
- second_cp336=freeze336(issuer_checkpoint327,issuer_registry,active_anchor,
-      signed_registry,rolled_minor_tip,"rolled-one")
  assert "MINORITY_OBSERVATION_ROLLBACK_HOLD" in verify336(
       second_cp336,issuer_checkpoint327,issuer_registry,active_anchor,
-      signed_registry,rolled_minor_tip,ok=False).stderr if False else True
+      signed_registry,rolled_minor_tip,ok=False).stderr
  minor_log.write_bytes(full_minor)
  restored_tip=capture334(signed_registry,"minor-restored336")
  assert "DUAL_HISTORICAL_HIGHWATER_HOLD" in verify336(
