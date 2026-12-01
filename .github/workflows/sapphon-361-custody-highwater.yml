@@ -1,0 +1,37 @@
+name: SAPPHON-361 Signed Custody Highwater and Cross-Session Challenge HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-361/**'
+      - 'tools/test_sapphon_361_custody.py'
+      - '.github/workflows/sapphon-361-custody-highwater.yml'
+      - 'docs/sapphon/phase-xx/361/**'
+permissions:
+  contents: read
+jobs:
+  signed-custody-highwater:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline regression and release
+        run: |
+          for n in 360 361; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Ed25519 custody receipts, fixed highwater, equivocation and coordinated repinning
+        run: |
+          python3 tools/test_sapphon_361_custody.py rust/sapphon-361/target/release/sapphon-361 rust/sapphon-360/target/release/sapphon-360 qualification-evidence/361-custody-HOLD.json
+      - name: Preserve custody qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-361-custody-hold
+          path: qualification-evidence/361-*.json
+          retention-days: 30
+          if-no-files-found: warn
