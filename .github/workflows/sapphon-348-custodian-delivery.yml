@@ -1,0 +1,37 @@
+name: SAPPHON-348 Signed Custodian Delivery HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-348/**'
+      - 'tools/test_sapphon_348_delivery.py'
+      - '.github/workflows/sapphon-348-custodian-delivery.yml'
+      - 'docs/sapphon/phase-xx/348/**'
+permissions:
+  contents: read
+jobs:
+  delivery-authentication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline build and tests
+        run: |
+          for n in 347 348; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Signed delivery, stale highwater and conflicting history qualification
+        run: |
+          python3 tools/test_sapphon_348_delivery.py rust/sapphon-348/target/release/sapphon-348 rust/sapphon-347/target/release/sapphon-347 qualification-evidence/348-delivery-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-348-delivery-hold
+          path: qualification-evidence/348-*.json
+          retention-days: 30
+          if-no-files-found: warn
