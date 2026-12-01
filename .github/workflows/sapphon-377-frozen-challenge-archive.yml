@@ -1,0 +1,42 @@
+name: SAPPHON-377 Frozen Signed Challenge Archive HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-376/**'
+      - 'rust/sapphon-377/**'
+      - 'tools/test_sapphon_376_recovery.py'
+      - 'tools/test_sapphon_377_archive.py'
+      - '.github/workflows/sapphon-377-frozen-challenge-archive.yml'
+      - 'docs/sapphon/phase-xx/377/**'
+permissions:
+  contents: read
+jobs:
+  frozen-signed-challenge-reverification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release builds
+        run: |
+          for n in 375 376 377; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Prerequisite complete historical recovery
+        run: |
+          python3 tools/test_sapphon_376_recovery.py rust/sapphon-376/target/release/sapphon-376 rust/sapphon-375/target/release/sapphon-375 qualification-evidence/376-historical-response-HOLD.json
+      - name: Full archive frozen manifest and historical signer survival
+        run: |
+          python3 tools/test_sapphon_377_archive.py rust/sapphon-377/target/release/sapphon-377 rust/sapphon-376/target/release/sapphon-376 rust/sapphon-375/target/release/sapphon-375 qualification-evidence/377-frozen-nonce-archive-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-377-frozen-challenge-archive-hold
+          path: qualification-evidence/37[67]-*.json
+          retention-days: 30
+          if-no-files-found: warn
