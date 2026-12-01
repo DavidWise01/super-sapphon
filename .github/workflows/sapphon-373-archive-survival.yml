@@ -1,0 +1,37 @@
+name: SAPPHON-373 Frozen Historical Archive Survival HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-373/**'
+      - 'tools/test_sapphon_373_survival.py'
+      - '.github/workflows/sapphon-373-archive-survival.yml'
+      - 'docs/sapphon/phase-xx/373/**'
+permissions:
+  contents: read
+jobs:
+  archive-survival:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release compilation
+        run: |
+          for n in 371 372 373; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Frozen archive, original signatures, compromised-current-key and alternate-world attacks
+        run: |
+          python3 tools/test_sapphon_373_survival.py rust/sapphon-373/target/release/sapphon-373 rust/sapphon-372/target/release/sapphon-372 rust/sapphon-371/target/release/sapphon-371 qualification-evidence/373-archive-survival-HOLD.json
+      - name: Preserve qualified source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-373-archive-survival-hold
+          path: qualification-evidence/373-*.json
+          retention-days: 30
+          if-no-files-found: warn
