@@ -1,0 +1,41 @@
+name: SAPPHON-334 Signed Minority Replay Highwater HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-334/**'
+      - 'tools/test_sapphon_334_signed_minority_replay.py'
+      - '.github/workflows/sapphon-334-signed-minority-replay.yml'
+      - 'docs/sapphon/phase-xx/334/**'
+permissions:
+  contents: read
+jobs:
+  signed-minority-cross-session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression tests
+        run: |
+          for n in 329 330 331 332 333 334; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+          done
+      - name: Build native signed minority verification chain
+        run: |
+          for n in 329 330 332 333 334; do
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Cross-session challenge replay, stale highwater and coordinated full repinning
+        run: |
+          python3 tools/test_sapphon_334_signed_minority_replay.py rust/sapphon-334/target/release/sapphon-334 rust/sapphon-333/target/release/sapphon-333 rust/sapphon-332/target/release/sapphon-332 rust/sapphon-330/target/release/sapphon-330 rust/sapphon-329/target/release/sapphon-329 qualification-evidence/334-signed-minority-replay-HOLD.json
+      - name: Retain bounded source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-334-signed-minority-replay-hold
+          path: qualification-evidence/334-*.json
+          retention-days: 30
+          if-no-files-found: warn
