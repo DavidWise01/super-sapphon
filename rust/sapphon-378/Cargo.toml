@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-378-custody-commitment"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-378"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
