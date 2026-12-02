@@ -117,7 +117,7 @@ fn record(a:&[String])->Result<String,String>{
  // <nonce> <respA> <sigA> <pubA> <respB> <sigB> <pubB>
  if a.len()!=25{return Err("RECORD_ARGUMENTS_HOLD".into())}
  let c=context(a)?;let p=Path::new(&a[2]);let _l=lock(p)?;
- if ![&a[13],&a[17],&a[18]].iter().all(|v|hex(v)){return Err("HISTORICAL_PINS_OR_NONCE_HOLD".into())}
+ if ![&a[10],&a[17],&a[18]].iter().all(|v|hex(v)){return Err("HISTORICAL_PINS_OR_NONCE_HOLD".into())}
  let _history_records=number(&a[15])?;
  let original=read(p,CAP)?;let h=parse(&original)?;same(&h,&c)?;
  let ar=read(Path::new(&a[19]),2048)?;let br=read(Path::new(&a[22]),2048)?;
@@ -137,7 +137,7 @@ fn record(a:&[String])->Result<String,String>{
  if original!=read(p,CAP)?||ar!=read(Path::new(&a[19]),2048)?||br!=read(Path::new(&a[22]),2048)?{
   return Err("SOURCE_CHANGED_BEFORE_APPEND_HOLD".into())}
  let seq=u64::try_from(h.heads.len()).map_err(|_|"SEQUENCE_OVERFLOW_HOLD")?;
- let entry=Entry{challenge:a[18].clone(),history:a[13].clone(),archive:a[17].clone(),a:ar_hash,b:br_hash};
+ let entry=Entry{challenge:a[18].clone(),history:a[10].clone(),archive:a[17].clone(),a:ar_hash,b:br_hash};
  let next=row(seq,&entry,h.heads.last().ok_or("NO_HEAD_HOLD")?)?;
  if original.len()+next.len()>CAP as usize{return Err("LEDGER_CAPACITY_HOLD".into())}
  let mut file=OpenOptions::new().append(true).open(p).map_err(|_|"APPEND_OPEN_HOLD")?;
