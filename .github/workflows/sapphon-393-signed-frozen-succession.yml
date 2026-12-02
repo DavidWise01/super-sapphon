@@ -1,0 +1,37 @@
+name: SAPPHON-393 Signed Frozen Archive Succession HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-393/**'
+      - 'tools/test_sapphon_393_signed_succession.py'
+      - '.github/workflows/sapphon-393-signed-frozen-succession.yml'
+      - 'docs/sapphon/phase-xx/393/**'
+permissions:
+  contents: read
+jobs:
+  signed-frozen-archive-succession:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release builds
+        run: |
+          for n in 389 390 391 392 393; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Signed custodian archive succession and adversarial fork confrontation
+        run: |
+          python3 tools/test_sapphon_393_signed_succession.py rust/sapphon-393/target/release/sapphon-393 rust/sapphon-392/target/release/sapphon-392 rust/sapphon-391/target/release/sapphon-391 rust/sapphon-390/target/release/sapphon-390 rust/sapphon-389/target/release/sapphon-389 qualification-evidence/393-signed-frozen-succession-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-393-signed-frozen-succession-hold
+          path: qualification-evidence/393-*.json
+          retention-days: 30
+          if-no-files-found: warn
