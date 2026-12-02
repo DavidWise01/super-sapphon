@@ -1,0 +1,37 @@
+name: SAPPHON-387 Cross-Session Frozen Cross-Epoch Archive HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-387/**'
+      - 'tools/test_sapphon_387_reconcile.py'
+      - '.github/workflows/sapphon-387-cross-session-reconciliation.yml'
+      - 'docs/sapphon/phase-xx/387/**'
+permissions:
+  contents: read
+jobs:
+  cross-session-cross-epoch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release builds
+        run: |
+          for n in 384 385 386 387; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Cross-session frozen archive continuity and adversarial replay
+        run: |
+          python3 tools/test_sapphon_387_reconcile.py rust/sapphon-387/target/release/sapphon-387 rust/sapphon-386/target/release/sapphon-386 rust/sapphon-385/target/release/sapphon-385 rust/sapphon-384/target/release/sapphon-384 qualification-evidence/387-cross-session-archive-HOLD.json
+      - name: Retain source-owned qualification record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-387-cross-session-archive-hold
+          path: qualification-evidence/387-*.json
+          retention-days: 30
+          if-no-files-found: warn
