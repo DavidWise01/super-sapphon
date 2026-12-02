@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as td:
  assert 'signature_checks=4' in verify()
  wrong=args.copy();wrong[-1]='0'*64;verify(wrong,False)
  wrong=args.copy();wrong[2]='0'*64;verify(wrong,False)
- wrong=args.copy();wrong[11]='3';verify(wrong,False)
+ wrong=args.copy();wrong[10]='3';verify(wrong,False)
  mutate(manifest,manifest.read_bytes().replace(b'watermark=.dlw',b'watermark=.bad',1))
  # The original pinned challenge prefix excludes local rollback and a coherent fork.
  ledger.write_bytes(genesis);verify(ok=False)
