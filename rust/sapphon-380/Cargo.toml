@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-380-historical-custody-recovery"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-380"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
