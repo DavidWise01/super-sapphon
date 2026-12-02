@@ -1,0 +1,37 @@
+name: SAPPHON-379 Persistent Signed Custody Commitment HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-379/**'
+      - 'tools/test_sapphon_379_commitments.py'
+      - '.github/workflows/sapphon-379-persistent-commitments.yml'
+      - 'docs/sapphon/phase-xx/379/**'
+permissions:
+  contents: read
+jobs:
+  persistent-custodian-commitments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests and release builds
+        run: |
+          for n in 375 376 377 378 379; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Adversarial signed commitment replay and frozen history comparison
+        run: |
+          python3 tools/test_sapphon_379_commitments.py rust/sapphon-379/target/release/sapphon-379 rust/sapphon-378/target/release/sapphon-378 rust/sapphon-377/target/release/sapphon-377 rust/sapphon-376/target/release/sapphon-376 rust/sapphon-375/target/release/sapphon-375 qualification-evidence/379-persistent-commitments-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-379-persistent-commitment-hold
+          path: qualification-evidence/379-*.json
+          retention-days: 30
+          if-no-files-found: warn
