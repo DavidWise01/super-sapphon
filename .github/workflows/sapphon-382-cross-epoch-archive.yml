@@ -1,0 +1,37 @@
+name: SAPPHON-382 Cross-Epoch Frozen Archive Reconciliation HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-382/**'
+      - 'tools/test_sapphon_382_reconcile.py'
+      - '.github/workflows/sapphon-382-cross-epoch-archive.yml'
+      - 'docs/sapphon/phase-xx/382/**'
+permissions:
+  contents: read
+jobs:
+  cross-epoch-historical-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline regression and release builds
+        run: |
+          for n in 379 380 381 382; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Cross-epoch frozen historical archive and signature-recovery adversarial tests
+        run: |
+          python3 tools/test_sapphon_382_reconcile.py rust/sapphon-382/target/release/sapphon-382 rust/sapphon-381/target/release/sapphon-381 rust/sapphon-380/target/release/sapphon-380 rust/sapphon-379/target/release/sapphon-379 qualification-evidence/382-cross-epoch-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-382-cross-epoch-archive-hold
+          path: qualification-evidence/382-*.json
+          retention-days: 30
+          if-no-files-found: warn
