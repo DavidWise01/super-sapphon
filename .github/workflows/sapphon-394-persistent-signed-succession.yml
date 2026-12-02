@@ -1,0 +1,37 @@
+name: SAPPHON-394 Persistent Signed Archive Succession HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-394/**'
+      - 'tools/test_sapphon_394_persistent_succession.py'
+      - '.github/workflows/sapphon-394-persistent-signed-succession.yml'
+      - 'docs/sapphon/phase-xx/394/**'
+permissions:
+  contents: read
+jobs:
+  persistent-signed-archive-succession:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline regression and release builds
+        run: |
+          for n in 389 390 391 392 393 394; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Persistent signed succession, nonce replay, historical rollback and competing fork
+        run: |
+          python3 tools/test_sapphon_394_persistent_succession.py rust/sapphon-394/target/release/sapphon-394 rust/sapphon-393/target/release/sapphon-393 rust/sapphon-392/target/release/sapphon-392 rust/sapphon-391/target/release/sapphon-391 rust/sapphon-390/target/release/sapphon-390 rust/sapphon-389/target/release/sapphon-389 qualification-evidence/394-persistent-signed-archive-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-394-persistent-signed-archive-hold
+          path: qualification-evidence/394-*.json
+          retention-days: 30
+          if-no-files-found: warn
