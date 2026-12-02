@@ -88,8 +88,8 @@ fn verify(a:&[String])->Result<String,String>{
  for(i,l) in lines.iter().enumerate(){
   if number(field(l,"sequence").ok_or("SEQUENCE_MISSING_HOLD")?)?!=i as u64+1{return Err("SEQUENCE_MISMATCH_HOLD".into())}
   let nonce=field(l,"challenge").ok_or("NONCE_MISSING_HOLD")?;
-  let pin375=field(l,"pin375").ok_or("HISTORY_MISSING_HOLD")?;
-  let pin377=field(l,"pin377").ok_or("ARCHIVE_MISSING_HOLD")?;
+  let pin375=field(l,"anchor375_sha256").ok_or("HISTORY_MISSING_HOLD")?;
+  let pin377=field(l,"archive377_sha256").ok_or("ARCHIVE_MISSING_HOLD")?;
   let ha=field(l,"claim_a_sha256").ok_or("A_MISSING_HOLD")?;
   let hb=field(l,"claim_b_sha256").ok_or("B_MISSING_HOLD")?;
   if ![nonce,pin375,pin377,ha,hb].iter().all(|s|hex(s))||ha==hb{return Err("ROW_FIELDS_INVALID_HOLD".into())}
