@@ -21,10 +21,11 @@ with tempfile.TemporaryDirectory() as td:
  ledger=d/'commitment384'
  call(rust384,'init',ledger,root,enroll,a,b)
  genesis=ledger.read_bytes()
+ fixed_prior_archive='7'*64;fixed_next_archive='8'*64
  def receipts(index,nonce,pin371,pin373,records):
   digests=[]
   for role,private,public,pin in [('a',priv_a,pub_a,a),('b',priv_b,pub_b,b)]:
-   raw=f'SAPPHON383CUSTODY|1|custodian={pin}|challenge={nonce}|prior_pin379={pin371}|successor_pin379={pin373}|prior_pin381={'7'*64}|successor_pin381={'8'*64}|root={root}|enrollment367={enroll}|prior_challenges=1|successor_challenges=2|retention=SOURCE_OWNED_UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw\n'
+   raw=f'SAPPHON383CUSTODY|1|custodian={pin}|challenge={nonce}|prior_pin379={pin371}|successor_pin379={pin373}|prior_pin381={fixed_prior_archive}|successor_pin381={fixed_next_archive}|root={root}|enrollment367={enroll}|prior_challenges=1|successor_challenges=2|retention=SOURCE_OWNED_UNVERIFIED|independent_witnesses=0|quorum_authority=NONE|admission=DENY|winner=NONE|recovery_authorized=false|decision=HOLD|watermark=.dlw\n'
    doc=archive/f'{index:06}.{role}.claim'
    sig=archive/f'{index:06}.{role}.sig'
    pub=archive/f'{index:06}.{role}.pub'
@@ -34,7 +35,7 @@ with tempfile.TemporaryDirectory() as td:
   return digests
  def row(previous,index,nonce,pin371,pin373,ha,hb):
   prior=sha(previous) if index==1 else previous.decode().splitlines()[-1].rsplit('|sha256=',1)[1]
-  body=f'SAPPHON384|1|sequence={index}|challenge={nonce}|prior_pin379={pin371}|successor_pin379={pin373}|prior_pin381={'7'*64}|successor_pin381={'8'*64}|claim_a_sha256={ha}|claim_b_sha256={hb}|previous={prior}|admission=DENY|winner=NONE|decision=HOLD|watermark=.dlw'
+  body=f'SAPPHON384|1|sequence={index}|challenge={nonce}|prior_pin379={pin371}|successor_pin379={pin373}|prior_pin381={fixed_prior_archive}|successor_pin381={fixed_next_archive}|claim_a_sha256={ha}|claim_b_sha256={hb}|previous={prior}|admission=DENY|winner=NONE|decision=HOLD|watermark=.dlw'
   return previous+(body+'|sha256='+sha(body.encode())+'\n').encode()
  nonce1='1'*64;pin371='2'*64;pin373='3'*64
  ha1,hb1=receipts(1,nonce1,pin371,pin373,1)
