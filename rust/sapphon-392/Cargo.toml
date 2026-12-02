@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-392-frozen-cross-session-succession"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-392"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
