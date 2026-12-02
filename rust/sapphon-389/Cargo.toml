@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-389-persistent-cross-session-custody"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-389"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
