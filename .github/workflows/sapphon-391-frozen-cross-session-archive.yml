@@ -1,0 +1,37 @@
+name: SAPPHON-391 Frozen Historical Cross-Session Archive HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-391/**'
+      - 'tools/test_sapphon_391_archive.py'
+      - '.github/workflows/sapphon-391-frozen-cross-session-archive.yml'
+      - 'docs/sapphon/phase-xx/391/**'
+permissions:
+  contents: read
+jobs:
+  frozen-cross-session-historical-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release builds
+        run: |
+          for n in 389 390 391; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Frozen original cross-session signatures, missing receipts and historical rollback
+        run: |
+          python3 tools/test_sapphon_391_archive.py rust/sapphon-391/target/release/sapphon-391 rust/sapphon-390/target/release/sapphon-390 rust/sapphon-389/target/release/sapphon-389 qualification-evidence/391-frozen-cross-session-HOLD.json
+      - name: Preserve source-owned evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-391-frozen-cross-session-hold
+          path: qualification-evidence/391-*.json
+          retention-days: 30
+          if-no-files-found: warn
