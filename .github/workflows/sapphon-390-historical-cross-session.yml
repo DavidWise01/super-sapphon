@@ -1,0 +1,37 @@
+name: SAPPHON-390 Historical Signed Cross-Session Recovery HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-390/**'
+      - 'tools/test_sapphon_390_recovery.py'
+      - '.github/workflows/sapphon-390-historical-cross-session.yml'
+      - 'docs/sapphon/phase-xx/390/**'
+permissions:
+  contents: read
+jobs:
+  cross-session-historical-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust offline tests and release builds
+        run: |
+          for n in 389 390; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Full original signed cross-session receipt recovery and adversarial test
+        run: |
+          python3 tools/test_sapphon_390_recovery.py rust/sapphon-390/target/release/sapphon-390 rust/sapphon-389/target/release/sapphon-389 qualification-evidence/390-cross-session-recovery-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-390-cross-session-recovery-hold
+          path: qualification-evidence/390-*.json
+          retention-days: 30
+          if-no-files-found: warn
