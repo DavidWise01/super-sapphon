@@ -1,0 +1,37 @@
+name: SAPPHON-381 Frozen Historical Custody Claim Archive HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-381/**'
+      - 'tools/test_sapphon_381_archive.py'
+      - '.github/workflows/sapphon-381-frozen-custody-claims.yml'
+      - 'docs/sapphon/phase-xx/381/**'
+permissions:
+  contents: read
+jobs:
+  frozen-custody-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release builds
+        run: |
+          for n in 379 380 381; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Original frozen custody-claim manifest, four Ed25519 signatures and adversarial recovery
+        run: |
+          python3 tools/test_sapphon_381_archive.py rust/sapphon-381/target/release/sapphon-381 rust/sapphon-380/target/release/sapphon-380 rust/sapphon-379/target/release/sapphon-379 qualification-evidence/381-frozen-custody-archive-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-381-custody-archive-hold
+          path: qualification-evidence/381-*.json
+          retention-days: 30
+          if-no-files-found: warn
