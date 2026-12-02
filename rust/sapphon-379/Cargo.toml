@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-379-persistent-custody-commitments"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-379"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
