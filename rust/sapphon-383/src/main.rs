@@ -57,23 +57,23 @@ fn signed(doc:&Path,sig:&Path,key:&Path,identity:&str)->Result<Claim,String>{
 }
 fn run(a:&[String])->Result<String,String>{
  // verify <ALL 21 arguments from SAPPHON382 verify> <fresh challenge> <A claim> <A sig> <A pub> <B claim> <B sig> <B pub>
- if a.get(1).map(String::as_str)!=Some("verify")||a.len()!=30{return Err("USAGE verify <382-verify-arguments> <fresh_nonce> <claimA> <sigA> <pubA> <claimB> <sigB> <pubB>".into())}
- if ![&a[4],&a[7],&a[8],&a[9],&a[10],&a[11],&a[18],&a[22],&a[23]].iter().all(|v|is_hex(v))||a[10]==a[11]{return Err("FROZEN_EXPECTATIONS_HOLD".into())}
- let p=count(&a[16])?;let q=count(&a[20])?;
+ if a.get(1).map(String::as_str)!=Some("verify")||a.len()!=31{return Err("USAGE verify <382-verify-arguments> <fresh_nonce> <claimA> <sigA> <pubA> <claimB> <sigB> <pubB>".into())}
+ if ![&a[4],&a[7],&a[8],&a[9],&a[10],&a[11],&a[19],&a[23],&a[24]].iter().all(|v|is_hex(v))||a[10]==a[11]{return Err("FROZEN_EXPECTATIONS_HOLD".into())}
+ let p=count(&a[17])?;let q=count(&a[21])?;
  if q<=p{return Err("CROSS_EPOCH_ORDER_HOLD".into())}
- let ca=signed(Path::new(&a[24]),Path::new(&a[25]),Path::new(&a[26]),&a[10])?;
- let cb=signed(Path::new(&a[27]),Path::new(&a[28]),Path::new(&a[29]),&a[11])?;
+ let ca=signed(Path::new(&a[25]),Path::new(&a[26]),Path::new(&a[27]),&a[10])?;
+ let cb=signed(Path::new(&a[28]),Path::new(&a[29]),Path::new(&a[30]),&a[11])?;
  if ca.custodian==cb.custodian{return Err("DUPLICATED_CUSTODIAN_HOLD".into())}
  let mut left=ca.clone();let mut right=cb.clone();left.custodian.clear();right.custodian.clear();
  if left!=right{return Err("CROSS_EPOCH_SIGNED_EQUIVOCATION_HOLD".into())}
- if ca.nonce!=a[23]||ca.pin379prior!=a[4]||ca.pin379next!=a[7]||
- ca.pin381prior!=a[18]||ca.pin381next!=a[22]||
+ if ca.nonce!=a[24]||ca.pin379prior!=a[4]||ca.pin379next!=a[7]||
+ ca.pin381prior!=a[19]||ca.pin381next!=a[23]||
  ca.root!=a[8]||ca.enrollment!=a[9]||ca.p!=p||ca.q!=q{
  return Err("SIGNED_ORIGINAL_COMMITMENT_CONTEXT_MISMATCH_HOLD".into())}
- let snapshot_paths=[2usize,3,5,6,17,21,24,25,26,27,28,29];
+ let snapshot_paths=[2usize,3,5,6,18,22,25,26,27,28,29,30];
  let mut snapshots=Vec::new();
  for idx in snapshot_paths{snapshots.push((idx,read(Path::new(&a[idx]),8*1024*1024)?));}
- let output=Command::new(&a[12]).arg("verify").args(a[2..=22].iter()).output().map_err(|_|"NATIVE382_UNAVAILABLE_HOLD")?;
+ let output=Command::new(&a[12]).arg("verify").args(a[2..=11].iter()).args(a[13..=23].iter()).output().map_err(|_|"NATIVE382_UNAVAILABLE_HOLD")?;
  if !output.status.success(){return Err("NATIVE382_RECONCILIATION_REJECTED_HOLD".into())}
  let proof=String::from_utf8(output.stdout).map_err(|_|"NATIVE382_UTF8_HOLD")?;
  if proof.lines().count()!=1||
