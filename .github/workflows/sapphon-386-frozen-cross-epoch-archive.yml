@@ -1,0 +1,37 @@
+name: SAPPHON-386 Frozen Historical Cross-Epoch Archive HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-386/**'
+      - 'tools/test_sapphon_386_archive.py'
+      - '.github/workflows/sapphon-386-frozen-cross-epoch-archive.yml'
+      - 'docs/sapphon/phase-xx/386/**'
+permissions:
+  contents: read
+jobs:
+  frozen-historical-cross-epoch-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust regression and release builds
+        run: |
+          for n in 384 385 386; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Frozen cross-epoch signature archive, tampering and rollback
+        run: |
+          python3 tools/test_sapphon_386_archive.py rust/sapphon-386/target/release/sapphon-386 rust/sapphon-385/target/release/sapphon-385 rust/sapphon-384/target/release/sapphon-384 qualification-evidence/386-frozen-cross-epoch-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-386-frozen-cross-epoch-hold
+          path: qualification-evidence/386-*.json
+          retention-days: 30
+          if-no-files-found: warn
