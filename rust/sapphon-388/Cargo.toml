@@ -1,0 +1,12 @@
+[package]
+name = "sapphon-388-cross-session-signed-commitments"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sapphon-388"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
