@@ -1,0 +1,37 @@
+name: SAPPHON-383 Cross-Epoch Custodian Signed Commitments HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-383/**'
+      - 'tools/test_sapphon_383_cross_epoch_signatures.py'
+      - '.github/workflows/sapphon-383-cross-epoch-commitments.yml'
+      - 'docs/sapphon/phase-xx/383/**'
+permissions:
+  contents: read
+jobs:
+  dual-custodian-historical-commitments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust regression, offline dependency-free release builds
+        run: |
+          for n in 379 380 381 382 383; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Original and successor signed commitments, competing claims and historical forks
+        run: |
+          python3 tools/test_sapphon_383_cross_epoch_signatures.py rust/sapphon-383/target/release/sapphon-383 rust/sapphon-382/target/release/sapphon-382 rust/sapphon-381/target/release/sapphon-381 rust/sapphon-380/target/release/sapphon-380 rust/sapphon-379/target/release/sapphon-379 qualification-evidence/383-cross-epoch-commitments-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-383-cross-epoch-signed-commitments-hold
+          path: qualification-evidence/383-*.json
+          retention-days: 30
+          if-no-files-found: warn
