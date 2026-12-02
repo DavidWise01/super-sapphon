@@ -1,0 +1,37 @@
+name: SAPPHON-380 Historical Signed Custody Recovery HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-380/**'
+      - 'tools/test_sapphon_380_recovery.py'
+      - '.github/workflows/sapphon-380-historical-custody-recovery.yml'
+      - 'docs/sapphon/phase-xx/380/**'
+permissions:
+  contents: read
+jobs:
+  signed-custody-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Rust regression and release builds
+        run: |
+          for n in 379 380; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Historical signed commitment recovery, signer-key loss and rollback
+        run: |
+          python3 tools/test_sapphon_380_recovery.py rust/sapphon-380/target/release/sapphon-380 rust/sapphon-379/target/release/sapphon-379 qualification-evidence/380-historical-commitments-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-380-historical-custody-recovery-hold
+          path: qualification-evidence/380-*.json
+          retention-days: 30
+          if-no-files-found: warn
