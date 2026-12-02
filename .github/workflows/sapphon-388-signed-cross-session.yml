@@ -1,0 +1,37 @@
+name: SAPPHON-388 Signed Cross-Session Archive Commitments HOLD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/sapphon-388/**'
+      - 'tools/test_sapphon_388_signed_cross_session.py'
+      - '.github/workflows/sapphon-388-signed-cross-session.yml'
+      - 'docs/sapphon/phase-xx/388/**'
+permissions:
+  contents: read
+jobs:
+  signed-cross-session-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native offline Rust tests and release builds
+        run: |
+          for n in 384 385 386 387 388; do
+            cargo test --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked
+            cargo build --manifest-path rust/sapphon-$n/Cargo.toml --offline --locked --release
+          done
+      - name: Signed original/successor assertions and adversarial archive attacks
+        run: |
+          python3 tools/test_sapphon_388_signed_cross_session.py rust/sapphon-388/target/release/sapphon-388 rust/sapphon-387/target/release/sapphon-387 rust/sapphon-386/target/release/sapphon-386 rust/sapphon-385/target/release/sapphon-385 rust/sapphon-384/target/release/sapphon-384 qualification-evidence/388-signed-cross-session-HOLD.json
+      - name: Preserve source-owned qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon-388-cross-session-commitments-hold
+          path: qualification-evidence/388-*.json
+          retention-days: 30
+          if-no-files-found: warn
