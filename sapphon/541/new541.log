@@ -1,0 +1,23 @@
+test_100_double_nonce_rejected (__main__.Tip541Tests.test_100_double_nonce_rejected) ... ok
+test_101_two_commits (__main__.Tip541Tests.test_101_two_commits) ... ok
+test_102_truncation_hold (__main__.Tip541Tests.test_102_truncation_hold) ... ok
+test_103_total_journal_deletion_hold (__main__.Tip541Tests.test_103_total_journal_deletion_hold) ... ok
+test_104_pin_missing_hold (__main__.Tip541Tests.test_104_pin_missing_hold) ... ok
+test_105_pin_corruption_hold (__main__.Tip541Tests.test_105_pin_corruption_hold) ... ok
+test_106_interrupted_commit_and_recovery (__main__.Tip541Tests.test_106_interrupted_commit_and_recovery) ... ok
+test_107_recovered_original_nonce_cannot_recommit (__main__.Tip541Tests.test_107_recovered_original_nonce_cannot_recommit) ... ok
+test_108_restart_recovery (__main__.Tip541Tests.test_108_restart_recovery) ... ok
+test_109_wrong_pin_key (__main__.Tip541Tests.test_109_wrong_pin_key) ... ok
+test_110_unexpected_pin_skips (__main__.Tip541Tests.test_110_unexpected_pin_skips) ... ok
+test_111_pin_unavailable_fails_closed (__main__.Tip541Tests.test_111_pin_unavailable_fails_closed) ... ok
+test_112_recover_read_only (__main__.Tip541Tests.test_112_recover_read_only) ... ok
+test_113_rollback_preserving_tip (__main__.Tip541Tests.test_113_rollback_preserving_tip) ... ok
+test_114_empty_tip_replacement_counterexample (__main__.Tip541Tests.test_114_empty_tip_replacement_counterexample) ... ok
+test_115_recovered_pin_not_twice (__main__.Tip541Tests.test_115_recovered_pin_not_twice) ... ok
+test_98_genesis (__main__.Tip541Tests.test_98_genesis) ... ok
+test_99_protected_commit (__main__.Tip541Tests.test_99_protected_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.553s
+
+OK
