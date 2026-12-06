@@ -1,0 +1,20 @@
+test_83_admission (__main__.Principal540Tests.test_83_admission) ... ok
+test_84_replay_same_nonce (__main__.Principal540Tests.test_84_replay_same_nonce) ... ok
+test_85_two_distinct_nonces (__main__.Principal540Tests.test_85_two_distinct_nonces) ... ok
+test_86_restart_readback (__main__.Principal540Tests.test_86_restart_readback) ... ok
+test_87_wrong_grant_signer (__main__.Principal540Tests.test_87_wrong_grant_signer) ... ok
+test_88_wrong_receipt_signer (__main__.Principal540Tests.test_88_wrong_receipt_signer) ... ok
+test_89_request_substitution (__main__.Principal540Tests.test_89_request_substitution) ... ok
+test_90_response_substitution (__main__.Principal540Tests.test_90_response_substitution) ... ok
+test_91_modified_external_anchor (__main__.Principal540Tests.test_91_modified_external_anchor) ... ok
+test_92_local_history_truncation (__main__.Principal540Tests.test_92_local_history_truncation) ... ok
+test_93_internal_row_corruption (__main__.Principal540Tests.test_93_internal_row_corruption) ... ok
+test_94_cross_connection_unique (__main__.Principal540Tests.test_94_cross_connection_unique) ... ok
+test_95_public_only_subprocess_receipt (__main__.Principal540Tests.test_95_public_only_subprocess_receipt) ... ok
+test_96_origin_rollback_with_surviving_anchor (__main__.Principal540Tests.test_96_origin_rollback_with_surviving_anchor) ... ok
+test_97_missing_principal_database_is_not_detected_without_pin (__main__.Principal540Tests.test_97_missing_principal_database_is_not_detected_without_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.227s
+
+OK
