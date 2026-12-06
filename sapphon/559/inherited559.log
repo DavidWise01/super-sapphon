@@ -1,0 +1,42 @@
+test_01_original_verified (test_custody558.Custody558Tests.test_01_original_verified) ... ok
+test_02_install_once (test_custody558.Custody558Tests.test_02_install_once) ... ok
+test_03_mismatched_enrollment_rejected (test_custody558.Custody558Tests.test_03_mismatched_enrollment_rejected) ... ok
+test_04_wrong_domain_rejected (test_custody558.Custody558Tests.test_04_wrong_domain_rejected) ... ok
+test_05_wrong_external_pin (test_custody558.Custody558Tests.test_05_wrong_external_pin) ... ok
+test_06_signed_challenge (test_custody558.Custody558Tests.test_06_signed_challenge) ... ok
+test_07_replayed_challenge (test_custody558.Custody558Tests.test_07_replayed_challenge) ... ok
+test_08_replaced_origin_history_rejected (test_custody558.Custody558Tests.test_08_replaced_origin_history_rejected) ... ok
+test_09_original_history_accepted (test_custody558.Custody558Tests.test_09_original_history_accepted) ... ok
+test_10_origin_key_substitution_rejected (test_custody558.Custody558Tests.test_10_origin_key_substitution_rejected) ... ok
+test_11_operator_key_substitution_rejected (test_custody558.Custody558Tests.test_11_operator_key_substitution_rejected) ... ok
+test_12_local_operator_db_reset_detected (test_custody558.Custody558Tests.test_12_local_operator_db_reset_detected) ... ok
+test_13_tampered_enrollment_detected (test_custody558.Custody558Tests.test_13_tampered_enrollment_detected) ... ok
+test_14_missing_enrollment_hold (test_custody558.Custody558Tests.test_14_missing_enrollment_hold) ... ok
+test_15_external_pins_preserved_across_restart (test_custody558.Custody558Tests.test_15_external_pins_preserved_across_restart) ... ok
+test_16_joint_replacement_counterexample (test_custody558.Custody558Tests.test_16_joint_replacement_counterexample) ... ok
+test_17_tampered_enrollment_signature_hold (test_custody558.Custody558Tests.test_17_tampered_enrollment_signature_hold) ... ok
+test_01_signed_external_tip (test_detached557.Detached557Tests.test_01_signed_external_tip) ... ok
+test_02_nonce_reuse_rejected (test_detached557.Detached557Tests.test_02_nonce_reuse_rejected) ... ok
+test_03_nonce_survives_process_restart (test_detached557.Detached557Tests.test_03_nonce_survives_process_restart) ... ok
+test_04_second_nonce_independent (test_detached557.Detached557Tests.test_04_second_nonce_independent) ... ok
+test_05_origin_replacement_detected (test_detached557.Detached557Tests.test_05_origin_replacement_detected) ... ok
+test_06_missing_remote_floor_hold (test_detached557.Detached557Tests.test_06_missing_remote_floor_hold) ... ok
+test_07_altered_remote_floor_hold (test_detached557.Detached557Tests.test_07_altered_remote_floor_hold) ... ok
+test_08_operator_key_substitution_hold (test_detached557.Detached557Tests.test_08_operator_key_substitution_hold) ... ok
+test_09_origin_signature_substitution_hold (test_detached557.Detached557Tests.test_09_origin_signature_substitution_hold) ... ok
+test_10_response_signature_substitution_hold (test_detached557.Detached557Tests.test_10_response_signature_substitution_hold) ... ok
+test_11_nonce_mismatch_hold (test_detached557.Detached557Tests.test_11_nonce_mismatch_hold) ... ok
+test_12_escrow_pin_substitution_hold (test_detached557.Detached557Tests.test_12_escrow_pin_substitution_hold) ... ok
+test_13_idempotent_enrollment (test_detached557.Detached557Tests.test_13_idempotent_enrollment) ... ok
+test_14_consumption_history_corruption_hold (test_detached557.Detached557Tests.test_14_consumption_history_corruption_hold) ... ok
+test_15_conflicting_enrollment_hold (test_detached557.Detached557Tests.test_15_conflicting_enrollment_hold) ... ok
+test_16_joint_replacement_counterexample (test_detached557.Detached557Tests.test_16_joint_replacement_counterexample) ... ok
+test_17_surviving_old_verifier_rejects_joint_replacement (test_detached557.Detached557Tests.test_17_surviving_old_verifier_rejects_joint_replacement) ... ok
+test_18_separate_os_process_readback (test_detached557.Detached557Tests.test_18_separate_os_process_readback) ... /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=7721) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.309s
+
+OK
