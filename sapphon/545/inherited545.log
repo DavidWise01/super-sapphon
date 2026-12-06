@@ -1,0 +1,19 @@
+test_544_01_genesis_read (__main__.Guard544Tests.test_544_01_genesis_read) ... ok
+test_544_02_nonce_changes (__main__.Guard544Tests.test_544_02_nonce_changes) ... ok
+test_544_03_bad_hostname (__main__.Guard544Tests.test_544_03_bad_hostname) ... ok
+test_544_04_bad_ca (__main__.Guard544Tests.test_544_04_bad_ca) ... ok
+test_544_05_wrong_witness_key (__main__.Guard544Tests.test_544_05_wrong_witness_key) ... ok
+test_544_06_wrong_operator_key (__main__.Guard544Tests.test_544_06_wrong_operator_key) ... ok
+test_544_07_tampered_enrollment (__main__.Guard544Tests.test_544_07_tampered_enrollment) ... ok
+test_544_08_rolled_back_remote_floor (__main__.Guard544Tests.test_544_08_rolled_back_remote_floor) ... ok
+test_544_09_new_local_genesis_rejected (__main__.Guard544Tests.test_544_09_new_local_genesis_rejected) ... ok
+test_544_10_unenrolled_remote_advancement (__main__.Guard544Tests.test_544_10_unenrolled_remote_advancement) ... ok
+test_544_11_record_operation_denied (__main__.Guard544Tests.test_544_11_record_operation_denied) ... ok
+test_544_12_restart_public_only_enrollment (__main__.Guard544Tests.test_544_12_restart_public_only_enrollment) ... ok
+test_544_13_missing_client_certificate (__main__.Guard544Tests.test_544_13_missing_client_certificate) ... ok
+test_544_14_origin_and_remote_shared_root_counterexample (__main__.Guard544Tests.test_544_14_origin_and_remote_shared_root_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.112s
+
+OK
