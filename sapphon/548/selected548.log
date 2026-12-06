@@ -1,0 +1,53 @@
+test_01_genesis (test_service548.Service548Tests.test_01_genesis) ... ok
+test_02_signed_readback (test_service548.Service548Tests.test_02_signed_readback) ... ok
+test_03_rotation (test_service548.Service548Tests.test_03_rotation) ... ok
+test_04_restart_with_new_key (test_service548.Service548Tests.test_04_restart_with_new_key) ... ok
+test_05_stale_old_private_rejected (test_service548.Service548Tests.test_05_stale_old_private_rejected) ... ok
+test_06_operator_substitution (test_service548.Service548Tests.test_06_operator_substitution) ... ok
+test_07_nonce_format (test_service548.Service548Tests.test_07_nonce_format) ... ok
+test_08_local_rollback_detected (test_service548.Service548Tests.test_08_local_rollback_detected) ... ok
+test_09_retained_rollback_detected (test_service548.Service548Tests.test_09_retained_rollback_detected) ... ok
+test_10_interrupted_commit_recover_exact (test_service548.Service548Tests.test_10_interrupted_commit_recover_exact) ... ok
+test_11_wrong_recovery_key (test_service548.Service548Tests.test_11_wrong_recovery_key) ... ok
+test_12_forged_retained_certificate (test_service548.Service548Tests.test_12_forged_retained_certificate) ... ok
+test_13_wrong_readback_nonce (test_service548.Service548Tests.test_13_wrong_readback_nonce) ... ok
+test_14_changed_remote_floor_detected (test_service548.Service548Tests.test_14_changed_remote_floor_detected) ... ok
+test_15_joint_ledger_and_key_replacement_counterexample (test_service548.Service548Tests.test_15_joint_ledger_and_key_replacement_counterexample) ... ok
+test_16_recycled_service_key_rejected (test_service548.Service548Tests.test_16_recycled_service_key_rejected) ... ok
+test_01_live_mtls_genesis (test_live547.Live547Tests.test_01_live_mtls_genesis) ... ok
+test_02_live_mtls_rotation_consumed (test_live547.Live547Tests.test_02_live_mtls_rotation_consumed) ... ok
+test_03_two_epochs (test_live547.Live547Tests.test_03_two_epochs) ... Exception ignored in: <sqlite3.Connection object at 0x7f6bf3ce7e20>
+Traceback (most recent call last):
+  File "/mnt/data/sapphon548/sapphon547/epoch546.py", line 23, in audit
+    for epoch,previous,newtip,raw in self.db.execute('SELECT epoch,previous,tip,cert FROM anchors ORDER BY epoch'):
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6bf3ce7e20>
+Exception ignored in: <sqlite3.Connection object at 0x7f6bf3c16980>
+Traceback (most recent call last):
+  File "/mnt/data/sapphon548/sapphon547/epoch546.py", line 23, in audit
+    for epoch,previous,newtip,raw in self.db.execute('SELECT epoch,previous,tip,cert FROM anchors ORDER BY epoch'):
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6bf3c16980>
+Exception ignored in: <sqlite3.Connection object at 0x7f6bf3c16e30>
+Traceback (most recent call last):
+  File "/mnt/data/sapphon548/sapphon547/epoch546.py", line 23, in audit
+    for epoch,previous,newtip,raw in self.db.execute('SELECT epoch,previous,tip,cert FROM anchors ORDER BY epoch'):
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6bf3c16e30>
+ok
+test_04_replayed_nonce_denied (test_live547.Live547Tests.test_04_replayed_nonce_denied) ... ok
+test_05_remote_ledger_rollback_denied (test_live547.Live547Tests.test_05_remote_ledger_rollback_denied) ... ok
+test_06_local_rollback_denied (test_live547.Live547Tests.test_06_local_rollback_denied) ... ok
+test_07_tampered_remote_certificate (test_live547.Live547Tests.test_07_tampered_remote_certificate) ... ok
+test_08_wrong_remote_signing_key (test_live547.Live547Tests.test_08_wrong_remote_signing_key) ... ok
+test_09_wrong_hostname (test_live547.Live547Tests.test_09_wrong_hostname) ... ok
+test_10_remote_unavailable_fail_closed (test_live547.Live547Tests.test_10_remote_unavailable_fail_closed) ... ok
+test_11_interrupted_before_remote_commit (test_live547.Live547Tests.test_11_interrupted_before_remote_commit) ... ok
+test_12_remote_recovery_idempotent (test_live547.Live547Tests.test_12_remote_recovery_idempotent) ... ok
+test_13_restart_remote_tip_survives (test_live547.Live547Tests.test_13_restart_remote_tip_survives) ... ok
+test_14_remote_duplicate_certificate_rejected (test_live547.Live547Tests.test_14_remote_duplicate_certificate_rejected) ... ok
+test_15_joint_local_remote_replacement_counterexample (test_live547.Live547Tests.test_15_joint_local_remote_replacement_counterexample) ... ok
+test_16_retained_local_tip_loss_rejected (test_live547.Live547Tests.test_16_retained_local_tip_loss_rejected) ... ok
+test_17_remote_duplicate_nonce_transaction_rolls_back (test_live547.Live547Tests.test_17_remote_duplicate_nonce_transaction_rolls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 12.330s
+
+OK
