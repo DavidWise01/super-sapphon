@@ -1,0 +1,637 @@
+/mnt/data/sapphon554/sapphon547/test_crash552.py:23: DeprecationWarning: This process (pid=4689) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid=os.fork()
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5c3970>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485030>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee484d60>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485120>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485210>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485300>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4853f0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4854e0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4855d0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4856c0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4857b0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4858a0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485990>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485a80>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485b70>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485c60>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485d50>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485e40>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485f30>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486020>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486110>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486200>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4862f0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4863e0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4864d0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4865c0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4866b0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4867a0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486890>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486980>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486a70>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486b60>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486c50>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486d40>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486e30>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486f20>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487010>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487100>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4871f0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4872e0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4873d0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4875b0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4876a0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487790>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487880>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487970>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487a60>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487d30>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487e20>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487f10>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4040>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4130>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487b50>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4874c0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4220>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4310>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4400>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c44f0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487c40>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c45e0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c46d0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c47c0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c49a0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c48b0>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4a90>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4b80>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/util.py:377: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4c70>
+  class ForkAwareLocal(threading.local):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=4689) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52228)
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487c40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4874c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487b50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487f10>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487e20>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487d30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487970>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487a60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487880>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487790>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4876a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4875b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487010>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486f20>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee487100>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4873d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4872e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4871f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486e30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486d40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486c50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486a70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486890>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4867a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4866b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4864d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4865c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4863e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4862f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486200>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486110>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485f30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486020>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485e40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485c60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485d50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485b70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485a80>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485990>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4858a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4856c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4855d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4857b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4854e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485300>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4853f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485210>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485120>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee484d60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee485030>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486b60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5c3970>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c5120>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c5210>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c55d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c54e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c5b70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4c70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4b80>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4a90>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c49a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c48b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c47c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c46d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c44f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c45e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4400>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4310>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4220>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4130>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c63e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c4040>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee486980>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c65c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c66b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6890>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6a70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6980>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6b60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6c50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6d40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6e30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7010>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c6f20>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c71f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c72e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c73d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c75b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c74c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c76a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7790>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7880>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7970>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7b50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7a60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7c40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7d30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7e20>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee4c7f10>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508040>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508130>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508220>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508310>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5089a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508a90>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508b80>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508c70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508e50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508d60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee508f40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509030>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509120>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509210>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5093f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509300>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5094e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5095d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5096c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5097b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5098a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509990>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509b70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509c60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509d50>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509e40>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509f30>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a020>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a110>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a200>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a2f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a3e0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a4d0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a5c0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5084f0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee5088b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee509a80>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a6b0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a890>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a7a0>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50a980>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50aa70>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/sapphon554/sapphon547/service548.py:48: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa5ee50ab60>
+  db.execute('PRAGMA journal_mode=DELETE')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 29 tests in 13.363s
+
+OK
