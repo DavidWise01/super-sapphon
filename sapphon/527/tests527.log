@@ -1,0 +1,118 @@
+test_01_cross_uid_signed_pin_and_checkpoint (test_remote527.CrossUid527Tests.test_01_cross_uid_signed_pin_and_checkpoint) ... /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=4152) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+ok
+test_02_restart_both_exact_replay (test_remote527.CrossUid527Tests.test_02_restart_both_exact_replay) ... ok
+test_03_checkpoint_outage_holds (test_remote527.CrossUid527Tests.test_03_checkpoint_outage_holds) ... ok
+test_04_checkpoint_rollback_holds (test_remote527.CrossUid527Tests.test_04_checkpoint_rollback_holds) ... ok
+test_05_pin_rollback_holds (test_remote527.CrossUid527Tests.test_05_pin_rollback_holds) ... ok
+test_06_interrupted_checkpoint_then_recover_same_signed_ack (test_remote527.CrossUid527Tests.test_06_interrupted_checkpoint_then_recover_same_signed_ack) ... ok
+test_07_conflicting_pin_and_unauthorized_uid (test_remote527.CrossUid527Tests.test_07_conflicting_pin_and_unauthorized_uid) ... ok
+test_08_joint_root_rollback_not_detectable_without_external_source (test_remote527.CrossUid527Tests.test_08_joint_root_rollback_not_detectable_without_external_source) ... ok
+test_09_two_entries_and_restart (test_remote527.CrossUid527Tests.test_09_two_entries_and_restart) ... ok
+test_10_substituted_checkpoint_payload_holds (test_remote527.CrossUid527Tests.test_10_substituted_checkpoint_payload_holds) ... Process Process-144:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/external525.py", line 91, in serve_checkpoint525
+    service=CheckpointRecords525(home,pin_public)
+  File "/mnt/data/sapphon527/checkpoint524.py", line 24, in __init__
+    self.audit()
+    ~~~~~~~~~~^^
+  File "/mnt/data/sapphon527/checkpoint524.py", line 31, in audit
+    verify_cert(receipt, public(self.key), {'protocol': ANCHOR, 'sequence':n, 'previous':old, 'tip':tip, 'token':token, 'pin_digest':pd})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/protected508.py", line 20, in verify_cert
+    if not isinstance(cert,dict) or cert.get('body')!=body or not verify(key,body,cert.get('signature')):raise Hold('signature or body mismatch')
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+succession492.Hold: signature or body mismatch
+ok
+test_11_historical_outage_fail_closed (test_remote527.CrossUid527Tests.test_11_historical_outage_fail_closed) ... ok
+test_12_historical_restart_exact_replay (test_remote527.CrossUid527Tests.test_12_historical_restart_exact_replay) ... ok
+test_13_historical_rollback_detected (test_remote527.CrossUid527Tests.test_13_historical_rollback_detected) ... ok
+test_14_crash_before_historical_anchor_then_exact_recovery (test_remote527.CrossUid527Tests.test_14_crash_before_historical_anchor_then_exact_recovery) ... ok
+test_15_external_record_substitution_fails_startup (test_remote527.CrossUid527Tests.test_15_external_record_substitution_fails_startup) ... Process Process-219:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/custodian526.py", line 157, in serve_historical526
+    service=HistoricalRecords526(home,checkpoint_public)
+  File "/mnt/data/sapphon527/external525.py", line 25, in __init__
+    self.audit()
+    ~~~~~~~~~~^^
+  File "/mnt/data/sapphon527/external525.py", line 36, in audit
+    if cb != {'protocol':ANCHOR,'sequence':n,'previous':old,'tip':value,'token':token,'pin_digest':pd}: raise Hold('checkpoint body substitution')
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+succession492.Hold: checkpoint body substitution
+ok
+test_16_historical_preserved_after_two_local_rollbacks (test_remote527.CrossUid527Tests.test_16_historical_preserved_after_two_local_rollbacks) ... ok
+test_17_all_three_ledgers_joint_root_rollback_still_undetected (test_remote527.CrossUid527Tests.test_17_all_three_ledgers_joint_root_rollback_still_undetected) ... ok
+test_18_exact_acknowledgment_replayed_without_extra_witness_rows (test_remote527.CrossUid527Tests.test_18_exact_acknowledgment_replayed_without_extra_witness_rows) ... ok
+test_19_custodian_signature_and_tip (test_remote527.CrossUid527Tests.test_19_custodian_signature_and_tip) ... ok
+test_20_custodian_outage_fails_closed (test_remote527.CrossUid527Tests.test_20_custodian_outage_fails_closed) ... ok
+test_21_custodian_rollback_with_local_records_surviving (test_remote527.CrossUid527Tests.test_21_custodian_rollback_with_local_records_surviving) ... ok
+test_22_three_ledgers_rollback_with_custodian_surviving (test_remote527.CrossUid527Tests.test_22_three_ledgers_rollback_with_custodian_surviving) ... ok
+test_23_all_four_ledgers_joint_root_rollback_vulnerability (test_remote527.CrossUid527Tests.test_23_all_four_ledgers_joint_root_rollback_vulnerability) ... ok
+test_24_restart_exact_ack_without_extra_rows (test_remote527.CrossUid527Tests.test_24_restart_exact_ack_without_extra_rows) ... ok
+test_25_corrupted_custodian_ack_rejects_restart (test_remote527.CrossUid527Tests.test_25_corrupted_custodian_ack_rejects_restart) ... Process Process-378:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/remote527.py", line 149, in serve_custodian527
+    service=ReadbackCustodian527(home,historical_public);serve(Path(home)/'socket',service.handle,{PIN_UID})
+  File "/mnt/data/sapphon527/custodian526.py", line 42, in __init__
+    self.audit()
+    ~~~~~~~~~~^^
+  File "/mnt/data/sapphon527/custodian526.py", line 52, in audit
+    verify_cert(r,self.historical_public,body)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/protected508.py", line 20, in verify_cert
+    if not isinstance(cert,dict) or cert.get('body')!=body or not verify(key,body,cert.get('signature')):raise Hold('signature or body mismatch')
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+succession492.Hold: signature or body mismatch
+ok
+test_26_second_entry_pinned_to_original_custodian_tip (test_remote527.CrossUid527Tests.test_26_second_entry_pinned_to_original_custodian_tip) ... ok
+test_27_fifth_ledger_signed_checkpoint (test_remote527.CrossUid527Tests.test_27_fifth_ledger_signed_checkpoint) ... ok
+test_28_external_outage_fail_closed (test_remote527.CrossUid527Tests.test_28_external_outage_fail_closed) ... ok
+test_29_four_ledger_rollback_blocked_by_fifth (test_remote527.CrossUid527Tests.test_29_four_ledger_rollback_blocked_by_fifth) ... ok
+test_30_all_five_rollback_undetected_under_same_root (test_remote527.CrossUid527Tests.test_30_all_five_rollback_undetected_under_same_root) ... ok
+test_31_remote_corruption_fails_restart (test_remote527.CrossUid527Tests.test_31_remote_corruption_fails_restart) ... Process Process-467:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/remote527.py", line 146, in serve_external527
+    service=RemoteLedger527(home,custodian_public);serve(Path(home)/'socket',service.handle,{PIN_UID})
+  File "/mnt/data/sapphon527/remote527.py", line 39, in __init__
+    self.audit()
+    ~~~~~~~~~~^^
+  File "/mnt/data/sapphon527/remote527.py", line 47, in audit
+    verify_cert(r,self.custodian_public,b)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sapphon527/protected508.py", line 20, in verify_cert
+    if not isinstance(cert,dict) or cert.get('body')!=body or not verify(key,body,cert.get('signature')):raise Hold('signature or body mismatch')
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+succession492.Hold: signature or body mismatch
+ok
+test_32_remote_rollback_detected_then_exact_recovery (test_remote527.CrossUid527Tests.test_32_remote_rollback_detected_then_exact_recovery) ... ok
+test_33_restart_nonce_replay_inadmissible (test_remote527.CrossUid527Tests.test_33_restart_nonce_replay_inadmissible) ... ok
+test_34_two_sequential_certs_retain_exact_fifth_tip (test_remote527.CrossUid527Tests.test_34_two_sequential_certs_retain_exact_fifth_tip) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 9.709s
+
+OK
