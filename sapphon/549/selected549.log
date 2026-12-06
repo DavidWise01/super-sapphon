@@ -1,0 +1,65 @@
+test_01_live_tls_genesis (test_live549.Live549Tests.test_01_live_tls_genesis) ... ok
+test_02_tls_new_key_rejected_before_adoption (test_live549.Live549Tests.test_02_tls_new_key_rejected_before_adoption) ... ok
+test_03_cross_key_proof_then_live_read (test_live549.Live549Tests.test_03_cross_key_proof_then_live_read) ... ok
+test_04_old_key_client_not_silently_upgraded (test_live549.Live549Tests.test_04_old_key_client_not_silently_upgraded) ... ok
+test_05_forged_new_key_proof_rejected (test_live549.Live549Tests.test_05_forged_new_key_proof_rejected) ... ok
+test_06_wrong_predecessor_rejected (test_live549.Live549Tests.test_06_wrong_predecessor_rejected) ... ok
+test_07_wrong_remote_tip_rejected (test_live549.Live549Tests.test_07_wrong_remote_tip_rejected) ... ok
+test_08_missing_witness_rejected (test_live549.Live549Tests.test_08_missing_witness_rejected) ... ok
+test_09_interrupted_local_rotation_fails_closed (test_live549.Live549Tests.test_09_interrupted_local_rotation_fails_closed) ... ok
+test_10_exact_recovery_and_client_adoption (test_live549.Live549Tests.test_10_exact_recovery_and_client_adoption) ... ok
+test_11_restart_successor_key (test_live549.Live549Tests.test_11_restart_successor_key) ... ok
+test_12_retired_key_rejected_after_restart (test_live549.Live549Tests.test_12_retired_key_rejected_after_restart) ... ok
+test_13_wrong_tls_hostname (test_live549.Live549Tests.test_13_wrong_tls_hostname) ... ok
+test_14_remote_outage (test_live549.Live549Tests.test_14_remote_outage) ... ok
+test_15_retained_tip_truncation_rejected (test_live549.Live549Tests.test_15_retained_tip_truncation_rejected) ... ok
+test_16_journal_truncation_rejected (test_live549.Live549Tests.test_16_journal_truncation_rejected) ... ok
+test_17_shared_admin_replacement_counterexample (test_live549.Live549Tests.test_17_shared_admin_replacement_counterexample) ... ok
+test_01_genesis (test_service548.Service548Tests.test_01_genesis) ... ok
+test_02_signed_readback (test_service548.Service548Tests.test_02_signed_readback) ... ok
+test_03_rotation (test_service548.Service548Tests.test_03_rotation) ... ok
+test_04_restart_with_new_key (test_service548.Service548Tests.test_04_restart_with_new_key) ... ok
+test_05_stale_old_private_rejected (test_service548.Service548Tests.test_05_stale_old_private_rejected) ... ok
+test_06_operator_substitution (test_service548.Service548Tests.test_06_operator_substitution) ... ok
+test_07_nonce_format (test_service548.Service548Tests.test_07_nonce_format) ... ok
+test_08_local_rollback_detected (test_service548.Service548Tests.test_08_local_rollback_detected) ... ok
+test_09_retained_rollback_detected (test_service548.Service548Tests.test_09_retained_rollback_detected) ... ok
+test_10_interrupted_commit_recover_exact (test_service548.Service548Tests.test_10_interrupted_commit_recover_exact) ... ok
+test_11_wrong_recovery_key (test_service548.Service548Tests.test_11_wrong_recovery_key) ... ok
+test_12_forged_retained_certificate (test_service548.Service548Tests.test_12_forged_retained_certificate) ... ok
+test_13_wrong_readback_nonce (test_service548.Service548Tests.test_13_wrong_readback_nonce) ... ok
+test_14_changed_remote_floor_detected (test_service548.Service548Tests.test_14_changed_remote_floor_detected) ... ok
+test_15_joint_ledger_and_key_replacement_counterexample (test_service548.Service548Tests.test_15_joint_ledger_and_key_replacement_counterexample) ... ok
+test_16_recycled_service_key_rejected (test_service548.Service548Tests.test_16_recycled_service_key_rejected) ... ok
+test_01_live_mtls_genesis (test_live547.Live547Tests.test_01_live_mtls_genesis) ... ok
+test_02_live_mtls_rotation_consumed (test_live547.Live547Tests.test_02_live_mtls_rotation_consumed) ... ok
+test_03_two_epochs (test_live547.Live547Tests.test_03_two_epochs) ... ok
+test_04_replayed_nonce_denied (test_live547.Live547Tests.test_04_replayed_nonce_denied) ... ok
+test_05_remote_ledger_rollback_denied (test_live547.Live547Tests.test_05_remote_ledger_rollback_denied) ... ok
+test_06_local_rollback_denied (test_live547.Live547Tests.test_06_local_rollback_denied) ... ok
+test_07_tampered_remote_certificate (test_live547.Live547Tests.test_07_tampered_remote_certificate) ... ok
+test_08_wrong_remote_signing_key (test_live547.Live547Tests.test_08_wrong_remote_signing_key) ... ok
+test_09_wrong_hostname (test_live547.Live547Tests.test_09_wrong_hostname) ... ok
+test_10_remote_unavailable_fail_closed (test_live547.Live547Tests.test_10_remote_unavailable_fail_closed) ... ok
+test_11_interrupted_before_remote_commit (test_live547.Live547Tests.test_11_interrupted_before_remote_commit) ... ok
+test_12_remote_recovery_idempotent (test_live547.Live547Tests.test_12_remote_recovery_idempotent) ... ok
+test_13_restart_remote_tip_survives (test_live547.Live547Tests.test_13_restart_remote_tip_survives) ... ok
+test_14_remote_duplicate_certificate_rejected (test_live547.Live547Tests.test_14_remote_duplicate_certificate_rejected) ... ok
+test_15_joint_local_remote_replacement_counterexample (test_live547.Live547Tests.test_15_joint_local_remote_replacement_counterexample) ... ok
+test_16_retained_local_tip_loss_rejected (test_live547.Live547Tests.test_16_retained_local_tip_loss_rejected) ... ok
+test_17_remote_duplicate_nonce_transaction_rolls_back (test_live547.Live547Tests.test_17_remote_duplicate_nonce_transaction_rolls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 24.049s
+
+OK
+Exception ignored in: <sqlite3.Connection object at 0x7fa232ec36a0>
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa232ec36a0>
+Exception ignored in: <sqlite3.Connection object at 0x7fa232ec3880>
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa232ec3880>
+Exception ignored in: <sqlite3.Connection object at 0x7fa232ec3010>
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa232ec3010>
+Exception ignored in: <sqlite3.Connection object at 0x7fa232ec1990>
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa232ec1990>
+Exception ignored in: <sqlite3.Connection object at 0x7fa232ec1a80>
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa232ec1a80>
