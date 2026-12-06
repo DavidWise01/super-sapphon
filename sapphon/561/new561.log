@@ -1,0 +1,23 @@
+test_01_exact_pinned_tip (test_highwater561.Highwater561Tests.test_01_exact_pinned_tip) ... ok
+test_02_restart_readback (test_highwater561.Highwater561Tests.test_02_restart_readback) ... ok
+test_03_duplicate_nonce_rejected (test_highwater561.Highwater561Tests.test_03_duplicate_nonce_rejected) ... ok
+test_04_wrong_operator_rejected (test_highwater561.Highwater561Tests.test_04_wrong_operator_rejected) ... ok
+test_05_next_epoch_requires_new_pin (test_highwater561.Highwater561Tests.test_05_next_epoch_requires_new_pin) ... ok
+test_06_reenroll_new_tip_explicitly (test_highwater561.Highwater561Tests.test_06_reenroll_new_tip_explicitly) ... ok
+test_07_missing_database_rejected (test_highwater561.Highwater561Tests.test_07_missing_database_rejected) ... ok
+test_08_truncated_table_rejected (test_highwater561.Highwater561Tests.test_08_truncated_table_rejected) ... ok
+test_09_tampered_payload_rejected (test_highwater561.Highwater561Tests.test_09_tampered_payload_rejected) ... ok
+test_10_tampered_hash_rejected (test_highwater561.Highwater561Tests.test_10_tampered_hash_rejected) ... ok
+test_11_substituted_signer_rejected (test_highwater561.Highwater561Tests.test_11_substituted_signer_rejected) ... ok
+test_12_substituted_enrollment_rejected (test_highwater561.Highwater561Tests.test_12_substituted_enrollment_rejected) ... ok
+test_13_substituted_deployment_rejected (test_highwater561.Highwater561Tests.test_13_substituted_deployment_rejected) ... ok
+test_14_fake_pinned_tip_rejected (test_highwater561.Highwater561Tests.test_14_fake_pinned_tip_rejected) ... ok
+test_15_missing_pin_rejected (test_highwater561.Highwater561Tests.test_15_missing_pin_rejected) ... ok
+test_16_joint_replace_counterexample (test_highwater561.Highwater561Tests.test_16_joint_replace_counterexample) ... ok
+test_17_bad_nonce_rejected (test_highwater561.Highwater561Tests.test_17_bad_nonce_rejected) ... ok
+test_18_changed_row_nonce_rejected (test_highwater561.Highwater561Tests.test_18_changed_row_nonce_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.106s
+
+OK
