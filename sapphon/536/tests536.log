@@ -1,0 +1,154 @@
+test_01_clean_live (test_anchor531.Anchor531Tests.test_01_clean_live) ... ok
+test_02_export_chain (test_anchor531.Anchor531Tests.test_02_export_chain) ... ok
+test_03_origin_reconstitution_rejected (test_anchor531.Anchor531Tests.test_03_origin_reconstitution_rejected) ... ok
+test_04_operator_reenrollment_rejected (test_anchor531.Anchor531Tests.test_04_operator_reenrollment_rejected) ... ok
+test_05_cannot_reanchor_lower (test_anchor531.Anchor531Tests.test_05_cannot_reanchor_lower) ... ok
+test_06_no_predecessor_on_advance (test_anchor531.Anchor531Tests.test_06_no_predecessor_on_advance) ... ok
+test_07_append_and_verify_export (test_anchor531.Anchor531Tests.test_07_append_and_verify_export) ... ok
+test_08_replay_at_same_head (test_anchor531.Anchor531Tests.test_08_replay_at_same_head) ... ok
+test_09_replay_nonce_rejected (test_anchor531.Anchor531Tests.test_09_replay_nonce_rejected) ... ok
+test_10_witness_signature_substitution (test_anchor531.Anchor531Tests.test_10_witness_signature_substitution) ... ok
+test_11_wrong_origin_signature (test_anchor531.Anchor531Tests.test_11_wrong_origin_signature) ... ok
+test_12_missing_export_record (test_anchor531.Anchor531Tests.test_12_missing_export_record) ... ok
+test_13_truncated_export (test_anchor531.Anchor531Tests.test_13_truncated_export) ... ok
+test_14_modified_export (test_anchor531.Anchor531Tests.test_14_modified_export) ... ok
+test_15_replaced_witness (test_anchor531.Anchor531Tests.test_15_replaced_witness) ... ok
+test_16_witness_rollforward_requires_new_origin_pin (test_anchor531.Anchor531Tests.test_16_witness_rollforward_requires_new_origin_pin) ... ok
+test_17_bad_nonce (test_anchor531.Anchor531Tests.test_17_bad_nonce) ... ok
+test_18_invalid_origin_pinning (test_anchor531.Anchor531Tests.test_18_invalid_origin_pinning) ... ok
+test_19_separate_origin_and_operator (test_anchor531.Anchor531Tests.test_19_separate_origin_and_operator) ... ok
+test_20_shared_admin_failure_demonstration (test_anchor531.Anchor531Tests.test_20_shared_admin_failure_demonstration) ... ok
+test_01_signed_handoff (test_handoff532.Handoff532Tests.test_01_signed_handoff) ... ok
+test_02_readback (test_handoff532.Handoff532Tests.test_02_readback) ... ok
+test_03_restart_survival (test_handoff532.Handoff532Tests.test_03_restart_survival) ... ok
+test_04_idempotent (test_handoff532.Handoff532Tests.test_04_idempotent) ... ok
+test_05_nonce_conflict (test_handoff532.Handoff532Tests.test_05_nonce_conflict) ... ok
+test_06_truncated_export (test_handoff532.Handoff532Tests.test_06_truncated_export) ... ok
+test_07_old_witness_substitution (test_handoff532.Handoff532Tests.test_07_old_witness_substitution) ... ok
+test_08_new_custodian_substitution (test_handoff532.Handoff532Tests.test_08_new_custodian_substitution) ... ok
+test_09_replay_nonce (test_handoff532.Handoff532Tests.test_09_replay_nonce) ... ok
+test_10_rollback_local_enrollment (test_handoff532.Handoff532Tests.test_10_rollback_local_enrollment) ... ok
+test_11_corrupt_record_detected_restart (test_handoff532.Handoff532Tests.test_11_corrupt_record_detected_restart) ... ok
+test_12_signed_wrong_origin (test_handoff532.Handoff532Tests.test_12_signed_wrong_origin) ... ok
+test_13_unprovisioned_previous (test_handoff532.Handoff532Tests.test_13_unprovisioned_previous) ... ok
+test_14_shared_admin_rewrite_demonstration (test_handoff532.Handoff532Tests.test_14_shared_admin_rewrite_demonstration) ... ok
+test_01_valid_once (test_nonce533.Consumption533Tests.test_01_valid_once) ... ok
+test_02_exact_replay_hold (test_nonce533.Consumption533Tests.test_02_exact_replay_hold) ... ok
+test_03_restart_replay_hold (test_nonce533.Consumption533Tests.test_03_restart_replay_hold) ... ok
+test_04_conflicting_body_same_nonce (test_nonce533.Consumption533Tests.test_04_conflicting_body_same_nonce) ... ok
+test_05_two_distinct_nonces_chain (test_nonce533.Consumption533Tests.test_05_two_distinct_nonces_chain) ... ok
+test_06_corrupt_receipt_detected (test_nonce533.Consumption533Tests.test_06_corrupt_receipt_detected) ... ok
+test_07_truncation_detected_with_surviving_next (test_nonce533.Consumption533Tests.test_07_truncation_detected_with_surviving_next) ... ok
+test_08_wrong_origin_hold (test_nonce533.Consumption533Tests.test_08_wrong_origin_hold) ... ok
+test_09_old_handoff_tip_hold (test_nonce533.Consumption533Tests.test_09_old_handoff_tip_hold) ... ok
+test_10_stale_response_nonce_rejected_verifier (test_nonce533.Consumption533Tests.test_10_stale_response_nonce_rejected_verifier) ... ok
+test_11_substituted_custodian_key (test_nonce533.Consumption533Tests.test_11_substituted_custodian_key) ... ok
+test_12_failed_validation_not_consumed (test_nonce533.Consumption533Tests.test_12_failed_validation_not_consumed) ... ok
+test_13_record_survives_restart (test_nonce533.Consumption533Tests.test_13_record_survives_restart) ... ok
+test_14_externally_unpinned_rollback_counterexample (test_nonce533.Consumption533Tests.test_14_externally_unpinned_rollback_counterexample) ... ok
+test_15_concurrent_unique_nonce_admission (test_nonce533.Consumption533Tests.test_15_concurrent_unique_nonce_admission) ... ok
+test_16_tampered_previous_chain (test_nonce533.Consumption533Tests.test_16_tampered_previous_chain) ... ok
+test_01_pin_one (test_external534.External534Tests.test_01_pin_one) ... ok
+test_02_two_chained (test_external534.External534Tests.test_02_two_chained) ... ok
+test_03_nonce_replay (test_external534.External534Tests.test_03_nonce_replay) ... ok
+test_04_replay_restart (test_external534.External534Tests.test_04_replay_restart) ... ok
+test_05_local_rollback_detected (test_external534.External534Tests.test_05_local_rollback_detected) ... ok
+test_06_external_truncation_detected (test_external534.External534Tests.test_06_external_truncation_detected) ... ok
+test_07_wrong_external_signing_key (test_external534.External534Tests.test_07_wrong_external_signing_key) ... ok
+test_08_corrupt_external_pin (test_external534.External534Tests.test_08_corrupt_external_pin) ... ok
+test_09_interrupted_local_commit_hold (test_external534.External534Tests.test_09_interrupted_local_commit_hold) ... ok
+test_10_explicit_reconcile_after_restart (test_external534.External534Tests.test_10_explicit_reconcile_after_restart) ... ok
+test_11_recovery_readonly (test_external534.External534Tests.test_11_recovery_readonly) ... ok
+test_12_readback_fresh_nonce (test_external534.External534Tests.test_12_readback_fresh_nonce) ... ok
+test_13_readback_unknown (test_external534.External534Tests.test_13_readback_unknown) ... ok
+test_14_readback_wrong_origin (test_external534.External534Tests.test_14_readback_wrong_origin) ... ok
+test_15_readback_mismatched_pin (test_external534.External534Tests.test_15_readback_mismatched_pin) ... ok
+test_16_reconcile_cannot_rewrite_two (test_external534.External534Tests.test_16_reconcile_cannot_rewrite_two) ... ok
+test_17_recovery_fails_if_pin_rollback (test_external534.External534Tests.test_17_recovery_fails_if_pin_rollback) ... ok
+test_18_joint_rollback_counterexample (test_external534.External534Tests.test_18_joint_rollback_counterexample) ... ok
+test_01_pin_one (test_concurrent535.Concurrent535Tests.test_01_pin_one) ... ok
+test_02_two_chained (test_concurrent535.Concurrent535Tests.test_02_two_chained) ... ok
+test_03_nonce_replay (test_concurrent535.Concurrent535Tests.test_03_nonce_replay) ... ok
+test_04_replay_restart (test_concurrent535.Concurrent535Tests.test_04_replay_restart) ... ok
+test_05_local_rollback_detected (test_concurrent535.Concurrent535Tests.test_05_local_rollback_detected) ... ok
+test_06_external_truncation_detected (test_concurrent535.Concurrent535Tests.test_06_external_truncation_detected) ... ok
+test_07_wrong_external_signing_key (test_concurrent535.Concurrent535Tests.test_07_wrong_external_signing_key) ... ok
+test_08_corrupt_external_pin (test_concurrent535.Concurrent535Tests.test_08_corrupt_external_pin) ... ok
+test_09_interrupted_local_commit_hold (test_concurrent535.Concurrent535Tests.test_09_interrupted_local_commit_hold) ... ok
+test_10_explicit_reconcile_after_restart (test_concurrent535.Concurrent535Tests.test_10_explicit_reconcile_after_restart) ... ok
+test_11_recovery_readonly (test_concurrent535.Concurrent535Tests.test_11_recovery_readonly) ... ok
+test_12_readback_fresh_nonce (test_concurrent535.Concurrent535Tests.test_12_readback_fresh_nonce) ... ok
+test_13_readback_unknown (test_concurrent535.Concurrent535Tests.test_13_readback_unknown) ... ok
+test_14_readback_wrong_origin (test_concurrent535.Concurrent535Tests.test_14_readback_wrong_origin) ... ok
+test_15_readback_mismatched_pin (test_concurrent535.Concurrent535Tests.test_15_readback_mismatched_pin) ... ok
+test_16_reconcile_cannot_rewrite_two (test_concurrent535.Concurrent535Tests.test_16_reconcile_cannot_rewrite_two) ... ok
+test_17_recovery_fails_if_pin_rollback (test_concurrent535.Concurrent535Tests.test_17_recovery_fails_if_pin_rollback) ... ok
+test_18_joint_rollback_counterexample (test_concurrent535.Concurrent535Tests.test_18_joint_rollback_counterexample) ... ok
+test_19_signed_observation (test_concurrent535.Concurrent535Tests.test_19_signed_observation) ... ok
+test_20_observed_restart (test_concurrent535.Concurrent535Tests.test_20_observed_restart) ... ok
+test_21_local_external_rollback_detected_by_witness (test_concurrent535.Concurrent535Tests.test_21_local_external_rollback_detected_by_witness) ... ok
+test_22_witness_loss_detected (test_concurrent535.Concurrent535Tests.test_22_witness_loss_detected) ... ok
+test_23_witness_wrong_key (test_concurrent535.Concurrent535Tests.test_23_witness_wrong_key) ... ok
+test_24_pending_local_reconcile (test_concurrent535.Concurrent535Tests.test_24_pending_local_reconcile) ... ok
+test_25_pending_external_reconcile (test_concurrent535.Concurrent535Tests.test_25_pending_external_reconcile) ... ok
+test_26_no_pending_rejected (test_concurrent535.Concurrent535Tests.test_26_no_pending_rejected) ... ok
+test_27_concurrent_unique (test_concurrent535.Concurrent535Tests.test_27_concurrent_unique) ... /usr/lib/python3.13/json/__init__.py:299: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe2ec7f7790>
+  def loads(s, *, cls=None, object_hook=None, parse_float=None,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/__init__.py:299: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe2ec7f4040>
+  def loads(s, *, cls=None, object_hook=None, parse_float=None,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/__init__.py:299: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe2ec7f46d0>
+  def loads(s, *, cls=None, object_hook=None, parse_float=None,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_28_concurrent_duplicate_nonce (test_concurrent535.Concurrent535Tests.test_28_concurrent_duplicate_nonce) ... ok
+test_29_readback_unchanged (test_concurrent535.Concurrent535Tests.test_29_readback_unchanged) ... ok
+test_30_three_ledger_rollback_counterexample (test_concurrent535.Concurrent535Tests.test_30_three_ledger_rollback_counterexample) ... ok
+test_01_pin_one (test_seal536.Seal536Tests.test_01_pin_one) ... ok
+test_02_two_chained (test_seal536.Seal536Tests.test_02_two_chained) ... ok
+test_03_nonce_replay (test_seal536.Seal536Tests.test_03_nonce_replay) ... ok
+test_04_replay_restart (test_seal536.Seal536Tests.test_04_replay_restart) ... ok
+test_05_local_rollback_detected (test_seal536.Seal536Tests.test_05_local_rollback_detected) ... ok
+test_06_external_truncation_detected (test_seal536.Seal536Tests.test_06_external_truncation_detected) ... ok
+test_07_wrong_external_signing_key (test_seal536.Seal536Tests.test_07_wrong_external_signing_key) ... ok
+test_08_corrupt_external_pin (test_seal536.Seal536Tests.test_08_corrupt_external_pin) ... ok
+test_09_interrupted_local_commit_hold (test_seal536.Seal536Tests.test_09_interrupted_local_commit_hold) ... ok
+test_10_explicit_reconcile_after_restart (test_seal536.Seal536Tests.test_10_explicit_reconcile_after_restart) ... ok
+test_11_recovery_readonly (test_seal536.Seal536Tests.test_11_recovery_readonly) ... ok
+test_12_readback_fresh_nonce (test_seal536.Seal536Tests.test_12_readback_fresh_nonce) ... ok
+test_13_readback_unknown (test_seal536.Seal536Tests.test_13_readback_unknown) ... ok
+test_14_readback_wrong_origin (test_seal536.Seal536Tests.test_14_readback_wrong_origin) ... ok
+test_15_readback_mismatched_pin (test_seal536.Seal536Tests.test_15_readback_mismatched_pin) ... ok
+test_16_reconcile_cannot_rewrite_two (test_seal536.Seal536Tests.test_16_reconcile_cannot_rewrite_two) ... ok
+test_17_recovery_fails_if_pin_rollback (test_seal536.Seal536Tests.test_17_recovery_fails_if_pin_rollback) ... ok
+test_18_joint_rollback_counterexample (test_seal536.Seal536Tests.test_18_joint_rollback_counterexample) ... ok
+test_19_signed_observation (test_seal536.Seal536Tests.test_19_signed_observation) ... ok
+test_20_observed_restart (test_seal536.Seal536Tests.test_20_observed_restart) ... ok
+test_21_local_external_rollback_detected_by_witness (test_seal536.Seal536Tests.test_21_local_external_rollback_detected_by_witness) ... ok
+test_22_witness_loss_detected (test_seal536.Seal536Tests.test_22_witness_loss_detected) ... ok
+test_23_witness_wrong_key (test_seal536.Seal536Tests.test_23_witness_wrong_key) ... ok
+test_24_pending_local_reconcile (test_seal536.Seal536Tests.test_24_pending_local_reconcile) ... ok
+test_25_pending_external_reconcile (test_seal536.Seal536Tests.test_25_pending_external_reconcile) ... ok
+test_26_no_pending_rejected (test_seal536.Seal536Tests.test_26_no_pending_rejected) ... ok
+test_27_concurrent_unique (test_seal536.Seal536Tests.test_27_concurrent_unique) ... ok
+test_28_concurrent_duplicate_nonce (test_seal536.Seal536Tests.test_28_concurrent_duplicate_nonce) ... ok
+test_29_readback_unchanged (test_seal536.Seal536Tests.test_29_readback_unchanged) ... ok
+test_30_three_ledger_rollback_counterexample (test_seal536.Seal536Tests.test_30_three_ledger_rollback_counterexample) ... ok
+test_31_sealed_signed_history (test_seal536.Seal536Tests.test_31_sealed_signed_history) ... ok
+test_32_authentic_nonce_bound_readback (test_seal536.Seal536Tests.test_32_authentic_nonce_bound_readback) ... ok
+test_33_reply_not_reusable_for_new_nonce (test_seal536.Seal536Tests.test_33_reply_not_reusable_for_new_nonce) ... ok
+test_34_retained_floor_rejects_origin_replacement (test_seal536.Seal536Tests.test_34_retained_floor_rejects_origin_replacement) ... ok
+test_35_enrollment_key_substitution (test_seal536.Seal536Tests.test_35_enrollment_key_substitution) ... ok
+test_36_restart_exact_head_survival (test_seal536.Seal536Tests.test_36_restart_exact_head_survival) ... ok
+test_37_corrupt_signed_seal_hold (test_seal536.Seal536Tests.test_37_corrupt_signed_seal_hold) ... ok
+test_38_replayed_observation_hold (test_seal536.Seal536Tests.test_38_replayed_observation_hold) ... ok
+test_39_witness_advances_without_seal_then_hold (test_seal536.Seal536Tests.test_39_witness_advances_without_seal_then_hold) ... ok
+test_40_public_only_cross_process_replay (test_seal536.Seal536Tests.test_40_public_only_cross_process_replay) ... ok
+test_41_public_readback_has_no_ledger_write (test_seal536.Seal536Tests.test_41_public_readback_has_no_ledger_write) ... ok
+test_42_joint_seal_and_origin_rollback_counterexample (test_seal536.Seal536Tests.test_42_joint_seal_and_origin_rollback_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 140 tests in 2.821s
+
+OK
