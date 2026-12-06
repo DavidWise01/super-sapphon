@@ -1,0 +1,23 @@
+test_01_signed_external_tip (test_detached557.Detached557Tests.test_01_signed_external_tip) ... ok
+test_02_nonce_reuse_rejected (test_detached557.Detached557Tests.test_02_nonce_reuse_rejected) ... ok
+test_03_nonce_survives_process_restart (test_detached557.Detached557Tests.test_03_nonce_survives_process_restart) ... ok
+test_04_second_nonce_independent (test_detached557.Detached557Tests.test_04_second_nonce_independent) ... ok
+test_05_origin_replacement_detected (test_detached557.Detached557Tests.test_05_origin_replacement_detected) ... ok
+test_06_missing_remote_floor_hold (test_detached557.Detached557Tests.test_06_missing_remote_floor_hold) ... ok
+test_07_altered_remote_floor_hold (test_detached557.Detached557Tests.test_07_altered_remote_floor_hold) ... ok
+test_08_operator_key_substitution_hold (test_detached557.Detached557Tests.test_08_operator_key_substitution_hold) ... ok
+test_09_origin_signature_substitution_hold (test_detached557.Detached557Tests.test_09_origin_signature_substitution_hold) ... ok
+test_10_response_signature_substitution_hold (test_detached557.Detached557Tests.test_10_response_signature_substitution_hold) ... ok
+test_11_nonce_mismatch_hold (test_detached557.Detached557Tests.test_11_nonce_mismatch_hold) ... ok
+test_12_escrow_pin_substitution_hold (test_detached557.Detached557Tests.test_12_escrow_pin_substitution_hold) ... ok
+test_13_idempotent_enrollment (test_detached557.Detached557Tests.test_13_idempotent_enrollment) ... ok
+test_14_consumption_history_corruption_hold (test_detached557.Detached557Tests.test_14_consumption_history_corruption_hold) ... ok
+test_15_conflicting_enrollment_hold (test_detached557.Detached557Tests.test_15_conflicting_enrollment_hold) ... ok
+test_16_joint_replacement_counterexample (test_detached557.Detached557Tests.test_16_joint_replacement_counterexample) ... ok
+test_17_surviving_old_verifier_rejects_joint_replacement (test_detached557.Detached557Tests.test_17_surviving_old_verifier_rejects_joint_replacement) ... ok
+test_18_separate_os_process_readback (test_detached557.Detached557Tests.test_18_separate_os_process_readback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.152s
+
+OK
