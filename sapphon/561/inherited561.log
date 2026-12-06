@@ -1,0 +1,72 @@
+test_01_actual_mtls_deployment_challenge (test_deployment560.Deployment560Tests.test_01_actual_mtls_deployment_challenge) ... ok
+test_02_install_once (test_deployment560.Deployment560Tests.test_02_install_once) ... ok
+test_03_modified_receipt_install_rejected (test_deployment560.Deployment560Tests.test_03_modified_receipt_install_rejected) ... ok
+test_04_wrong_pinned_deployment_rejected (test_deployment560.Deployment560Tests.test_04_wrong_pinned_deployment_rejected) ... ok
+test_05_unapproved_certificate_fingerprint_rejected (test_deployment560.Deployment560Tests.test_05_unapproved_certificate_fingerprint_rejected) ... ok
+test_06_operator_succeeds_only_with_original_pin (test_deployment560.Deployment560Tests.test_06_operator_succeeds_only_with_original_pin) ... ok
+test_07_wrong_operator_signing_rejected (test_deployment560.Deployment560Tests.test_07_wrong_operator_signing_rejected) ... ok
+test_08_restarted_service_readback (test_deployment560.Deployment560Tests.test_08_restarted_service_readback) ... ok
+test_09_replayed_nonce_persists (test_deployment560.Deployment560Tests.test_09_replayed_nonce_persists) ... ok
+test_10_origin_replacement_rejected (test_deployment560.Deployment560Tests.test_10_origin_replacement_rejected) ... ok
+test_11_local_operator_receipt_corrupt (test_deployment560.Deployment560Tests.test_11_local_operator_receipt_corrupt) ... ok
+test_12_mtls_peer_identity_mismatch_even_if_ca_accepts (test_deployment560.Deployment560Tests.test_12_mtls_peer_identity_mismatch_even_if_ca_accepts) ... ok
+test_13_missing_deployment_record_hold (test_deployment560.Deployment560Tests.test_13_missing_deployment_record_hold) ... ok
+test_14_joint_pin_replacement_counterexample (test_deployment560.Deployment560Tests.test_14_joint_pin_replacement_counterexample) ... ok
+test_01_live_mtls_historical_receipt (test_remote559.Remote559Tests.test_01_live_mtls_historical_receipt) ... ok
+test_02_original_history_comparison (test_remote559.Remote559Tests.test_02_original_history_comparison) ... ok
+test_03_changed_history_hold (test_remote559.Remote559Tests.test_03_changed_history_hold) ... ok
+test_04_nonce_replay_persistent (test_remote559.Remote559Tests.test_04_nonce_replay_persistent) ... ok
+test_05_wrong_origin_enrollment (test_remote559.Remote559Tests.test_05_wrong_origin_enrollment) ... ok
+test_06_wrong_pinned_enrollment (test_remote559.Remote559Tests.test_06_wrong_pinned_enrollment) ... ok
+test_07_wrong_domain (test_remote559.Remote559Tests.test_07_wrong_domain) ... ok
+test_08_substituted_enrollment (test_remote559.Remote559Tests.test_08_substituted_enrollment) ... ok
+test_09_wrong_client_identity (test_remote559.Remote559Tests.test_09_wrong_client_identity) ... ok
+test_10_unreachable_host_hold (test_remote559.Remote559Tests.test_10_unreachable_host_hold) ... ok
+test_11_restart_nonce_replay (test_remote559.Remote559Tests.test_11_restart_nonce_replay) ... ok
+test_12_origin_database_reset_does_not_override_external_checkpoint (test_remote559.Remote559Tests.test_12_origin_database_reset_does_not_override_external_checkpoint) ... ok
+test_13_remote_history_truncation_hold (test_remote559.Remote559Tests.test_13_remote_history_truncation_hold) ... ok
+test_14_remote_history_reset_fails_service_restart (test_remote559.Remote559Tests.test_14_remote_history_reset_fails_service_restart) ... ok
+test_15_remote_enrollment_replacement_hold (test_remote559.Remote559Tests.test_15_remote_enrollment_replacement_hold) ... ok
+test_16_replaced_trust_anchor_counterexample (test_remote559.Remote559Tests.test_16_replaced_trust_anchor_counterexample) ... ok
+test_01_original_verified (test_custody558.Custody558Tests.test_01_original_verified) ... ok
+test_02_install_once (test_custody558.Custody558Tests.test_02_install_once) ... ok
+test_03_mismatched_enrollment_rejected (test_custody558.Custody558Tests.test_03_mismatched_enrollment_rejected) ... ok
+test_04_wrong_domain_rejected (test_custody558.Custody558Tests.test_04_wrong_domain_rejected) ... ok
+test_05_wrong_external_pin (test_custody558.Custody558Tests.test_05_wrong_external_pin) ... ok
+test_06_signed_challenge (test_custody558.Custody558Tests.test_06_signed_challenge) ... ok
+test_07_replayed_challenge (test_custody558.Custody558Tests.test_07_replayed_challenge) ... ok
+test_08_replaced_origin_history_rejected (test_custody558.Custody558Tests.test_08_replaced_origin_history_rejected) ... ok
+test_09_original_history_accepted (test_custody558.Custody558Tests.test_09_original_history_accepted) ... ok
+test_10_origin_key_substitution_rejected (test_custody558.Custody558Tests.test_10_origin_key_substitution_rejected) ... ok
+test_11_operator_key_substitution_rejected (test_custody558.Custody558Tests.test_11_operator_key_substitution_rejected) ... ok
+test_12_local_operator_db_reset_detected (test_custody558.Custody558Tests.test_12_local_operator_db_reset_detected) ... ok
+test_13_tampered_enrollment_detected (test_custody558.Custody558Tests.test_13_tampered_enrollment_detected) ... ok
+test_14_missing_enrollment_hold (test_custody558.Custody558Tests.test_14_missing_enrollment_hold) ... ok
+test_15_external_pins_preserved_across_restart (test_custody558.Custody558Tests.test_15_external_pins_preserved_across_restart) ... ok
+test_16_joint_replacement_counterexample (test_custody558.Custody558Tests.test_16_joint_replacement_counterexample) ... ok
+test_17_tampered_enrollment_signature_hold (test_custody558.Custody558Tests.test_17_tampered_enrollment_signature_hold) ... ok
+test_01_signed_external_tip (test_detached557.Detached557Tests.test_01_signed_external_tip) ... ok
+test_02_nonce_reuse_rejected (test_detached557.Detached557Tests.test_02_nonce_reuse_rejected) ... ok
+test_03_nonce_survives_process_restart (test_detached557.Detached557Tests.test_03_nonce_survives_process_restart) ... ok
+test_04_second_nonce_independent (test_detached557.Detached557Tests.test_04_second_nonce_independent) ... ok
+test_05_origin_replacement_detected (test_detached557.Detached557Tests.test_05_origin_replacement_detected) ... ok
+test_06_missing_remote_floor_hold (test_detached557.Detached557Tests.test_06_missing_remote_floor_hold) ... ok
+test_07_altered_remote_floor_hold (test_detached557.Detached557Tests.test_07_altered_remote_floor_hold) ... ok
+test_08_operator_key_substitution_hold (test_detached557.Detached557Tests.test_08_operator_key_substitution_hold) ... ok
+test_09_origin_signature_substitution_hold (test_detached557.Detached557Tests.test_09_origin_signature_substitution_hold) ... ok
+test_10_response_signature_substitution_hold (test_detached557.Detached557Tests.test_10_response_signature_substitution_hold) ... ok
+test_11_nonce_mismatch_hold (test_detached557.Detached557Tests.test_11_nonce_mismatch_hold) ... ok
+test_12_escrow_pin_substitution_hold (test_detached557.Detached557Tests.test_12_escrow_pin_substitution_hold) ... ok
+test_13_idempotent_enrollment (test_detached557.Detached557Tests.test_13_idempotent_enrollment) ... ok
+test_14_consumption_history_corruption_hold (test_detached557.Detached557Tests.test_14_consumption_history_corruption_hold) ... ok
+test_15_conflicting_enrollment_hold (test_detached557.Detached557Tests.test_15_conflicting_enrollment_hold) ... ok
+test_16_joint_replacement_counterexample (test_detached557.Detached557Tests.test_16_joint_replacement_counterexample) ... ok
+test_17_surviving_old_verifier_rejects_joint_replacement (test_detached557.Detached557Tests.test_17_surviving_old_verifier_rejects_joint_replacement) ... ok
+test_18_separate_os_process_readback (test_detached557.Detached557Tests.test_18_separate_os_process_readback) ... /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=8954) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 20.600s
+
+OK
