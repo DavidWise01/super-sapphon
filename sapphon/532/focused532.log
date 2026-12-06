@@ -1,0 +1,39 @@
+test_01_signed_handoff (test_handoff532.Handoff532Tests.test_01_signed_handoff) ... ok
+test_02_readback (test_handoff532.Handoff532Tests.test_02_readback) ... ok
+test_03_restart_survival (test_handoff532.Handoff532Tests.test_03_restart_survival) ... ok
+test_04_idempotent (test_handoff532.Handoff532Tests.test_04_idempotent) ... ok
+test_05_nonce_conflict (test_handoff532.Handoff532Tests.test_05_nonce_conflict) ... ok
+test_06_truncated_export (test_handoff532.Handoff532Tests.test_06_truncated_export) ... ok
+test_07_old_witness_substitution (test_handoff532.Handoff532Tests.test_07_old_witness_substitution) ... ok
+test_08_new_custodian_substitution (test_handoff532.Handoff532Tests.test_08_new_custodian_substitution) ... ok
+test_09_replay_nonce (test_handoff532.Handoff532Tests.test_09_replay_nonce) ... ok
+test_10_rollback_local_enrollment (test_handoff532.Handoff532Tests.test_10_rollback_local_enrollment) ... ok
+test_11_corrupt_record_detected_restart (test_handoff532.Handoff532Tests.test_11_corrupt_record_detected_restart) ... ok
+test_12_signed_wrong_origin (test_handoff532.Handoff532Tests.test_12_signed_wrong_origin) ... ok
+test_13_unprovisioned_previous (test_handoff532.Handoff532Tests.test_13_unprovisioned_previous) ... ok
+test_14_shared_admin_rewrite_demonstration (test_handoff532.Handoff532Tests.test_14_shared_admin_rewrite_demonstration) ... ok
+test_01_clean_live (test_anchor531.Anchor531Tests.test_01_clean_live) ... ok
+test_02_export_chain (test_anchor531.Anchor531Tests.test_02_export_chain) ... ok
+test_03_origin_reconstitution_rejected (test_anchor531.Anchor531Tests.test_03_origin_reconstitution_rejected) ... ok
+test_04_operator_reenrollment_rejected (test_anchor531.Anchor531Tests.test_04_operator_reenrollment_rejected) ... ok
+test_05_cannot_reanchor_lower (test_anchor531.Anchor531Tests.test_05_cannot_reanchor_lower) ... ok
+test_06_no_predecessor_on_advance (test_anchor531.Anchor531Tests.test_06_no_predecessor_on_advance) ... ok
+test_07_append_and_verify_export (test_anchor531.Anchor531Tests.test_07_append_and_verify_export) ... ok
+test_08_replay_at_same_head (test_anchor531.Anchor531Tests.test_08_replay_at_same_head) ... ok
+test_09_replay_nonce_rejected (test_anchor531.Anchor531Tests.test_09_replay_nonce_rejected) ... ok
+test_10_witness_signature_substitution (test_anchor531.Anchor531Tests.test_10_witness_signature_substitution) ... ok
+test_11_wrong_origin_signature (test_anchor531.Anchor531Tests.test_11_wrong_origin_signature) ... ok
+test_12_missing_export_record (test_anchor531.Anchor531Tests.test_12_missing_export_record) ... ok
+test_13_truncated_export (test_anchor531.Anchor531Tests.test_13_truncated_export) ... ok
+test_14_modified_export (test_anchor531.Anchor531Tests.test_14_modified_export) ... ok
+test_15_replaced_witness (test_anchor531.Anchor531Tests.test_15_replaced_witness) ... ok
+test_16_witness_rollforward_requires_new_origin_pin (test_anchor531.Anchor531Tests.test_16_witness_rollforward_requires_new_origin_pin) ... ok
+test_17_bad_nonce (test_anchor531.Anchor531Tests.test_17_bad_nonce) ... ok
+test_18_invalid_origin_pinning (test_anchor531.Anchor531Tests.test_18_invalid_origin_pinning) ... ok
+test_19_separate_origin_and_operator (test_anchor531.Anchor531Tests.test_19_separate_origin_and_operator) ... ok
+test_20_shared_admin_failure_demonstration (test_anchor531.Anchor531Tests.test_20_shared_admin_failure_demonstration) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.105s
+
+OK
