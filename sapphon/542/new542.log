@@ -1,0 +1,17 @@
+test_542_01_genesis (__main__.External542Tests.test_542_01_genesis) ... ok
+test_542_02_commit_and_readback (__main__.External542Tests.test_542_02_commit_and_readback) ... ok
+test_542_03_two_distinct_nonces (__main__.External542Tests.test_542_03_two_distinct_nonces) ... ok
+test_542_04_original_nonce_replay (__main__.External542Tests.test_542_04_original_nonce_replay) ... ok
+test_542_05_delete_original_retained_external (__main__.External542Tests.test_542_05_delete_original_retained_external) ... ok
+test_542_06_delete_local_pin_external_survives (__main__.External542Tests.test_542_06_delete_local_pin_external_survives) ... ok
+test_542_07_interrupt_after_local_pin (__main__.External542Tests.test_542_07_interrupt_after_local_pin) ... ok
+test_542_08_recovery_is_idempotent (__main__.External542Tests.test_542_08_recovery_is_idempotent) ... ok
+test_542_09_wrong_external_key_rejected (__main__.External542Tests.test_542_09_wrong_external_key_rejected) ... ok
+test_542_10_tampered_external_chain (__main__.External542Tests.test_542_10_tampered_external_chain) ... ok
+test_542_11_restart_external_readback (__main__.External542Tests.test_542_11_restart_external_readback) ... ok
+test_542_12_joint_rollback_counterexample (__main__.External542Tests.test_542_12_joint_rollback_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.545s
+
+OK
