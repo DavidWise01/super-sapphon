@@ -1,0 +1,19 @@
+test_01_genesis (test_succession545.Succession545Tests.test_01_genesis) ... ok
+test_02_dual_succession (test_succession545.Succession545Tests.test_02_dual_succession) ... ok
+test_03_restart_with_pinned_tip (test_succession545.Succession545Tests.test_03_restart_with_pinned_tip) ... ok
+test_04_restart_old_tip_hold (test_succession545.Succession545Tests.test_04_restart_old_tip_hold) ... ok
+test_05_replay_old_signer_hold (test_succession545.Succession545Tests.test_05_replay_old_signer_hold) ... ok
+test_06_unauthorized_operator_hold (test_succession545.Succession545Tests.test_06_unauthorized_operator_hold) ... ok
+test_07_wrong_expected_tip_hold (test_succession545.Succession545Tests.test_07_wrong_expected_tip_hold) ... ok
+test_08_substituted_successor_signature_hold (test_succession545.Succession545Tests.test_08_substituted_successor_signature_hold) ... ok
+test_09_tampered_persisted_record_hold (test_succession545.Succession545Tests.test_09_tampered_persisted_record_hold) ... ok
+test_10_truncation_hold (test_succession545.Succession545Tests.test_10_truncation_hold) ... ok
+test_11_restart_public_only_subprocess (test_succession545.Succession545Tests.test_11_restart_public_only_subprocess) ... ok
+test_12_replaced_genesis_same_administrator_counterexample (test_succession545.Succession545Tests.test_12_replaced_genesis_same_administrator_counterexample) ... ok
+test_13_missing_history_with_expected_tip_hold (test_succession545.Succession545Tests.test_13_missing_history_with_expected_tip_hold) ... ok
+test_14_duplicate_nonce_not_a_global_nonce_registry (test_succession545.Succession545Tests.test_14_duplicate_nonce_not_a_global_nonce_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.316s
+
+OK
