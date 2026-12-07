@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPPHON-590 | Interruption Boundary</title>
+<style>
+:root{color-scheme:dark;--g:#a4ff28;--bg:#07110b;--line:#2d7b47;--text:#e5fbe9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#16452b,var(--bg) 70%);color:var(--text);font:16px/1.5 system-ui,monospace}
+main{max-width:850px;margin:auto;padding:3rem 1.2rem}h1{font-size:clamp(2rem,6vw,4rem);color:var(--g);margin:.2rem 0}h2{color:var(--g)}
+small{letter-spacing:.2em}.hold{border:1px solid #b97735;padding:.35rem .75rem;color:#ffca80;display:inline-block}
+.flow{display:grid;grid-template-columns:1fr;gap:.6rem;max-width:450px;margin:2rem auto;text-align:center}
+.node{border:1px solid var(--line);border-radius:12px;padding:.85rem;background:#08190f;box-shadow:0 0 14px #57ff361a}
+.arrow{color:var(--g)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}p,li{max-width:68ch}a{color:var(--g)}
+@media(max-width:470px){.pair{grid-template-columns:1fr}}
+</style>
+<main><small>HEGEMONIC · DIODIC · TEMPORAL</small><h1>SAPPHON-590</h1>
+<div class="hold">AUTHORITY HOLD · TESTS NOT EXECUTED HERE</div>
+<p>Hard-process-exit reconciliation qualification. Original signed recovery evidence is never recreated by this phase.</p>
+<div class="flow">
+<div class="node">Original recovery committed</div><div class="arrow">↓</div>
+<div class="node">Signed one-use reconciliation request</div><div class="arrow">↓</div>
+<div class="pair"><div class="node">Hard exit before commit<br><strong>expect rollback</strong></div><div class="node">Commit, response lost<br><strong>expect retained receipt</strong></div></div>
+<div class="arrow">↓</div><div class="node">Fresh verifier: signed ancestry + external highwater + external receipt count</div>
+<div class="arrow">↓</div><div class="node">Only verified records survive. Independent custody still HOLD.</div>
+</div>
+<h2>Qualification boundary</h2>
+<p>Four proposed POSIX process-exit tests: precommit termination, lost response after commit, missing external tip, and truncated receipt. No crash-test PASS or hosted deployment is asserted by this page.</p>
+<p><strong>FINALITY ⇒ ORIGINAL RECOVERY ∧ SIGNED SUCCESSION ∧ INDEPENDENT CUSTODY</strong></p>
+<p><a href="https://github.com/DavidWise01/super-sapphon/tree/main/sapphon/590">Source, tests, and README</a></p>
+</main></html>
