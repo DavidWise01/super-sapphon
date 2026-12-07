@@ -1,0 +1,14 @@
+SAPPHON-582 selected: 8
+test_13_changed_client_signer (test_nonce582.Nonce582Tests.test_13_changed_client_signer) ... ok
+test_14_changed_tls_identity (test_nonce582.Nonce582Tests.test_14_changed_tls_identity) ... ok
+test_15_stale_pin (test_nonce582.Nonce582Tests.test_15_stale_pin) ... ok
+test_16_wrong_count (test_nonce582.Nonce582Tests.test_16_wrong_count) ... ok
+test_17_second_read_chain (test_nonce582.Nonce582Tests.test_17_second_read_chain) ... ok
+test_18_wrong_read_nonce_replayed (test_nonce582.Nonce582Tests.test_18_wrong_read_nonce_replayed) ... ok
+test_19_missing_frozen (test_nonce582.Nonce582Tests.test_19_missing_frozen) ... ok
+test_20_preexisting_recovery_gap (test_nonce582.Nonce582Tests.test_20_preexisting_recovery_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 21.375s
+
+OK
