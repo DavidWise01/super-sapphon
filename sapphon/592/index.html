@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPPHON-592 — Witness Readback</title>
+<style>:root{color-scheme:dark;--neon:#a4ff38}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#164a2c,#040d09 73%);color:#dcfce7;font:16px/1.6 ui-monospace,monospace}main{max-width:850px;padding:3.1rem 1.2rem;margin:auto}h1{font-size:clamp(2.1rem,7vw,4rem);color:var(--neon);margin:0}h2{color:var(--neon)}small{letter-spacing:.2em}a{color:var(--neon)}.hold{color:#ffd29b;border:1px solid #865f36;padding:.35rem .65rem;display:inline-block}.steps{max-width:480px;margin:2rem auto;text-align:center}.node{padding:1rem;border:1px solid #3b8853;border-radius:12px;background:#081911;box-shadow:0 0 19px #66ff3317}.arr{color:var(--neon);margin:.4rem}p{max-width:70ch}</style>
+<main><small>HEGEMONIC · DIODIC · TEMPORAL</small><h1>SAPPHON-592</h1>
+<p class="hold">AUTHORITY HOLD · INDEPENDENT WITNESS UNQUALIFIED</p>
+<p>Witness-signed original checkpoint admission, persistent local highwater, and one-use challenge response. Reference tests: 11/11 local compatibility-fixture checks, not remote integration.</p>
+<div class="steps"><div class="node">ORIGINAL RECOVERY + SIGNED SUCCESSION</div><div class="arr">↓</div><div class="node">SAPPHON-591 SIGNED CHECKPOINT</div><div class="arr">↓</div><div class="node">SAPPHON-592 WITNESS JOURNAL<br>Previous witness tip · signed admission</div><div class="arr">↓</div><div class="node">FRESH SIGNED READBACK CHALLENGE<br>one-use nonce + response</div><div class="arr">↓</div><div class="node">EXTERNALLY RETAINED HIGHWATER<br>compare / HOLD on mismatch</div></div>
+<h2>Known gap</h2><p>Deleting the witness readback-challenge transcript is not independently detected by the checkpoint highwater. A second SQLite file alone is not independent custody.</p>
+<p><strong>FINALITY ⇒ ORIGINAL RECOVERY ∧ SIGNED SUCCESSION ∧ INDEPENDENT CUSTODY</strong></p>
+<p>Three records preserve the original.<br>Six boundaries reconcile interrupted succession.<br>Nine witnesses refuse reconstructed history.</p>
+<p><a href="https://github.com/DavidWise01/super-sapphon/tree/main/sapphon/592">Source · Qualification · Evidence boundary</a></p></main></html>
