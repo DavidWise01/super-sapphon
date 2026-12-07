@@ -1,0 +1,8 @@
+test_01_full_process_restart_exact_original (__main__.Server587Tests.test_01_full_process_restart_exact_original) ... ok
+test_02_kill_restart_no_original_reconsume (__main__.Server587Tests.test_02_kill_restart_no_original_reconsume) ... ok
+test_03_replayed_recovery_nonce_denied_after_restart (__main__.Server587Tests.test_03_replayed_recovery_nonce_denied_after_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 15.758s
+
+OK
