@@ -1,0 +1,21 @@
+test_01_empty_inventory (test_reconcile564.Reconcile564Tests.test_01_empty_inventory) ... ok
+test_02_full_single (test_reconcile564.Reconcile564Tests.test_02_full_single) ... ok
+test_03_full_multiple (test_reconcile564.Reconcile564Tests.test_03_full_multiple) ... ok
+test_04_committed_missing_receipt_holds (test_reconcile564.Reconcile564Tests.test_04_committed_missing_receipt_holds) ... ok
+test_05_pending_unrecoverable (test_reconcile564.Reconcile564Tests.test_05_pending_unrecoverable) ... ok
+test_06_orphan_receipt_holds (test_reconcile564.Reconcile564Tests.test_06_orphan_receipt_holds) ... ok
+test_07_retained_corruption_holds (test_reconcile564.Reconcile564Tests.test_07_retained_corruption_holds) ... ok
+test_08_result_mismatch_holds (test_reconcile564.Reconcile564Tests.test_08_result_mismatch_holds) ... ok
+test_09_replay_retention_holds (test_reconcile564.Reconcile564Tests.test_09_replay_retention_holds) ... ok
+test_10_wrong_signer_holds (test_reconcile564.Reconcile564Tests.test_10_wrong_signer_holds) ... ok
+test_11_wrong_highwater_holds (test_reconcile564.Reconcile564Tests.test_11_wrong_highwater_holds) ... ok
+test_12_pinned_inventory_survives_restart (test_reconcile564.Reconcile564Tests.test_12_pinned_inventory_survives_restart) ... ok
+test_13_pinned_inventory_detects_joint_erase (test_reconcile564.Reconcile564Tests.test_13_pinned_inventory_detects_joint_erase) ... ok
+test_14_unpinned_joint_erase_counterexample (test_reconcile564.Reconcile564Tests.test_14_unpinned_joint_erase_counterexample) ... ok
+test_15_modified_retained_bytes_holds (test_reconcile564.Reconcile564Tests.test_15_modified_retained_bytes_holds) ... ok
+test_16_no_silent_repair (test_reconcile564.Reconcile564Tests.test_16_no_silent_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.152s
+
+OK
