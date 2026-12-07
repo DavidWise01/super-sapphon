@@ -1,0 +1,10 @@
+test_06_delete_both_pin_survives (__main__.Recovery585Tests.test_06_delete_both_pin_survives) ... ok
+test_07_joint_pin_loss_counterexample (__main__.Recovery585Tests.test_07_joint_pin_loss_counterexample) ... ok
+test_08_bad_anchor_signature (__main__.Recovery585Tests.test_08_bad_anchor_signature) ... ok
+test_09_corrupt_anchor_bytes (__main__.Recovery585Tests.test_09_corrupt_anchor_bytes) ... ok
+test_10_corrupt_response (__main__.Recovery585Tests.test_10_corrupt_response) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.890s
+
+OK
