@@ -1,0 +1,53 @@
+test_01_exact_pinned_tip (test_highwater561.Highwater561Tests.test_01_exact_pinned_tip) ... ok
+test_02_restart_readback (test_highwater561.Highwater561Tests.test_02_restart_readback) ... ok
+test_03_duplicate_nonce_rejected (test_highwater561.Highwater561Tests.test_03_duplicate_nonce_rejected) ... ok
+test_04_wrong_operator_rejected (test_highwater561.Highwater561Tests.test_04_wrong_operator_rejected) ... ok
+test_05_next_epoch_requires_new_pin (test_highwater561.Highwater561Tests.test_05_next_epoch_requires_new_pin) ... ok
+test_06_reenroll_new_tip_explicitly (test_highwater561.Highwater561Tests.test_06_reenroll_new_tip_explicitly) ... ok
+test_07_missing_database_rejected (test_highwater561.Highwater561Tests.test_07_missing_database_rejected) ... ok
+test_08_truncated_table_rejected (test_highwater561.Highwater561Tests.test_08_truncated_table_rejected) ... ok
+test_09_tampered_payload_rejected (test_highwater561.Highwater561Tests.test_09_tampered_payload_rejected) ... ok
+test_10_tampered_hash_rejected (test_highwater561.Highwater561Tests.test_10_tampered_hash_rejected) ... ok
+test_11_substituted_signer_rejected (test_highwater561.Highwater561Tests.test_11_substituted_signer_rejected) ... ok
+test_12_substituted_enrollment_rejected (test_highwater561.Highwater561Tests.test_12_substituted_enrollment_rejected) ... ok
+test_13_substituted_deployment_rejected (test_highwater561.Highwater561Tests.test_13_substituted_deployment_rejected) ... ok
+test_14_fake_pinned_tip_rejected (test_highwater561.Highwater561Tests.test_14_fake_pinned_tip_rejected) ... ok
+test_15_missing_pin_rejected (test_highwater561.Highwater561Tests.test_15_missing_pin_rejected) ... ok
+test_16_joint_replace_counterexample (test_highwater561.Highwater561Tests.test_16_joint_replace_counterexample) ... ok
+test_17_bad_nonce_rejected (test_highwater561.Highwater561Tests.test_17_bad_nonce_rejected) ... ok
+test_18_changed_row_nonce_rejected (test_highwater561.Highwater561Tests.test_18_changed_row_nonce_rejected) ... ok
+test_01_actual_mtls_deployment_challenge (test_deployment560.Deployment560Tests.test_01_actual_mtls_deployment_challenge) ... ok
+test_02_install_once (test_deployment560.Deployment560Tests.test_02_install_once) ... ok
+test_03_modified_receipt_install_rejected (test_deployment560.Deployment560Tests.test_03_modified_receipt_install_rejected) ... ok
+test_04_wrong_pinned_deployment_rejected (test_deployment560.Deployment560Tests.test_04_wrong_pinned_deployment_rejected) ... ok
+test_05_unapproved_certificate_fingerprint_rejected (test_deployment560.Deployment560Tests.test_05_unapproved_certificate_fingerprint_rejected) ... ok
+test_06_operator_succeeds_only_with_original_pin (test_deployment560.Deployment560Tests.test_06_operator_succeeds_only_with_original_pin) ... ok
+test_07_wrong_operator_signing_rejected (test_deployment560.Deployment560Tests.test_07_wrong_operator_signing_rejected) ... ok
+test_08_restarted_service_readback (test_deployment560.Deployment560Tests.test_08_restarted_service_readback) ... ok
+test_09_replayed_nonce_persists (test_deployment560.Deployment560Tests.test_09_replayed_nonce_persists) ... ok
+test_10_origin_replacement_rejected (test_deployment560.Deployment560Tests.test_10_origin_replacement_rejected) ... ok
+test_11_local_operator_receipt_corrupt (test_deployment560.Deployment560Tests.test_11_local_operator_receipt_corrupt) ... ok
+test_12_mtls_peer_identity_mismatch_even_if_ca_accepts (test_deployment560.Deployment560Tests.test_12_mtls_peer_identity_mismatch_even_if_ca_accepts) ... ok
+test_13_missing_deployment_record_hold (test_deployment560.Deployment560Tests.test_13_missing_deployment_record_hold) ... ok
+test_14_joint_pin_replacement_counterexample (test_deployment560.Deployment560Tests.test_14_joint_pin_replacement_counterexample) ... ok
+test_01_live_mtls_historical_receipt (test_remote559.Remote559Tests.test_01_live_mtls_historical_receipt) ... ok
+test_02_original_history_comparison (test_remote559.Remote559Tests.test_02_original_history_comparison) ... ok
+test_03_changed_history_hold (test_remote559.Remote559Tests.test_03_changed_history_hold) ... ok
+test_04_nonce_replay_persistent (test_remote559.Remote559Tests.test_04_nonce_replay_persistent) ... ok
+test_05_wrong_origin_enrollment (test_remote559.Remote559Tests.test_05_wrong_origin_enrollment) ... ok
+test_06_wrong_pinned_enrollment (test_remote559.Remote559Tests.test_06_wrong_pinned_enrollment) ... ok
+test_07_wrong_domain (test_remote559.Remote559Tests.test_07_wrong_domain) ... ok
+test_08_substituted_enrollment (test_remote559.Remote559Tests.test_08_substituted_enrollment) ... ok
+test_09_wrong_client_identity (test_remote559.Remote559Tests.test_09_wrong_client_identity) ... ok
+test_10_unreachable_host_hold (test_remote559.Remote559Tests.test_10_unreachable_host_hold) ... ok
+test_11_restart_nonce_replay (test_remote559.Remote559Tests.test_11_restart_nonce_replay) ... ok
+test_12_origin_database_reset_does_not_override_external_checkpoint (test_remote559.Remote559Tests.test_12_origin_database_reset_does_not_override_external_checkpoint) ... ok
+test_13_remote_history_truncation_hold (test_remote559.Remote559Tests.test_13_remote_history_truncation_hold) ... ok
+test_14_remote_history_reset_fails_service_restart (test_remote559.Remote559Tests.test_14_remote_history_reset_fails_service_restart) ... ok
+test_15_remote_enrollment_replacement_hold (test_remote559.Remote559Tests.test_15_remote_enrollment_replacement_hold) ... ok
+test_16_replaced_trust_anchor_counterexample (test_remote559.Remote559Tests.test_16_replaced_trust_anchor_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 19.783s
+
+OK
