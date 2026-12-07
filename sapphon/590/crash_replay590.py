@@ -11,12 +11,17 @@ from reconcile589 import PendingReconciliation589
 PROTO = "SAPPHON-590-hard-exit-reconciliation-v1"
 
 def restart_audit(path, custodian_key, anchor_public, enrollment_tip, floor_tip,
-                  origin_public, response_public, retained_tip, source_path):
+                  origin_public, response_public, retained_tip, source_path,
+                  retained_reconciliation_count):
     """Verifier must supply the tip retained outside the custody SQLite database."""
     checker = PendingReconciliation589(
         path, custodian_key, anchor_public, enrollment_tip, floor_tip,
         origin_public, response_public, retained_tip)
     state = checker.audit_reconciliation()
+    if not isinstance(retained_reconciliation_count, int) or retained_reconciliation_count < 0:
+        raise Hold('missing external reconciliation count')
+    if state['reconciliation_count'] != retained_reconciliation_count:
+        raise Hold('externally retained reconciliation count mismatch')
     source = checker.check_source(source_path)
     if state['custody_tip'] != source['custody_tip']:
         raise Hold("restarted ancestry mismatch")
