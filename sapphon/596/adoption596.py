@@ -51,7 +51,7 @@ class RecoveryAdoption596:
             'signed_adoption FROM adoption596 ORDER BY ordinal').fetchall()
         prior_adoption=ZERO
         prior_recovery=ZERO
-        for ordinal,previous,tip,pred,successor,auth_hash,probe_hash,raw_recovery,raw in rows:
+        for index,(ordinal,previous,tip,pred,successor,auth_hash,probe_hash,raw_recovery,raw) in enumerate(rows,1):
             try:
                 recovery=json.loads(raw_recovery)
                 signed=json.loads(raw)
@@ -67,7 +67,7 @@ class RecoveryAdoption596:
                     'enrollment_digest':self.enrollment_digest,
                     'witness_public':self.witness_public,
                     'verifier_public':self.verifier_public}
-                if (ordinal!=rows.index((ordinal,previous,tip,pred,successor,auth_hash,probe_hash,raw_recovery,raw))+1
+                if (ordinal!=index
                     or previous!=prior_adoption
                     or pred!=prior_recovery
                     or any(not _hex64(v) for v in (tip,pred,successor,auth_hash,probe_hash))
