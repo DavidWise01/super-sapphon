@@ -1,0 +1,18 @@
+SAPPHON-582 selected: 12
+test_01_first_read_and_pin (test_nonce582.Nonce582Tests.test_01_first_read_and_pin) ... ok
+test_02_remote_audit (test_nonce582.Nonce582Tests.test_02_remote_audit) ... ok
+test_03_audit_replay (test_nonce582.Nonce582Tests.test_03_audit_replay) ... ok
+test_04_restart (test_nonce582.Nonce582Tests.test_04_restart) ... ok
+test_05_replay_after_read_journal_deleted (test_nonce582.Nonce582Tests.test_05_replay_after_read_journal_deleted) ... ok
+test_06_journal_truncation (test_nonce582.Nonce582Tests.test_06_journal_truncation) ... ok
+test_07_anchor_deleted (test_nonce582.Nonce582Tests.test_07_anchor_deleted) ... ok
+test_08_joint_delete_retained_pin (test_nonce582.Nonce582Tests.test_08_joint_delete_retained_pin) ... ok
+test_09_joint_delete_pin_loss_counterexample (test_nonce582.Nonce582Tests.test_09_joint_delete_pin_loss_counterexample) ... ok
+test_10_anchor_tamper (test_nonce582.Nonce582Tests.test_10_anchor_tamper) ... ok
+test_11_original_response_tamper (test_nonce582.Nonce582Tests.test_11_original_response_tamper) ... ok
+test_12_changed_signer (test_nonce582.Nonce582Tests.test_12_changed_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 33.512s
+
+OK
