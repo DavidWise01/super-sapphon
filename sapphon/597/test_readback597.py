@@ -29,7 +29,7 @@ class Readback597Tests(Adoption596Tests):
         body.update(overrides or {})
         return certified(self.verifier, body)
 
-    def acquire(self, authorization, probe, readback, query=None):
+    def acquire_adoption(self, authorization, probe, readback, query=None):
         query = query or self.query(authorization, probe)
         return acquire_committed(
             self.adopt_path, authorization, probe, readback, query,
@@ -39,7 +39,7 @@ class Readback597Tests(Adoption596Tests):
     def test_597_01_original_adoption_exact(self):
         auth, probe, readback, adopted = self.prepared()
         q = self.query(auth, probe)
-        result = self.acquire(auth, probe, readback, q)
+        result = self.acquire_adoption(auth, probe, readback, q)
         self.assertEqual(result['original_adoption'], adopted)
         self.assertEqual(result['original_recovery_certificate'],
                          readback['original_recovery_certificate'])
@@ -50,56 +50,56 @@ class Readback597Tests(Adoption596Tests):
         auth, probe, readback, _ = self.prepared()
         with sqlite3.connect(self.adopt_path) as db:
             before = db.execute('SELECT COUNT(*) FROM adoption596').fetchone()[0]
-        self.acquire(auth, probe, readback)
+        self.acquire_adoption(auth, probe, readback)
         with sqlite3.connect(self.adopt_path) as db:
             after = db.execute('SELECT COUNT(*) FROM adoption596').fetchone()[0]
         self.assertEqual(before, after)
 
     def test_597_03_distinct_queries_same_original(self):
         auth, probe, readback, _ = self.prepared()
-        a = self.acquire(auth, probe, readback, self.query(auth,probe,'f'*64))
-        b = self.acquire(auth, probe, readback, self.query(auth,probe,'e'*64))
+        a = self.acquire_adoption(auth, probe, readback, self.query(auth,probe,'f'*64))
+        b = self.acquire_adoption(auth, probe, readback, self.query(auth,probe,'e'*64))
         self.assertEqual(a['original_adoption'], b['original_adoption'])
         self.assertNotEqual(a['probe_response'], b['probe_response'])
 
     def test_597_04_stale_adoption_predecessor_denied(self):
         auth, probe, readback, _ = self.prepared()
         q = self.query(auth,probe,overrides={'expected_predecessor_adoption_tip':'a'*64})
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback,q)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback,q)
 
     def test_597_05_wrong_original_probe_hash_denied(self):
         auth, probe, readback, _ = self.prepared()
         q = self.query(auth,probe,overrides={'original_probe_hash':'b'*64})
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback,q)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback,q)
 
     def test_597_06_foreign_readback_query_denied(self):
         auth, probe, readback, _ = self.prepared()
         q = self.query(auth,probe)
         forged = certified(Ed25519PrivateKey.generate(),q['body'])
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback,forged)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback,forged)
 
     def test_597_07_original_adoption_removed_denied(self):
         auth, probe, readback, _ = self.prepared()
         with sqlite3.connect(self.adopt_path) as db:
             db.execute('DELETE FROM adoption596')
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback)
 
     def test_597_08_corrupted_original_adoption_denied(self):
         auth, probe, readback, _ = self.prepared()
         with sqlite3.connect(self.adopt_path) as db:
             db.execute('UPDATE adoption596 SET signed_adoption=?',(b'{}',))
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback)
 
     def test_597_09_forged_recovered_receipt_denied(self):
         auth, probe, readback, _ = self.prepared()
         changed=copy.deepcopy(readback)
         changed['original_recovery_certificate']['body']['nonce']='a'*64
-        with self.assertRaises(Hold):self.acquire(auth,probe,changed)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,changed)
 
     def test_597_10_wrong_adopter_response_signature_denied(self):
         auth, probe, readback, _ = self.prepared()
         q=self.query(auth,probe)
-        result=self.acquire(auth,probe,readback,q)
+        result=self.acquire_adoption(auth,probe,readback,q)
         result['probe_response']=certified(Ed25519PrivateKey.generate(),
                                            result['probe_response']['body'])
         with self.assertRaises(Hold):
@@ -107,13 +107,13 @@ class Readback597Tests(Adoption596Tests):
 
     def test_597_11_missing_committed_successor_denied(self):
         auth, probe, readback, _ = self.ready()
-        with self.assertRaises(Hold):self.acquire(auth,probe,readback)
+        with self.assertRaises(Hold):self.acquire_adoption(auth,probe,readback)
 
     def test_597_12_restart_after_delivery_loss(self):
         auth, probe, readback, adopted=self.prepared()
         # Caller retained ZERO; delivery of the newly committed adopted tip
         # was interrupted. Do not reopen the writer with a false new highwater.
-        result=self.acquire(auth,probe,readback)
+        result=self.acquire_adoption(auth,probe,readback)
         self.assertEqual(result['committed_adoption_tip'],digest(adopted))
 
 if __name__=='__main__':
