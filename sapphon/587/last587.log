@@ -1,0 +1,9 @@
+test_08_wrong_origin_key (__main__.Server587Tests.test_08_wrong_origin_key) ... ok
+test_09_tampered_original_read_response (__main__.Server587Tests.test_09_tampered_original_read_response) ... ok
+test_10_deleted_both_recovery_tables_surviving_pin (__main__.Server587Tests.test_10_deleted_both_recovery_tables_surviving_pin) ... ok
+test_11_joint_pin_loss_counterexample (__main__.Server587Tests.test_11_joint_pin_loss_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 19.535s
+
+OK
