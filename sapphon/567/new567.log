@@ -1,0 +1,20 @@
+test_01_empty_pinned (test_consume567.Consume567Tests.test_01_empty_pinned) ... ok
+test_02_reserve_remains_hold (test_consume567.Consume567Tests.test_02_reserve_remains_hold) ... ok
+test_03_complete_receipt (test_consume567.Consume567Tests.test_03_complete_receipt) ... ok
+test_04_restart_replay_denied (test_consume567.Consume567Tests.test_04_restart_replay_denied) ... ok
+test_05_stale_inventory_pin_denied (test_consume567.Consume567Tests.test_05_stale_inventory_pin_denied) ... ok
+test_06_changed_receipt_denied (test_consume567.Consume567Tests.test_06_changed_receipt_denied) ... ok
+test_07_wrong_operator_denied (test_consume567.Consume567Tests.test_07_wrong_operator_denied) ... ok
+test_08_wrong_request_denied (test_consume567.Consume567Tests.test_08_wrong_request_denied) ... ok
+test_09_missing_row_pin_survives (test_consume567.Consume567Tests.test_09_missing_row_pin_survives) ... ok
+test_10_corrupt_response_denied (test_consume567.Consume567Tests.test_10_corrupt_response_denied) ... ok
+test_11_wrong_floor_on_restart (test_consume567.Consume567Tests.test_11_wrong_floor_on_restart) ... ok
+test_12_no_external_pin_denied (test_consume567.Consume567Tests.test_12_no_external_pin_denied) ... ok
+test_13_pending_not_repaired (test_consume567.Consume567Tests.test_13_pending_not_repaired) ... ok
+test_14_substituted_floor_certificate (test_consume567.Consume567Tests.test_14_substituted_floor_certificate) ... ok
+test_15_joint_reset_counterexample (test_consume567.Consume567Tests.test_15_joint_reset_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.142s
+
+OK
