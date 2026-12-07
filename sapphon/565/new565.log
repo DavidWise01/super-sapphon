@@ -1,0 +1,18 @@
+test_565_01_empty_floor (test_certificate565.Certificate565Tests.test_565_01_empty_floor) ... ok
+test_565_02_signed_issue_and_verify (test_certificate565.Certificate565Tests.test_565_02_signed_issue_and_verify) ... ok
+test_565_03_restart (test_certificate565.Certificate565Tests.test_565_03_restart) ... ok
+test_565_04_wrong_signer (test_certificate565.Certificate565Tests.test_565_04_wrong_signer) ... ok
+test_565_05_missing_pin_holds (test_certificate565.Certificate565Tests.test_565_05_missing_pin_holds) ... ok
+test_565_06_truncation_holds (test_certificate565.Certificate565Tests.test_565_06_truncation_holds) ... ok
+test_565_07_joint_origin_erase_detected (test_certificate565.Certificate565Tests.test_565_07_joint_origin_erase_detected) ... ok
+test_565_08_changed_tip (test_certificate565.Certificate565Tests.test_565_08_changed_tip) ... ok
+test_565_09_changed_cert (test_certificate565.Certificate565Tests.test_565_09_changed_cert) ... ok
+test_565_10_append_next (test_certificate565.Certificate565Tests.test_565_10_append_next) ... ok
+test_565_11_stale_writer (test_certificate565.Certificate565Tests.test_565_11_stale_writer) ... ok
+test_565_12_no_silent_repair (test_certificate565.Certificate565Tests.test_565_12_no_silent_repair) ... ok
+test_565_13_joint_floor_and_pin_replacement_counterexample (test_certificate565.Certificate565Tests.test_565_13_joint_floor_and_pin_replacement_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.206s
+
+OK
