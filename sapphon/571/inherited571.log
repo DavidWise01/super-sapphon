@@ -1,0 +1,19 @@
+test_570_01_issue_is_joint (test_atomic570.Atomic570Tests.test_570_01_issue_is_joint) ... ok
+test_570_02_recover_original (test_atomic570.Atomic570Tests.test_570_02_recover_original) ... ok
+test_570_03_service_restart (test_atomic570.Atomic570Tests.test_570_03_service_restart) ... ok
+test_570_04_insert_failure_rollback (test_atomic570.Atomic570Tests.test_570_04_insert_failure_rollback) ... ok
+test_570_05_real_process_termination_within_transaction (test_atomic570.Atomic570Tests.test_570_05_real_process_termination_within_transaction) ... ok
+test_570_06_no_second_nonce_consumption (test_atomic570.Atomic570Tests.test_570_06_no_second_nonce_consumption) ... ok
+test_570_07_deleted_receipt_is_hold (test_atomic570.Atomic570Tests.test_570_07_deleted_receipt_is_hold) ... ok
+test_570_08_deleted_consumed_is_hold (test_atomic570.Atomic570Tests.test_570_08_deleted_consumed_is_hold) ... ok
+test_570_09_forged_retained_original_is_hold (test_atomic570.Atomic570Tests.test_570_09_forged_retained_original_is_hold) ... ok
+test_570_10_duplicate_nonce_denied (test_atomic570.Atomic570Tests.test_570_10_duplicate_nonce_denied) ... ok
+test_570_11_wrong_origin_denied (test_atomic570.Atomic570Tests.test_570_11_wrong_origin_denied) ... ok
+test_570_12_outage_does_not_consume (test_atomic570.Atomic570Tests.test_570_12_outage_does_not_consume) ... ok
+test_570_13_client_exit_recovery (test_atomic570.Atomic570Tests.test_570_13_client_exit_recovery) ... ok
+test_570_14_local_joint_reset_counterexample (test_atomic570.Atomic570Tests.test_570_14_local_joint_reset_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 18.824s
+
+OK
