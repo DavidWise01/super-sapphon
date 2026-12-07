@@ -1,0 +1,12 @@
+test_11_wrong_signing_key (test_recovery584.Recovery584Tests.test_11_wrong_signing_key) ... ok
+test_12_wrong_anchor_key (test_recovery584.Recovery584Tests.test_12_wrong_anchor_key) ... ok
+test_13_tamper_recovery_record (test_recovery584.Recovery584Tests.test_13_tamper_recovery_record) ... ok
+test_14_recovery_same_nonce_as_original (test_recovery584.Recovery584Tests.test_14_recovery_same_nonce_as_original) ... ok
+test_15_untrusted_origin (test_recovery584.Recovery584Tests.test_15_untrusted_origin) ... ok
+test_16_recovery_nonce_matches_prior_read (test_recovery584.Recovery584Tests.test_16_recovery_nonce_matches_prior_read) ... ok
+test_17_audit_restart_recovery (test_recovery584.Recovery584Tests.test_17_audit_restart_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 23.580s
+
+OK
