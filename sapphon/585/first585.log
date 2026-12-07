@@ -1,0 +1,10 @@
+test_01_atomic_recovery (__main__.Recovery585Tests.test_01_atomic_recovery) ... ok
+test_02_restart_survival (__main__.Recovery585Tests.test_02_restart_survival) ... ok
+test_03_replay (__main__.Recovery585Tests.test_03_replay) ... ok
+test_04_delete_recovery_rows_pin_survives (__main__.Recovery585Tests.test_04_delete_recovery_rows_pin_survives) ... ok
+test_05_delete_anchors_pin_survives (__main__.Recovery585Tests.test_05_delete_anchors_pin_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.953s
+
+OK
