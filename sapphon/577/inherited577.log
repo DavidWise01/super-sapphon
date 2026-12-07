@@ -1,0 +1,21 @@
+test_01_live_publish_original (__main__.Live576Tests.test_01_live_publish_original) ... ok
+test_02_exact_remote_recovery (__main__.Live576Tests.test_02_exact_remote_recovery) ... ok
+test_03_restart_recovery (__main__.Live576Tests.test_03_restart_recovery) ... ok
+test_04_duplicate_publish_denied (__main__.Live576Tests.test_04_duplicate_publish_denied) ... ok
+test_05_duplicate_recovery_challenge_denied (__main__.Live576Tests.test_05_duplicate_recovery_challenge_denied) ... ok
+test_06_recovery_challenge_persists_restart (__main__.Live576Tests.test_06_recovery_challenge_persists_restart) ... ok
+test_07_stale_tip_denied (__main__.Live576Tests.test_07_stale_tip_denied) ... ok
+test_08_wrong_authorization_denied (__main__.Live576Tests.test_08_wrong_authorization_denied) ... ok
+test_09_server_fingerprint_denied (__main__.Live576Tests.test_09_server_fingerprint_denied) ... ok
+test_10_operator_key_substitution_denied (__main__.Live576Tests.test_10_operator_key_substitution_denied) ... ok
+test_11_missing_remote_original_denied (__main__.Live576Tests.test_11_missing_remote_original_denied) ... ok
+test_12_mutated_remote_original_denied (__main__.Live576Tests.test_12_mutated_remote_original_denied) ... ok
+test_13_remote_no_second_consumption (__main__.Live576Tests.test_13_remote_no_second_consumption) ... ok
+test_14_origin_committed_replay_denied (__main__.Live576Tests.test_14_origin_committed_replay_denied) ... ok
+test_15_wrong_origin_key_denied (__main__.Live576Tests.test_15_wrong_origin_key_denied) ... ok
+test_16_real_child_exit_after_remote_commit (__main__.Live576Tests.test_16_real_child_exit_after_remote_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 12.425s
+
+OK
