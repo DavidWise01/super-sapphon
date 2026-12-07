@@ -1,0 +1,9 @@
+test_09_interruption_rolls_back_both_custody_rows (__main__.Reconcile589Tests.test_09_interruption_rolls_back_both_custody_rows) ... ok
+test_10_missing_custody_receipt_denied_after_restart (__main__.Reconcile589Tests.test_10_missing_custody_receipt_denied_after_restart) ... ok
+test_11_tampered_reconciliation_receipt_denied (__main__.Reconcile589Tests.test_11_tampered_reconciliation_receipt_denied) ... ok
+test_12_no_pending_refused (__main__.Reconcile589Tests.test_12_no_pending_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.845s
+
+OK
