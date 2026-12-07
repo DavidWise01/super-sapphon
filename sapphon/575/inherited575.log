@@ -1,0 +1,23 @@
+test_574_01_mtls_signed_readback (__main__.Remote574Tests.test_574_01_mtls_signed_readback) ... ok
+test_574_02_remote_restart (__main__.Remote574Tests.test_574_02_remote_restart) ... ok
+test_574_03_history_after_successor (__main__.Remote574Tests.test_574_03_history_after_successor) ... ok
+test_574_04_stale_pin_denied (__main__.Remote574Tests.test_574_04_stale_pin_denied) ... ok
+test_574_05_nonce_replay_denied (__main__.Remote574Tests.test_574_05_nonce_replay_denied) ... ok
+test_574_06_replay_persists_restart (__main__.Remote574Tests.test_574_06_replay_persists_restart) ... ok
+test_574_07_delete_history_detected (__main__.Remote574Tests.test_574_07_delete_history_detected) ... ok
+test_574_08_tamper_history_detected (__main__.Remote574Tests.test_574_08_tamper_history_detected) ... ok
+test_574_09_wrong_tls_pin (__main__.Remote574Tests.test_574_09_wrong_tls_pin) ... ok
+test_574_10_wrong_operator_pin (__main__.Remote574Tests.test_574_10_wrong_operator_pin) ... ok
+test_574_11_wrong_enrollment_pin (__main__.Remote574Tests.test_574_11_wrong_enrollment_pin) ... ok
+test_574_12_unapproved_publication (__main__.Remote574Tests.test_574_12_unapproved_publication) ... ok
+test_574_13_duplicate_certificate_denied (__main__.Remote574Tests.test_574_13_duplicate_certificate_denied) ... ok
+test_574_14_wrong_predecessor (__main__.Remote574Tests.test_574_14_wrong_predecessor) ... ok
+test_574_15_origin_key_substitution (__main__.Remote574Tests.test_574_15_origin_key_substitution) ... ok
+test_574_16_outage_hold (__main__.Remote574Tests.test_574_16_outage_hold) ... ok
+test_574_17_joint_reset_counterexample (__main__.Remote574Tests.test_574_17_joint_reset_counterexample) ... ok
+test_574_18_no_automatic_historical_repair (__main__.Remote574Tests.test_574_18_no_automatic_historical_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 13.960s
+
+OK
