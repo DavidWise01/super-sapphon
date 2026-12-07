@@ -1,0 +1,10 @@
+test_01_hard_exit_after_receipt_insert (__main__.Crash586Tests.test_01_hard_exit_after_receipt_insert) ... ok
+test_02_hard_exit_after_anchor_insert (__main__.Crash586Tests.test_02_hard_exit_after_anchor_insert) ... ok
+test_03_hard_exit_preserves_prior_committed_recovery (__main__.Crash586Tests.test_03_hard_exit_preserves_prior_committed_recovery) ... ok
+test_04_repeat_crash_does_not_consume_nonce (__main__.Crash586Tests.test_04_repeat_crash_does_not_consume_nonce) ... ok
+test_05_corruption_after_restart_fails_closed (__main__.Crash586Tests.test_05_corruption_after_restart_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 22.275s
+
+OK
