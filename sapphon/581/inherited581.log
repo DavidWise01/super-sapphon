@@ -1,0 +1,19 @@
+check_01_remote_historical_readback (__main__.Remote580Tests.check_01_remote_historical_readback) ... ok
+check_02_remote_nonce_replay (__main__.Remote580Tests.check_02_remote_nonce_replay) ... ok
+check_03_restart_nonce_survives (__main__.Remote580Tests.check_03_restart_nonce_survives) ... ok
+check_04_origin_custody_replaced (__main__.Remote580Tests.check_04_origin_custody_replaced) ... ok
+check_05_enrollment_missing (__main__.Remote580Tests.check_05_enrollment_missing) ... ok
+check_06_floor_missing (__main__.Remote580Tests.check_06_floor_missing) ... ok
+check_07_wrong_remote_signer_pin (__main__.Remote580Tests.check_07_wrong_remote_signer_pin) ... ok
+check_08_wrong_enrollment_signer_pin (__main__.Remote580Tests.check_08_wrong_enrollment_signer_pin) ... ok
+check_09_wrong_transport_fingerprint (__main__.Remote580Tests.check_09_wrong_transport_fingerprint) ... ok
+check_10_wrong_origin_key (__main__.Remote580Tests.check_10_wrong_origin_key) ... ok
+check_11_wrong_tip (__main__.Remote580Tests.check_11_wrong_tip) ... ok
+check_12_corrupted_enrollment_history (__main__.Remote580Tests.check_12_corrupted_enrollment_history) ... ok
+check_13_corrupted_nonce_db (__main__.Remote580Tests.check_13_corrupted_nonce_db) ... ok
+check_14_joint_pin_reset_counterexample (__main__.Remote580Tests.check_14_joint_pin_reset_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 25.121s
+
+OK
