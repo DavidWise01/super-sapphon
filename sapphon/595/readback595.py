@@ -66,9 +66,14 @@ def readback_committed(db_path, original_authorization, probe,
                 'SELECT ordinal,nonce,original_nonce,request_hash,previous,tip,certificate '
                 'FROM recovery_receipts594 ORDER BY ordinal').fetchall()
             # Exact one unknown successor, not a reconstructed chain.
-            base_count=sum(1 for r in recovery_rows if r[5]==retained_predecessor_recovery_tip)
+            matches=[i+1 for i,r in enumerate(recovery_rows)
+                     if r[5]==retained_predecessor_recovery_tip]
             if retained_predecessor_recovery_tip==ZERO:
                 base_count=0
+            elif len(matches)==1:
+                base_count=matches[0]
+            else:
+                raise Hold('retained predecessor absent or ambiguous')
             if len(recovery_rows)!=base_count+1:
                 raise Hold('ambiguous or missing committed recovery successor')
             if base_count and recovery_rows[base_count-1][5]!=retained_predecessor_recovery_tip:
