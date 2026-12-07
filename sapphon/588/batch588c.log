@@ -1,0 +1,10 @@
+test_08_recovery_nonce_replay_after_successor_restart (__main__.Succession588Tests.test_08_recovery_nonce_replay_after_successor_restart) ... ok
+test_09_pending_unacknowledged_recovery_denied (__main__.Succession588Tests.test_09_pending_unacknowledged_recovery_denied) ... ok
+test_10_forged_anchor_rejected (__main__.Succession588Tests.test_10_forged_anchor_rejected) ... ok
+test_11_predecessor_conflict_denied (__main__.Succession588Tests.test_11_predecessor_conflict_denied) ... ok
+test_12_retained_anchor_substitution_denied (__main__.Succession588Tests.test_12_retained_anchor_substitution_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 21.936s
+
+OK
