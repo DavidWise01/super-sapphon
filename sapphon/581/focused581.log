@@ -1,0 +1,20 @@
+check_01_live_readback (__main__.Provision581Tests.check_01_live_readback) ... ok
+check_02_restart (__main__.Provision581Tests.check_02_restart) ... ok
+check_03_complete_origin_and_custody_deletion (__main__.Provision581Tests.check_03_complete_origin_and_custody_deletion) ... ok
+check_04_immutable_provision (__main__.Provision581Tests.check_04_immutable_provision) ... ok
+check_05_replaced_history_refused (__main__.Provision581Tests.check_05_replaced_history_refused) ... ok
+check_06_changed_signer (__main__.Provision581Tests.check_06_changed_signer) ... ok
+check_07_changed_origin (__main__.Provision581Tests.check_07_changed_origin) ... ok
+check_08_changed_transport (__main__.Provision581Tests.check_08_changed_transport) ... ok
+check_09_changed_floor_pin (__main__.Provision581Tests.check_09_changed_floor_pin) ... ok
+check_10_changed_history_pin (__main__.Provision581Tests.check_10_changed_history_pin) ... ok
+check_11_deleted_provision (__main__.Provision581Tests.check_11_deleted_provision) ... ok
+check_12_corrupted_provision (__main__.Provision581Tests.check_12_corrupted_provision) ... ok
+check_13_deleted_read_journal (__main__.Provision581Tests.check_13_deleted_read_journal) ... ok
+check_14_wrong_enrollment_key (__main__.Provision581Tests.check_14_wrong_enrollment_key) ... ok
+check_15_removed_all_trust_counterexample (__main__.Provision581Tests.check_15_removed_all_trust_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 34.015s
+
+OK
