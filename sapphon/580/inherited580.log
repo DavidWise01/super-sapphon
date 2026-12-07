@@ -1,0 +1,23 @@
+check_01_install_once (__main__.Independent579Tests.check_01_install_once) ... ok
+check_02_empty_floor (__main__.Independent579Tests.check_02_empty_floor) ... ok
+check_03_first_floor (__main__.Independent579Tests.check_03_first_floor) ... ok
+check_04_custody_origin_deleted (__main__.Independent579Tests.check_04_custody_origin_deleted) ... ok
+check_05_enrollment_rollback (__main__.Independent579Tests.check_05_enrollment_rollback) ... ok
+check_06_enrollment_removed (__main__.Independent579Tests.check_06_enrollment_removed) ... ok
+check_07_wrong_pin (__main__.Independent579Tests.check_07_wrong_pin) ... ok
+check_08_wrong_identity (__main__.Independent579Tests.check_08_wrong_identity) ... ok
+check_09_floor_signing_key_replaced (__main__.Independent579Tests.check_09_floor_signing_key_replaced) ... ok
+check_10_floor_corrupt (__main__.Independent579Tests.check_10_floor_corrupt) ... ok
+check_11_stale_custody_write (__main__.Independent579Tests.check_11_stale_custody_write) ... ok
+check_12_wrong_predecessor (__main__.Independent579Tests.check_12_wrong_predecessor) ... ok
+check_13_wrong_custody_tip (__main__.Independent579Tests.check_13_wrong_custody_tip) ... ok
+check_14_restart_readback (__main__.Independent579Tests.check_14_restart_readback) ... ok
+check_15_second_floor (__main__.Independent579Tests.check_15_second_floor) ... ok
+check_16_joint_reset_counterexample (__main__.Independent579Tests.check_16_joint_reset_counterexample) ... ok
+check_17_floor_tip_mutated (__main__.Independent579Tests.check_17_floor_tip_mutated) ... ok
+check_18_enrollment_document_mutated (__main__.Independent579Tests.check_18_enrollment_document_mutated) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 31.090s
+
+OK
