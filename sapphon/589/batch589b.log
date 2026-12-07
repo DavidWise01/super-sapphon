@@ -1,0 +1,9 @@
+test_05_forged_origin_denied (__main__.Reconcile589Tests.test_05_forged_origin_denied) ... ok
+test_06_substituted_anchor_denied (__main__.Reconcile589Tests.test_06_substituted_anchor_denied) ... ok
+test_07_corrupted_original_receipt_denied (__main__.Reconcile589Tests.test_07_corrupted_original_receipt_denied) ... ok
+test_08_missing_original_denied (__main__.Reconcile589Tests.test_08_missing_original_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.937s
+
+OK
