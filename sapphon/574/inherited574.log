@@ -1,0 +1,19 @@
+test_573_01_denies_without_ack (__main__.Ack573Tests.test_573_01_denies_without_ack) ... ok
+test_573_02_enrollment_persists (__main__.Ack573Tests.test_573_02_enrollment_persists) ... ok
+test_573_03_live_admission (__main__.Ack573Tests.test_573_03_live_admission) ... ok
+test_573_04_requires_ack_advance (__main__.Ack573Tests.test_573_04_requires_ack_advance) ... ok
+test_573_05_ack_successor_after_write (__main__.Ack573Tests.test_573_05_ack_successor_after_write) ... ok
+test_573_06_restart_reloads_ack (__main__.Ack573Tests.test_573_06_restart_reloads_ack) ... ok
+test_573_07_stale_writer_rejected (__main__.Ack573Tests.test_573_07_stale_writer_rejected) ... ok
+test_573_08_missing_history_with_surviving_pin (__main__.Ack573Tests.test_573_08_missing_history_with_surviving_pin) ... ok
+test_573_09_origin_reset_with_retained_ack (__main__.Ack573Tests.test_573_09_origin_reset_with_retained_ack) ... ok
+test_573_10_corrupt_signature_hold (__main__.Ack573Tests.test_573_10_corrupt_signature_hold) ... ok
+test_573_11_duplicate_enroll (__main__.Ack573Tests.test_573_11_duplicate_enroll) ... ok
+test_573_12_wrong_ack_prior (__main__.Ack573Tests.test_573_12_wrong_ack_prior) ... ok
+test_573_13_truncated_ack_detected_by_external_pin_restart (__main__.Ack573Tests.test_573_13_truncated_ack_detected_by_external_pin_restart) ... ok
+test_573_14_no_external_pin_joint_reset_counterexample (__main__.Ack573Tests.test_573_14_no_external_pin_joint_reset_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 18.323s
+
+OK
