@@ -1,0 +1,8 @@
+test_10_corrupt_response (__main__.Recovery585Tests.test_10_corrupt_response) ... ok
+test_11_crash_inside_transaction (__main__.Recovery585Tests.test_11_crash_inside_transaction) ... ok
+test_12_multiple_recoveries_and_pin (__main__.Recovery585Tests.test_12_multiple_recoveries_and_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.618s
+
+OK
