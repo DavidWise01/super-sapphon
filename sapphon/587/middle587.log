@@ -1,0 +1,9 @@
+test_04_wrong_historical_recovery_pin_on_restart (__main__.Server587Tests.test_04_wrong_historical_recovery_pin_on_restart) ... ok
+test_05_deleted_receipt_against_retained_pin (__main__.Server587Tests.test_05_deleted_receipt_against_retained_pin) ... ok
+test_06_deleted_anchor_against_retained_pin (__main__.Server587Tests.test_06_deleted_anchor_against_retained_pin) ... ok
+test_07_wrong_tls_fingerprint (__main__.Server587Tests.test_07_wrong_tls_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 20.126s
+
+OK
