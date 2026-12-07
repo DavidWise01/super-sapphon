@@ -1,0 +1,9 @@
+test_01_original_pending_recovered (__main__.Reconcile589Tests.test_01_original_pending_recovered) ... ok
+test_02_replay_rejected (__main__.Reconcile589Tests.test_02_replay_rejected) ... ok
+test_03_restart_preserved (__main__.Reconcile589Tests.test_03_restart_preserved) ... ok
+test_04_wrong_predecessor_denied (__main__.Reconcile589Tests.test_04_wrong_predecessor_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.885s
+
+OK
