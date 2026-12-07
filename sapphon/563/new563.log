@@ -1,0 +1,36 @@
+test_01_signed_mtls_receipt (test_admission563.Admission563Tests.test_01_signed_mtls_receipt) ... ok
+test_02_nonce_replay_refused (test_admission563.Admission563Tests.test_02_nonce_replay_refused) ... ok
+test_03_restart_preserves_replay (test_admission563.Admission563Tests.test_03_restart_preserves_replay) ... ok
+test_04_pending_nonretryable (test_admission563.Admission563Tests.test_04_pending_nonretryable) ... ok
+test_05_surviving_highwater_rejects_truncation (test_admission563.Admission563Tests.test_05_surviving_highwater_rejects_truncation) ... ok
+test_06_wrong_external_tip (test_admission563.Admission563Tests.test_06_wrong_external_tip) ... ok
+test_07_origin_replacement (test_admission563.Admission563Tests.test_07_origin_replacement) ... ok
+test_08_wrong_TLS_peer (test_admission563.Admission563Tests.test_08_wrong_TLS_peer) ... ok
+test_09_corrupt_challenge_record_holds (test_admission563.Admission563Tests.test_09_corrupt_challenge_record_holds) ... ok
+test_10_deleted_challenge_journal_counterexample (test_admission563.Admission563Tests.test_10_deleted_challenge_journal_counterexample) ... ok
+test_11_advance_highwater_stale_custodian (test_admission563.Admission563Tests.test_11_advance_highwater_stale_custodian) ... ok
+test_12_wrong_client_identity (test_admission563.Admission563Tests.test_12_wrong_client_identity) ... ok
+test_13_persistent_journal_rows (test_admission563.Admission563Tests.test_13_persistent_journal_rows) ... ok
+test_14_joint_replacement_counterexample (test_admission563.Admission563Tests.test_14_joint_replacement_counterexample) ... ok
+test_01_live_mtls_readback (test_live562.Live562Tests.test_01_live_mtls_readback) ... ok
+test_02_restart_persists_original_chain (test_live562.Live562Tests.test_02_restart_persists_original_chain) ... ok
+test_03_replayed_nonce (test_live562.Live562Tests.test_03_replayed_nonce) ... ok
+test_04_unexpected_server_pin (test_live562.Live562Tests.test_04_unexpected_server_pin) ... ok
+test_05_wrong_external_tip (test_live562.Live562Tests.test_05_wrong_external_tip) ... ok
+test_06_wrong_external_ordinal (test_live562.Live562Tests.test_06_wrong_external_ordinal) ... ok
+test_07_advanced_witness_requires_fresh_external_pin (test_live562.Live562Tests.test_07_advanced_witness_requires_fresh_external_pin) ... ok
+test_08_new_pin_accepts_appended_history (test_live562.Live562Tests.test_08_new_pin_accepts_appended_history) ... ok
+test_09_truncated_database_rejected (test_live562.Live562Tests.test_09_truncated_database_rejected) ... ok
+test_10_changed_row_rejected (test_live562.Live562Tests.test_10_changed_row_rejected) ... ok
+test_11_origin_substitution_rejected (test_live562.Live562Tests.test_11_origin_substitution_rejected) ... ok
+test_12_enrollment_loss_rejected (test_live562.Live562Tests.test_12_enrollment_loss_rejected) ... ok
+test_13_operator_signer_substitution_rejected (test_live562.Live562Tests.test_13_operator_signer_substitution_rejected) ... ok
+test_14_wrong_client_tls_rejected (test_live562.Live562Tests.test_14_wrong_client_tls_rejected) ... ok
+test_15_service_outage_hold (test_live562.Live562Tests.test_15_service_outage_hold) ... ok
+test_16_missing_highwater_blocks_restart (test_live562.Live562Tests.test_16_missing_highwater_blocks_restart) ... ok
+test_17_joint_replacement_counterexample (test_live562.Live562Tests.test_17_joint_replacement_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 21.003s
+
+OK
