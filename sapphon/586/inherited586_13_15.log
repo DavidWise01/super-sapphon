@@ -1,0 +1,8 @@
+test_13_old_pin_rejected_after_restart (__main__.Recovery585Tests.test_13_old_pin_rejected_after_restart) ... ok
+test_14_exact_response_no_read_reconsumption (__main__.Recovery585Tests.test_14_exact_response_no_read_reconsumption) ... ok
+test_15_conflicting_next_recovery_nonce (__main__.Recovery585Tests.test_15_conflicting_next_recovery_nonce) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.878s
+
+OK
