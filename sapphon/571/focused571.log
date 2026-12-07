@@ -1,0 +1,22 @@
+test_571_01_joint_commit (__main__.Inventory571Tests.test_571_01_joint_commit) ... ok
+test_571_02_two_sequential_consumptions (__main__.Inventory571Tests.test_571_02_two_sequential_consumptions) ... ok
+test_571_03_server_restart (__main__.Inventory571Tests.test_571_03_server_restart) ... ok
+test_571_04_delete_nonce_row_hold (__main__.Inventory571Tests.test_571_04_delete_nonce_row_hold) ... ok
+test_571_05_delete_original_row_hold (__main__.Inventory571Tests.test_571_05_delete_original_row_hold) ... ok
+test_571_06_delete_signed_floor_row_hold (__main__.Inventory571Tests.test_571_06_delete_signed_floor_row_hold) ... ok
+test_571_07_corrupt_inventory_signature_hold (__main__.Inventory571Tests.test_571_07_corrupt_inventory_signature_hold) ... ok
+test_571_08_rollback_all_detected_by_surviving_pin (__main__.Inventory571Tests.test_571_08_rollback_all_detected_by_surviving_pin) ... ok
+test_571_09_rollback_all_without_pin_counterexample (__main__.Inventory571Tests.test_571_09_rollback_all_without_pin_counterexample) ... ok
+test_571_10_real_process_kill_before_floor_insert (__main__.Inventory571Tests.test_571_10_real_process_kill_before_floor_insert) ... ok
+test_571_11_exception_before_floor_insert (__main__.Inventory571Tests.test_571_11_exception_before_floor_insert) ... ok
+test_571_12_duplicate_nonce_no_extra_entry (__main__.Inventory571Tests.test_571_12_duplicate_nonce_no_extra_entry) ... ok
+test_571_13_corrupted_receipt_digest_hold (__main__.Inventory571Tests.test_571_13_corrupted_receipt_digest_hold) ... ok
+test_571_14_forged_external_report_rejected (__main__.Inventory571Tests.test_571_14_forged_external_report_rejected) ... ok
+test_571_15_wrong_pin_rejected (__main__.Inventory571Tests.test_571_15_wrong_pin_rejected) ... ok
+test_571_16_recovery_no_reconsume (__main__.Inventory571Tests.test_571_16_recovery_no_reconsume) ... ok
+test_571_17_unsigned_inventory_update_rejected (__main__.Inventory571Tests.test_571_17_unsigned_inventory_update_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 21.927s
+
+OK
