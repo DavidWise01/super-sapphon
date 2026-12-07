@@ -1,0 +1,23 @@
+test_572_01_pin_required (__main__.Gate572Tests.test_572_01_pin_required) ... ok
+test_572_02_enroll_existing (__main__.Gate572Tests.test_572_02_enroll_existing) ... ok
+test_572_03_reenroll_rejected (__main__.Gate572Tests.test_572_03_reenroll_rejected) ... ok
+test_572_04_wrong_operator_rejected (__main__.Gate572Tests.test_572_04_wrong_operator_rejected) ... ok
+test_572_05_stale_writer (__main__.Gate572Tests.test_572_05_stale_writer) ... ok
+test_572_06_valid_guarded_write (__main__.Gate572Tests.test_572_06_valid_guarded_write) ... ok
+test_572_07_unacknowledged_write_blocks_next (__main__.Gate572Tests.test_572_07_unacknowledged_write_blocks_next) ... ok
+test_572_08_explicit_ack_unblocks (__main__.Gate572Tests.test_572_08_explicit_ack_unblocks) ... ok
+test_572_09_wrong_ack_prior (__main__.Gate572Tests.test_572_09_wrong_ack_prior) ... ok
+test_572_10_ack_skipped_ordinal (__main__.Gate572Tests.test_572_10_ack_skipped_ordinal) ... ok
+test_572_11_origin_reset_detected (__main__.Gate572Tests.test_572_11_origin_reset_detected) ... ok
+test_572_12_origin_reset_denies_admission (__main__.Gate572Tests.test_572_12_origin_reset_denies_admission) ... ok
+test_572_13_mutated_inventory_hold (__main__.Gate572Tests.test_572_13_mutated_inventory_hold) ... ok
+test_572_14_duplicate_nonce_hold (__main__.Gate572Tests.test_572_14_duplicate_nonce_hold) ... ok
+test_572_15_recovery_is_not_fabricated (__main__.Gate572Tests.test_572_15_recovery_is_not_fabricated) ... ok
+test_572_16_joint_pin_replacement_counterexample (__main__.Gate572Tests.test_572_16_joint_pin_replacement_counterexample) ... ok
+test_572_17_live_wire_blocks_without_pin (__main__.Gate572Tests.test_572_17_live_wire_blocks_without_pin) ... ok
+test_572_18_live_wire_after_enroll (__main__.Gate572Tests.test_572_18_live_wire_after_enroll) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 23.198s
+
+OK
