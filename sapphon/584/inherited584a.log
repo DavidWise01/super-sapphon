@@ -1,0 +1,13 @@
+test_01_atomic_read (test_atomic583.Atomic583Tests.test_01_atomic_read) ... ok
+test_02_restart (test_atomic583.Atomic583Tests.test_02_restart) ... ok
+test_03_replay (test_atomic583.Atomic583Tests.test_03_replay) ... ok
+test_04_chain (test_atomic583.Atomic583Tests.test_04_chain) ... ok
+test_05_deleted_original (test_atomic583.Atomic583Tests.test_05_deleted_original) ... ok
+test_06_deleted_anchor (test_atomic583.Atomic583Tests.test_06_deleted_anchor) ... ok
+test_07_deleted_both_pin_survives (test_atomic583.Atomic583Tests.test_07_deleted_both_pin_survives) ... ok
+test_08_deleted_both_pin_lost_counterexample (test_atomic583.Atomic583Tests.test_08_deleted_both_pin_lost_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 23.662s
+
+OK
