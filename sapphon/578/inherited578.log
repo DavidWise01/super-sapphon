@@ -1,0 +1,23 @@
+check_01_atomic_and_exact (__main__.Highwater577Tests.check_01_atomic_and_exact) ... ok
+check_02_live_read (__main__.Highwater577Tests.check_02_live_read) ... ok
+check_03_restart (__main__.Highwater577Tests.check_03_restart) ... ok
+check_04_reused_read_challenge (__main__.Highwater577Tests.check_04_reused_read_challenge) ... ok
+check_05_reused_recovery_challenge (__main__.Highwater577Tests.check_05_reused_recovery_challenge) ... ok
+check_06_missing_checkpoint (__main__.Highwater577Tests.check_06_missing_checkpoint) ... ok
+check_07_missing_consumption (__main__.Highwater577Tests.check_07_missing_consumption) ... ok
+check_08_modified_certificate (__main__.Highwater577Tests.check_08_modified_certificate) ... ok
+check_09_modified_original (__main__.Highwater577Tests.check_09_modified_original) ... ok
+check_10_stale_pin (__main__.Highwater577Tests.check_10_stale_pin) ... ok
+check_11_wrong_operator (__main__.Highwater577Tests.check_11_wrong_operator) ... ok
+check_12_wrong_peer (__main__.Highwater577Tests.check_12_wrong_peer) ... ok
+check_13_two_recoveries (__main__.Highwater577Tests.check_13_two_recoveries) ... ok
+check_14_rollback_with_surviving_tip (__main__.Highwater577Tests.check_14_rollback_with_surviving_tip) ... ok
+check_15_joint_reset_counterexample (__main__.Highwater577Tests.check_15_joint_reset_counterexample) ... ok
+check_16_unauthorized_read_nonce (__main__.Highwater577Tests.check_16_unauthorized_read_nonce) ... ok
+check_17_corrupt_predecessor (__main__.Highwater577Tests.check_17_corrupt_predecessor) ... ok
+check_18_after_second_publication (__main__.Highwater577Tests.check_18_after_second_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 22.240s
+
+OK
