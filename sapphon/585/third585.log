@@ -1,0 +1,10 @@
+test_11_crash_inside_transaction (__main__.Recovery585Tests.test_11_crash_inside_transaction) ... ok
+test_12_multiple_recoveries_and_pin (__main__.Recovery585Tests.test_12_multiple_recoveries_and_pin) ... ok
+test_13_old_pin_rejected_after_restart (__main__.Recovery585Tests.test_13_old_pin_rejected_after_restart) ... ok
+test_14_exact_response_no_read_reconsumption (__main__.Recovery585Tests.test_14_exact_response_no_read_reconsumption) ... ok
+test_15_conflicting_next_recovery_nonce (__main__.Recovery585Tests.test_15_conflicting_next_recovery_nonce) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.969s
+
+OK
