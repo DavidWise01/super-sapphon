@@ -1,0 +1,12 @@
+test_09_wrong_anchor_key (test_atomic583.Atomic583Tests.test_09_wrong_anchor_key) ... ok
+test_10_corrupt_original_response (test_atomic583.Atomic583Tests.test_10_corrupt_original_response) ... ok
+test_11_corrupt_anchor (test_atomic583.Atomic583Tests.test_11_corrupt_anchor) ... ok
+test_12_wrong_origin (test_atomic583.Atomic583Tests.test_12_wrong_origin) ... ok
+test_13_missing_frozen (test_atomic583.Atomic583Tests.test_13_missing_frozen) ... ok
+test_14_real_exit_after_read_insert (test_atomic583.Atomic583Tests.test_14_real_exit_after_read_insert) ... ok
+test_15_real_exit_after_anchor_insert (test_atomic583.Atomic583Tests.test_15_real_exit_after_anchor_insert) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 22.115s
+
+OK
