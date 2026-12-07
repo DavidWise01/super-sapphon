@@ -1,0 +1,23 @@
+check_01_mtls_retain_read (__main__.Escrow578Tests.check_01_mtls_retain_read) ... ok
+check_02_server_restart (__main__.Escrow578Tests.check_02_server_restart) ... ok
+check_03_origin_highwater_deleted (__main__.Escrow578Tests.check_03_origin_highwater_deleted) ... ok
+check_04_custody_deleted_pin_survives (__main__.Escrow578Tests.check_04_custody_deleted_pin_survives) ... ok
+check_05_custody_replayed_nonce (__main__.Escrow578Tests.check_05_custody_replayed_nonce) ... ok
+check_06_duplicate_retention (__main__.Escrow578Tests.check_06_duplicate_retention) ... ok
+check_07_stale_predecessor (__main__.Escrow578Tests.check_07_stale_predecessor) ... ok
+check_08_wrong_witness_key (__main__.Escrow578Tests.check_08_wrong_witness_key) ... ok
+check_09_wrong_origin_key (__main__.Escrow578Tests.check_09_wrong_origin_key) ... ok
+check_10_wrong_transport_certificate (__main__.Escrow578Tests.check_10_wrong_transport_certificate) ... ok
+check_11_wrong_custodian_key (__main__.Escrow578Tests.check_11_wrong_custodian_key) ... ok
+check_12_modified_custody_row (__main__.Escrow578Tests.check_12_modified_custody_row) ... ok
+check_13_read_different_tip (__main__.Escrow578Tests.check_13_read_different_tip) ... ok
+check_14_unsigned_witness_evidence (__main__.Escrow578Tests.check_14_unsigned_witness_evidence) ... ok
+check_15_joint_pin_reset_counterexample (__main__.Escrow578Tests.check_15_joint_pin_reset_counterexample) ... ok
+check_16_two_sequential_snapshots (__main__.Escrow578Tests.check_16_two_sequential_snapshots) ... ok
+check_17_nonce_persists_restart (__main__.Escrow578Tests.check_17_nonce_persists_restart) ... ok
+check_18_custody_cert_mutation (__main__.Escrow578Tests.check_18_custody_cert_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 32.263s
+
+OK
