@@ -14,11 +14,11 @@ from crash_replay590 import restart_audit, assert_unacknowledged
 
 @unittest.skipUnless(hasattr(os, "fork"), "POSIX fork required")
 class Crash590Tests(Reconcile589Tests):
-    def restarted(self, tip):
+    def restarted(self, tip, count=1):
         return restart_audit(
             self.custody.path, self.custodian_key, public(self.rkey),
             self.enrollment_tip, self.ftip, public(self.origin), public(self.fkey),
-            tip, self.pdb)
+            tip, self.pdb, count)
 
     def fork_exit(self, callback):
         pid = os.fork()
@@ -72,8 +72,7 @@ class Crash590Tests(Reconcile589Tests):
         with closing(sqlite3.connect(self.custody.path)) as db:
             db.execute("DELETE FROM reconciliation589")
             db.commit()
-        # A missing reconciliation receipt is NOT presently rejected by inherited
-        # _audit_reconciliation_db: do not certify this gap as PASS.
+        # An externally retained reconciliation count exposes receipt erasure.
         with self.assertRaises(Hold):
             self.restarted(tip)
 
