@@ -1,0 +1,25 @@
+test_01_signed_atomic_publication (__main__.Publication575Tests.test_01_signed_atomic_publication) ... ok
+test_02_origin_pending_reconcile_original (__main__.Publication575Tests.test_02_origin_pending_reconcile_original) ... ok
+test_03_duplicate_remote_nonce_denied (__main__.Publication575Tests.test_03_duplicate_remote_nonce_denied) ... ok
+test_04_duplicate_origin_nonce_denied (__main__.Publication575Tests.test_04_duplicate_origin_nonce_denied) ... ok
+test_05_unauthorized_publish_denied (__main__.Publication575Tests.test_05_unauthorized_publish_denied) ... ok
+test_06_remote_sql_rollback_on_interruption (__main__.Publication575Tests.test_06_remote_sql_rollback_on_interruption) ... ok
+test_07_remote_restart_retains_original (__main__.Publication575Tests.test_07_remote_restart_retains_original) ... ok
+test_08_remote_history_deleted_detected (__main__.Publication575Tests.test_08_remote_history_deleted_detected) ... ok
+test_09_nonce_journal_deleted_detected (__main__.Publication575Tests.test_09_nonce_journal_deleted_detected) ... ok
+test_10_tampered_remote_receipt_detected (__main__.Publication575Tests.test_10_tampered_remote_receipt_detected) ... ok
+test_11_stale_pinned_floor_denied (__main__.Publication575Tests.test_11_stale_pinned_floor_denied) ... ok
+test_12_missing_origin_intent_denied (__main__.Publication575Tests.test_12_missing_origin_intent_denied) ... ok
+test_13_origin_signature_substituted_denied (__main__.Publication575Tests.test_13_origin_signature_substituted_denied) ... ok
+test_14_wrong_remote_reply_denied (__main__.Publication575Tests.test_14_wrong_remote_reply_denied) ... ok
+test_15_multiple_sequential_pins (__main__.Publication575Tests.test_15_multiple_sequential_pins) ... ok
+test_16_conflicting_remote_nonce_across_successor (__main__.Publication575Tests.test_16_conflicting_remote_nonce_across_successor) ... ok
+test_17_joint_reset_counterexample (__main__.Publication575Tests.test_17_joint_reset_counterexample) ... ok
+test_18_committed_origin_tamper_denied (__main__.Publication575Tests.test_18_committed_origin_tamper_denied) ... ok
+test_19_missing_remote_receipt_not_recreated (__main__.Publication575Tests.test_19_missing_remote_receipt_not_recreated) ... ok
+test_20_real_process_exit_before_commit (__main__.Publication575Tests.test_20_real_process_exit_before_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.447s
+
+OK
