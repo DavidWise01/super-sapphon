@@ -1,0 +1,9 @@
+test_04_deleted_recovery_source_denied (__main__.Succession588Tests.test_04_deleted_recovery_source_denied) ... ok
+test_05_custody_history_deleted_pin_survives (__main__.Succession588Tests.test_05_custody_history_deleted_pin_survives) ... ok
+test_06_substituted_custodian_signing_key (__main__.Succession588Tests.test_06_substituted_custodian_signing_key) ... ok
+test_07_corrupted_original_custody_certificate (__main__.Succession588Tests.test_07_corrupted_original_custody_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 19.468s
+
+OK
