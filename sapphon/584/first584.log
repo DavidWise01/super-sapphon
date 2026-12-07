@@ -1,0 +1,15 @@
+test_01_exact_recovery (test_recovery584.Recovery584Tests.test_01_exact_recovery) ... ok
+test_02_restart (test_recovery584.Recovery584Tests.test_02_restart) ... ok
+test_03_no_original_reconsume (test_recovery584.Recovery584Tests.test_03_no_original_reconsume) ... ok
+test_04_recovery_replay (test_recovery584.Recovery584Tests.test_04_recovery_replay) ... ok
+test_05_unknown_original (test_recovery584.Recovery584Tests.test_05_unknown_original) ... ok
+test_06_wrong_floor (test_recovery584.Recovery584Tests.test_06_wrong_floor) ... ok
+test_07_corrupted_original (test_recovery584.Recovery584Tests.test_07_corrupted_original) ... ok
+test_08_deleted_anchor (test_recovery584.Recovery584Tests.test_08_deleted_anchor) ... ok
+test_09_deleted_original (test_recovery584.Recovery584Tests.test_09_deleted_original) ... ok
+test_10_wrong_tls_pin (test_recovery584.Recovery584Tests.test_10_wrong_tls_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 32.335s
+
+OK
