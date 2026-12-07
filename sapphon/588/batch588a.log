@@ -1,0 +1,8 @@
+test_01_process_restart_from_custody (__main__.Succession588Tests.test_01_process_restart_from_custody) ... ok
+test_02_advance_twice_no_manual_recovery_pin (__main__.Succession588Tests.test_02_advance_twice_no_manual_recovery_pin) ... ok
+test_03_stale_custody_tip_denied (__main__.Succession588Tests.test_03_stale_custody_tip_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 15.790s
+
+OK
