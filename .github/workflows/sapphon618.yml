@@ -1,0 +1,26 @@
+name: SAPPHON-618 atomic no-overwrite export finalization
+on:
+  push:
+    paths:
+      - 'sapphon/618/**'
+      - '.github/workflows/sapphon618.yml'
+  workflow_dispatch:
+jobs:
+  crash-bounded-original-export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 dependency
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and run staged export interruption tests
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618
+        run: |
+          python -m compileall -q sapphon/618/finalize618.py sapphon/618/test_finalize618.py
+          python -W error::ResourceWarning sapphon/618/test_finalize618.py
