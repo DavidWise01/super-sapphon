@@ -1,6 +1,6 @@
 # SAPPHON-612 — mTLS Server Admission to the Original SAPPHON-610 Witness Journal
 
-**Authority boundary: HOLD until remote independent custody is evidenced.**
+**BUILD / INTEGRATION HOLD — GitHub Actions run 48079676557 FAILED before tests: ModuleNotFoundError: No module named 'succession492'. Independent custody remains HOLD.**
 
 This phase takes SAPPHON-611's authenticated *client* and connects it to an HTTPS server whose backend is the original `CheckpointWitness610.readback` implementation. Unlike SAPPHON-611's precomputed localhost response fixture, the server routes each valid signed challenge into the existing signed SAPPHON-610 SQLite journal's `BEGIN IMMEDIATE` admission. Its nonce is consumed in that original journal. The server returns the exact signed response, checkpoint, and witness tip produced by that transaction.
 
@@ -50,3 +50,16 @@ FINALITY => ORIGINAL RECOVERY
         AND SIGNED SUCCESSION
         AND INDEPENDENT CUSTODY
 ```
+
+
+## Exact CI interruption · 2026-12-08
+
+The first workflow execution was inspected in GitHub Actions [run 48079676557](https://github.com/DavidWise01/super-sapphon/actions/runs/48079676557). Checkout, Python 3.13 installation, dependency installation and `compileall` completed. The test invocation then failed on import at `sapphon/612/test_server612.py:14`:
+
+```text
+ModuleNotFoundError: No module named 'succession492'
+```
+
+This is an **inherited upstream dependency** of `witness610.py` and `retention609.py`; no native SAPPHON-610 tests were executed. A check of `sapphon/492/succession492.py`, repository-root `succession492.py` and several alternate paths found none. Code search did not resolve its location. Do not create a synthetic cryptographic replacement or claim the missing original ledger has been validated.
+
+**Stop point:** reconcile the original `succession492.py` source, its transitively imported modules, and historical provenance in the repository before rerunning the 610→612 integration. The SAPPHON-612 implementation is published but **not qualified**. Local SAPPHON-611 transport 14/14 remains a separate verified result and must not be conflated with this test.
