@@ -150,3 +150,24 @@ Exact frozen 589 source identities:
 ### Observed SAPPHON-612U CI outcome
 
 [GitHub Actions run 48099313749](https://github.com/DavidWise01/super-sapphon/actions/runs/48099313749) completed **SUCCESS** for the exact-byte archive admission tests. The 10-case suite verifies rejection of forged, missing, or altered source candidates; it does not establish the availability of the missing original 566/569 files, and does not run the 610/612 mTLS journal integration. **Finality HOLD remains unchanged.**
+
+
+## SAPPHON-612V — Retained ZIP Archive Discovery (2026-12-08)
+
+**ZIP SOURCE-IDENTITY SCANNER PASS; ORIGINAL 566/569 RECOVERY HOLD.**
+
+The retained Library folders, exact-title Library searches, connected Drive searches, GitHub historical commits and available reference publication records did not yield the original `live566.py` or `recovery569.py` source bytes. Their frozen historical SHA-256 identifiers remain authoritative. No replacement source was inferred or created.
+
+New [`archive_scan612v.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/archive_scan612v.py) accepts one or more ZIP archive paths, enumerates bounded members (at most 4,096), refuses absolute/traversal paths, symlink members, duplicate entries, encrypted files, oversized uncompressed members (8 MiB each; 64 MiB total), and hashes extracted candidates in memory against the exact original SAPPHON-589 manifest. It reports archive member provenance and SHA-256 identity without installing, importing or executing source. The scanner considers archive paths advisory; filenames are never sufficient to establish identity.
+
+The [15-case hostile archive suite](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/test_archive_scan612v.py) covers exact nested original 492 positive control, modified and renamed counterfeit candidates, absent original, duplicate ZIP entry, traversal path, absolute path, symlink member, oversized single/aggregate archive, member count limit, conflicting/missing manifest, corrupt archive and original-file unchanged. The suite deliberately uses the authenticated original SAPPHON-492 bytes as its positive control; it does not assert any original 566/569 recovery.
+
+**Observed CI:** [GitHub Actions run 48101580223](https://github.com/DavidWise01/super-sapphon/actions/runs/48101580223) completed **SUCCESS** for this scanner and hostile regression suite. The upstream original SAPPHON-610/612 journal integration remains unqualified until actual 566/569 source bytes pass SHA-256 admission and its native integration tests pass.
+
+To inspect a retained original ZIP (when available):
+
+```bash
+python sapphon/612/archive_scan612v.py /path/to/sapphon-archive.zip
+```
+
+An archive containing both verified original entries reports `EXACT_MATCH`; otherwise it exits nonzero and preserves `HOLD`. A discovery report is not permission to release independent custody.
