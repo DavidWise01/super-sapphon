@@ -1,0 +1,28 @@
+name: SAPPHON-612U exact original archive admission gate
+on:
+  push:
+    paths:
+      - 'sapphon/612/admit_original612u.py'
+      - 'sapphon/612/test_admit_original612u.py'
+      - '.github/workflows/sapphon612u.yml'
+  workflow_dispatch:
+jobs:
+  original-byte-admission:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate known original 492 source fingerprint
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+      - name: Compile and execute fail-closed source-admission suite
+        env:
+          PYTHONPATH: sapphon/612
+        run: |
+          python -m compileall -q sapphon/612/admit_original612u.py sapphon/612/test_admit_original612u.py
+          python sapphon/612/test_admit_original612u.py
