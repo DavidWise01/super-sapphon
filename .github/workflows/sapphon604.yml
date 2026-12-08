@@ -1,0 +1,26 @@
+name: SAPPHON-604 signed multi-epoch qualification
+on:
+  push:
+    paths:
+      - 'sapphon/603/**'
+      - 'sapphon/604/**'
+      - '.github/workflows/sapphon604.yml'
+  workflow_dispatch:
+jobs:
+  multi-epoch-adversarial:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install cryptographic dependency
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Run 603 predecessor and 604 13-case suite
+        env:
+          PYTHONPATH: ${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604
+        run: |
+          python sapphon/603/test_admission603.py
+          python sapphon/604/test_epoch604.py
