@@ -187,6 +187,10 @@ def verify_pair601(source, query_a, result_a, query_b, result_b,
     for query, result, identity, enrolled_key, witness_tip, prior in (
         (query_a, result_a, identity_a, witness_public_a, external_tip_a, expected_prior_transcript_a),
         (query_b, result_b, identity_b, witness_public_b, external_tip_b, expected_prior_transcript_b)):
+        if (not isinstance(result, dict) or not isinstance(query, dict)
+            or not isinstance(result.get("response"), dict)
+            or not isinstance(result.get("original"), dict)):
+            raise Hold("missing signed witness challenge response")
         rb = checked(result["response"], enrolled_key)
         qb = checked(query, verifier_public)
         if (qb.get("protocol") != PROTO or qb.get("operation") != "readback"
