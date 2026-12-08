@@ -1,0 +1,26 @@
+name: SAPPHON-622 signed seal-bound one-use recovery
+on:
+  push:
+    paths:
+      - 'sapphon/622/**'
+      - '.github/workflows/sapphon622.yml'
+  workflow_dispatch:
+jobs:
+  signed-recovery-consumption:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 dependency
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and execute 22 signed recovery adversarial cases
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622
+        run: |
+          python -m compileall -q sapphon/622/recovery_consumption622.py sapphon/622/test_recovery_consumption622.py
+          python -W error::ResourceWarning sapphon/622/test_recovery_consumption622.py
