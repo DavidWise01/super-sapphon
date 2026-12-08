@@ -30,7 +30,7 @@ class OriginalKeeperAcquisition607:
             raise Hold("invalid bounded acquisition batch")
         self.path=Path(path)
         self.key=acquisition_key
-        self.pk=digest(certified(acquisition_key, {"key_probe": True}))
+        self.pk=self._public_key()
         self.verifier_public=verifier_public
         self.enrollment=enrollment_digest
         self.expected_tip=expected_acquisition_tip
@@ -246,6 +246,10 @@ def verify_acquisition607(result,acquisition_public,verifier_public,query,
         if (not verify(verifier_public,query["body"],query["signature"])
             or query["body"].get("protocol")!=PROTO
             or query["body"].get("operation")!="acquire"
+            or query["body"].get("source_598_tip")!=source_598_tip
+            or query["body"].get("source_605_tip")!=source_605_tip
+            or query["body"].get("source_606_tip")!=source_606_tip
+            or query["body"].get("enrollment_digest")!=enrollment
             or body!=expected
             or digest(result["original_source"])!=source_598_tip
             or digest(result["source_605_receipt"])!=source_605_tip
