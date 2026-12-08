@@ -186,9 +186,8 @@ class Highwater620Tests(unittest.TestCase):
     def test_21_changed_predecessor_pin_denied(self):
         self.admit_first();second,data,tip=self.second()
         self.ver.db.execute("UPDATE highwater SET predecessor=?",("a"*64,))
-        self.ver.admit(self.public_dir,second,data,self.first_tip)
         with self.assertRaises(Hold):
-            self.ver.audit(self.public_dir,self.pair,self.export,tip)
+            self.ver.admit(self.public_dir,second,data,self.first_tip)
 
     def test_22_untrusted_source_symlink_denied(self):
         self.admit_first()
