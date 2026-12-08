@@ -1,0 +1,29 @@
+name: SAPPHON-612Y authenticated original Git publication preflight
+on:
+  push:
+    paths:
+      - 'sapphon/612/publication_plan612y.py'
+      - 'sapphon/612/test_publication_plan612y.py'
+      - '.github/workflows/sapphon612y.yml'
+  workflow_dispatch:
+jobs:
+  original-source-blob-parity:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen original positive controls
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+          echo '41e97b9129821ed2494b694a89b7b335d369dae885c3fe12a81ec4aa4096c7ba  sapphon/570/atomic570.py' | sha256sum -c -
+      - name: Execute 14 fail-closed Git publication-plan tests
+        env:
+          PYTHONPATH: sapphon/612
+        run: |
+          python -m compileall -q sapphon/612/publication_plan612y.py sapphon/612/test_publication_plan612y.py
+          python -W error::ResourceWarning sapphon/612/test_publication_plan612y.py
