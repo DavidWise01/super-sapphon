@@ -1,6 +1,6 @@
 # SAPPHON-611 — Authenticated HTTPS Witness Readback & Enrollment Pins
 
-**LOCAL TRANSPORT QUALIFICATION: 14/14 PASS on Python 3.13 in the current execution container.** The first run failed on test CA certificate extensions; the test CA was corrected with Subject Key Identifier, Authority Key Identifier and CA Key Usage, then all 14 tests passed. No production remote-witness run, independent custodian, hosted Pages deployment or GitHub Actions result has been observed. **INDEPENDENT CUSTODY: HOLD.**
+**TRANSPORT QUALIFICATION: 14/14 PASS locally, and GitHub Actions CI SUCCESS on commit cd78a542 (run 48073777740).** The first run failed on test CA certificate extensions; the test CA was corrected with Subject Key Identifier, Authority Key Identifier and CA Key Usage, then all 14 tests passed. No production remote-witness run, independent custodian or hosted Pages deployment has been observed. **INDEPENDENT CUSTODY: HOLD.**
 
 ## What is implemented
 
@@ -32,7 +32,7 @@ Adversarial cases:
 13. Wrong ordinal rejected.
 14. Duplicate signer enrollment rejected.
 
-**Test result observed:** `Ran 14 tests ... OK` after fixture certificate repair. GitHub's hosted run is separate and has not yet returned an observed conclusion.
+**Test result observed:** `Ran 14 tests ... OK` after fixture certificate repair. GitHub Actions run [48073777740](https://github.com/DavidWise01/super-sapphon/actions/runs/48073777740) completed successfully with the local-mutual-tls job. This is hosted CI execution of the localhost fixture, not a connection to an external witness.
 
 ## Boundaries not proven
 
