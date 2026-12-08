@@ -175,7 +175,7 @@ class ChallengeWitness601:
 def verify_pair601(source, query_a, result_a, query_b, result_b,
                    witness_cert_a, witness_cert_b,
                    keeper_public, enrollment, source_tip,
-                   witness_public_a, witness_public_b,
+                   witness_public_a, witness_public_b, verifier_public,
                    identity_a, identity_b, external_tip_a, external_tip_b,
                    expected_prior_transcript_a, expected_prior_transcript_b):
     """Require original 598 source parity plus BOTH one-use signed responses."""
@@ -188,7 +188,7 @@ def verify_pair601(source, query_a, result_a, query_b, result_b,
         (query_a, result_a, identity_a, witness_public_a, external_tip_a, expected_prior_transcript_a),
         (query_b, result_b, identity_b, witness_public_b, external_tip_b, expected_prior_transcript_b)):
         rb = checked(result["response"], enrolled_key)
-        qb = query["body"]
+        qb = checked(query, verifier_public)
         if (qb.get("protocol") != PROTO or qb.get("operation") != "readback"
             or qb.get("identity") != identity
             or qb.get("expected_witness_tip") != witness_tip
