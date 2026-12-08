@@ -1,0 +1,28 @@
+name: SAPPHON-612V original ZIP archive discovery
+on:
+  push:
+    paths:
+      - 'sapphon/612/archive_scan612v.py'
+      - 'sapphon/612/test_archive_scan612v.py'
+      - '.github/workflows/sapphon612v.yml'
+  workflow_dispatch:
+jobs:
+  exact-archive-discovery:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify original positive control source
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+      - name: Run bounded hostile ZIP discovery suite
+        env:
+          PYTHONPATH: sapphon/612
+        run: |
+          python -m compileall -q sapphon/612/archive_scan612v.py sapphon/612/test_archive_scan612v.py
+          python sapphon/612/test_archive_scan612v.py
