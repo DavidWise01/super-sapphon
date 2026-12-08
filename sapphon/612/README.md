@@ -63,3 +63,22 @@ ModuleNotFoundError: No module named 'succession492'
 This is an **inherited upstream dependency** of `witness610.py` and `retention609.py`; no native SAPPHON-610 tests were executed. A check of `sapphon/492/succession492.py`, repository-root `succession492.py` and several alternate paths found none. Code search did not resolve its location. Do not create a synthetic cryptographic replacement or claim the missing original ledger has been validated.
 
 **Stop point:** reconcile the original `succession492.py` source, its transitively imported modules, and historical provenance in the repository before rerunning the 610→612 integration. The SAPPHON-612 implementation is published but **not qualified**. Local SAPPHON-611 transport 14/14 remains a separate verified result and must not be conflated with this test.
+
+
+## SAPPHON-612R — Source-owned dependency provenance audit (December 8, 2026)
+
+A read-only repository preflight has now executed as [GitHub Actions run 48092404007](https://github.com/DavidWise01/super-sapphon/actions/runs/48092404007), concluding **failure/HOLD by design**. The independent checkout contained **492 tracked Python files**. Of the **49 files examined** in the SAPPHON-589–612 dependency window, the AST import scan found **33 unresolved import occurrences, all pointing to exactly one missing module: `succession492`**. No syntax/encoding errors were found in this scanned set.
+
+The manifest includes the SHA-256 digests of every examined tracked Python source. The [preserved source-inventory artifact](https://github.com/DavidWise01/super-sapphon/actions/runs/48092404007/artifacts/16182950251) is named `sapphon612r-provenance`. Source: [`provenance_preflight612.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/provenance_preflight612.py); workflow: [`sapphon612r.yml`](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612r.yml).
+
+The missing module is referenced not just by SAPPHON-610/612 but by SAPPHON-589–599 and 607–610. GitHub searches found no tracked `succession492.py` in the checked repository or available branch/commit search evidence establishing its original bytes. **Do not create a synthetic implementation under that historical filename.** SAPPHON-612's original journal mTLS integration remains blocked until source provenance is recovered, the original module SHA-256 is frozen and native tests are rerun. SAPPHON-611's separate transport-only 14/14 PASS remains valid, but does not qualify SAPPHON-612.
+
+### Original-asset recovery requirements
+
+1. Identify the authentic `succession492.py` blob in an original signed archive, historical repository ref, or other verifiable retained source with an independently retained digest.
+2. Confirm its exported `Hold`, `ZERO`, `canonical`, `certified`, `digest`, `public`, and `verify` functions, plus any transitive imports.
+3. Restore only the verified original bytes with a provenance manifest, and compare SHA-256 against the retained source.
+4. Rerun `sapphon612r` until all original dependency imports are resolvable, then rerun 589–612 native tests and observe Actions conclusions.
+5. Preserve `AUTHORITY HOLD` until independently administered custodial retention is separately proved.
+
+The preflight result is **33 missing import edges for one missing source module**, not 33 missing files. It does not prove that the original source never existed outside the currently checked repository; it only proves it was absent from this Git checkout at the tested commit.
