@@ -39,7 +39,7 @@ class Integration601Tests(Acceptance598Tests):
         sb=ChallengeWitness601(self.wb,public(self.verifier))
         return original,cert_a,cert_b,sa,sb
 
-    def challenge(self, witness, nonce):
+    def challenge601(self, witness, nonce):
         return sign(self.verifier,dict(protocol=PROTO,operation='readback',
             identity=witness.witness.identity,nonce=nonce,
             expected_witness_tip=witness.witness.expected_tip,
@@ -48,7 +48,7 @@ class Integration601Tests(Acceptance598Tests):
 
     def run_pair(self):
         src,ca,cb,sa,sb=self.prepare_601()
-        qa=self.challenge(sa,'a'*64);qb=self.challenge(sb,'b'*64)
+        qa=self.challenge601(sa,'a'*64);qb=self.challenge601(sb,'b'*64)
         ra=sa.readback(qa);rb=sb.readback(qb)
         return src,ca,cb,sa,sb,qa,qb,ra,rb
 
@@ -119,7 +119,7 @@ class Integration601Tests(Acceptance598Tests):
 
     def test_601_11_precommit_exception_no_new_challenge(self):
         src,ca,cb,sa,sb=self.prepare_601()
-        q=self.challenge(sa,'c'*64)
+        q=self.challenge601(sa,'c'*64)
         sa.interrupt=lambda _:(_ for _ in ()).throw(RuntimeError('interrupt'))
         with self.assertRaises(RuntimeError):sa.readback(q)
         self.assertEqual(sa.audit()['challenge_count'],0)
@@ -127,7 +127,7 @@ class Integration601Tests(Acceptance598Tests):
     def test_601_12_hard_exit_before_challenge_commit(self):
         if not hasattr(os,'fork'):self.skipTest('POSIX fork unavailable')
         src,ca,cb,sa,sb=self.prepare_601()
-        q=self.challenge(sa,'d'*64)
+        q=self.challenge601(sa,'d'*64)
         pid=os.fork()
         if pid==0:
             sa.interrupt=lambda _:os._exit(77)
