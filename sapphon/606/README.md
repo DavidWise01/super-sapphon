@@ -51,3 +51,10 @@ PYTHONPATH=sapphon/603:sapphon/604:sapphon/605:sapphon/606 python sapphon/606/te
 **Authenticated Original-Keeper Acquisition & Signed External Nonce-Index Checkpoint Retention.** Replace fixture-supplied SAPPHON-605 evidence with live read-only source acquisition, externally enroll and retain the 605 source and 606 index tips, and reconcile index-checkpoint acknowledgment loss without recreating consumed nonces.
 
 FINALITY => ORIGINAL RECOVERY AND SIGNED SUCCESSION AND INDEPENDENT CUSTODY.
+
+
+## Post-publication audit correction — December 7, 2026
+
+A later source review found that the initially committed 606 audit contained an undefined local reference in its predecessor check (and a malformed escaped newline in that expression). That version was not syntactically/semantically qualified. The implementation was corrected in commit `f491afd`: the audit now initializes and advances an explicit `prior_605` value while streaming each source-admission receipt, compares the stored predecessor column to that retained local chain tip, and checks the signed 605 receipt against the previous source epoch and witness/response evidence. The code was fetched back after correction.
+
+The earlier 13-case test file remains the proposed regression suite; it has **not** been executed after this correction. SAPPHON-607's workflow includes the 606 suite before the new keeper-acquisition tests. Until an actual Actions conclusion is observed, SAPPHON-606 remains execution-unverified.
