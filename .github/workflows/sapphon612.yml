@@ -1,12 +1,13 @@
-name: SAPPHON-612 mTLS original witness journal integration
+name: SAPPHON-612 authentic original witness integration
 on:
   push:
     paths:
+      - 'sapphon/492/**'
       - 'sapphon/612/**'
       - '.github/workflows/sapphon612.yml'
   workflow_dispatch:
 jobs:
-  real-journal-mtls:
+  authentic-sapphon492-witness:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -18,9 +19,17 @@ jobs:
           python-version: '3.13'
       - name: Install cryptography
         run: python -m pip install 'cryptography>=43,<48'
-      - name: Compile 610-612
-        run: python -m compileall -q sapphon/610 sapphon/611 sapphon/612
-      - name: Exercise real 610 journal over pinned mutual TLS
-        env:
-          PYTHONPATH: ${{ github.workspace }}/sapphon/492:${{ github.workspace }}/sapphon/589:${{ github.workspace }}/sapphon/590:${{ github.workspace }}/sapphon/591:${{ github.workspace }}/sapphon/592:${{ github.workspace }}/sapphon/593:${{ github.workspace }}/sapphon/594:${{ github.workspace }}/sapphon/595:${{ github.workspace }}/sapphon/596:${{ github.workspace }}/sapphon/597:${{ github.workspace }}/sapphon/598:${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604:${{ github.workspace }}/sapphon/605:${{ github.workspace }}/sapphon/606:${{ github.workspace }}/sapphon/607:${{ github.workspace }}/sapphon/608:${{ github.workspace }}/sapphon/609:${{ github.workspace }}/sapphon/610:${{ github.workspace }}/sapphon/611:${{ github.workspace }}/sapphon/612
-        run: python sapphon/612/test_server612.py
+      - name: Verify SAPPHON-492 frozen historical SHA-256
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+          grep -Fx 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  succession492.py' sapphon/589/SHA256SUMS
+      - name: Verify source-owning historical dependency graph
+        run: python sapphon/612/provenance_preflight612.py
+      - name: Compile original source and 610-612
+        run: python -m compileall -q sapphon/492 sapphon/610 sapphon/611 sapphon/612
+      - name: Run native SAPPHON-610 and 612 original witness tests
+        shell: bash
+        run: |
+          export PYTHONPATH="$(find sapphon -type f -name '*.py' -printf '%h\n' | sort -u | paste -sd: -)"
+          python sapphon/610/test_witness610.py
+          python sapphon/612/test_server612.py
