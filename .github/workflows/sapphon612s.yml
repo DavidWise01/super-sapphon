@@ -1,0 +1,32 @@
+name: SAPPHON-612S authentic historical 492/570 source qualification
+on:
+  push:
+    paths:
+      - 'sapphon/492/**'
+      - 'sapphon/570/**'
+      - 'sapphon/612/README.md'
+      - 'sapphon/612/index.html'
+      - '.github/workflows/sapphon612s.yml'
+  workflow_dispatch:
+jobs:
+  restored-sapphon492:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install cryptographic dependency
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Verify original bytes against frozen SAPPHON-589 manifest
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+          echo '41e97b9129821ed2494b694a89b7b335d369dae885c3fe12a81ec4aa4096c7ba  sapphon/570/atomic570.py' | sha256sum -c -
+          grep -Fx 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  succession492.py' sapphon/589/SHA256SUMS
+          grep -Fx '41e97b9129821ed2494b694a89b7b335d369dae885c3fe12a81ec4aa4096c7ba  atomic570.py' sapphon/589/SHA256SUMS
+      - name: Run original historical SAPPHON-492 tests
+        env:
+          PYTHONPATH: sapphon/492
+        run: python sapphon/492/test_succession492.py
