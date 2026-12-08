@@ -153,6 +153,7 @@ class Custody615Tests(unittest.TestCase):
         b=self.second_pair(a);self.take(b,a,CH2)
         self.origin.close()
         self.origin=DualWitnessJournal(self.root/"restored-separate.sqlite",self.keys)
+        self.addCleanup(self.origin.close)
         # Original journal may be replaced; a separately retained copy still has both.
         self.assertEqual(read_export(self.directory,CUSTODIAN,2,self.key.public_key(),
                                      b,a,self.pubs,CH2)[0]["body"]["seq"],2)
