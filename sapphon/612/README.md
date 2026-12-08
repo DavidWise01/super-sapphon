@@ -196,3 +196,31 @@ PYTHONPATH=sapphon/612 python sapphon/612/archive_batch612w.py \
 An `EXACT_SOURCE_SET` result means authentic 566 and 569 candidate bytes were found and matched expected SHA-256 values. The script does not auto-create historical source files. The existing `admit_original612u.py` gate must verify and separately install their exact bytes before rerunning `closure612t.py`, then the original SAPPHON-610/612 native mTLS tests. Finality remains HOLD until independently operated, durable external custody is actually demonstrated.
 
 **Next natural bound — SAPPHON-612X:** authenticated original-archive receipt intake and original-module restoration, gated by exact digest and strict no-overwrite. Never promote documentary evidence or synthetic fixtures to independent custody.
+
+
+## SAPPHON-612X — Immutable Two-Original Bundle Admission (2026-12-08)
+
+**SOURCE-RESTORATION BUNDLE IMPLEMENTED; actual 566/569 acquisition, original 610/612 witness integration and independent finality remain HOLD.**
+
+[restore_bundle612x.py](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/restore_bundle612x.py) accepts exactly **both original source files**, `live566.py` and `recovery569.py`. It first authenticates the frozen SAPPHON-589 manifest and exact SHA-256 of both original candidate files. Missing, altered, symlinked or oversized candidates are rejected before touching the installation destination. It uses an OS-level `flock` on a destination-local lock, stages both source files and an exact canonical `receipt.json` in a private directory, fsyncs file contents and staging directory, then admits both by **one same-filesystem directory rename** to `originals612x`, followed by destination-directory sync. Any existing bundle target causes HOLD. Neither a direct overwrite nor a partially visible two-source bundle is allowed in normal operation.
+
+After a restart, `verify_bundle` checks both sources against the independently specified historical manifest and requires the exact canonical restoration receipt and no extra source members. Replayed commits and altered source/receipt bytes HOLD. An exception before rename removes the unadmitted staging directory; an exception after rename leaves both signed-fingerprint-controlled sources together for readback. **This design qualifies local namespace-level pair visibility, not arbitrary power-loss recovery or external custody.** Exceptional hard exits may leave orphaned private staging directories, which never count as admitted. OS-level page-cache and disk-drive flush behavior under actual sudden power loss have not been demonstrated.
+
+The original SAPPHON-566 and SAPPHON-569 source files are still **not available** at the expected GitHub paths or in the checked retained Library/Drive listings. No substitute original code has been fabricated, and this utility has not installed 566/569 into the repository. Tests use real exact-verified SAPPHON-492 and 570 source files under temporary fixture identities as an honest positive control.
+
+[The 18-case adversarial test suite](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/test_restore_bundle612x.py) covers original two-file directory-commit visibility, cross-instance readback, replay rejection, absent second source, substituted source, changed manifest, symlinked candidate, injected pre- and post-rename interruptions, changed receipt, changed source, missing/extra bundle members, nonoverwrite, symlinked target, symlinked receipt, bounded candidate limits and symlinked destination.
+
+The [GitHub Actions workflow](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612x.yml) checks both authenticated historical positive-control digests before executing the tests. See the Actions run for the observed outcome, not just the prospective test count.
+
+**Original-source invocation (only once both actual source files are obtained):**
+
+```bash
+PYTHONPATH=sapphon/612 python sapphon/612/restore_bundle612x.py \
+  --live566 /trusted/verified/live566.py \
+  --recovery569 /trusted/verified/recovery569.py \
+  --destination /trusted/empty-existing-directory
+```
+
+The resulting `originals612x` is a separate retained source-intake bundle, not the original 566/569 Git paths. Explicit subsequent source installation, tracked commit, SHA-256 gate and original SAPPHON-610/612 tests remain separate steps. Independent finality HOLD is unaffected.
+
+**Next natural bound — SAPPHON-612Y:** guarded original-module publication from a qualified bundle with exact tracked Git blob readback, followed by original SAPPHON-610/612 native mTLS integration only when both genuine original files exist.
