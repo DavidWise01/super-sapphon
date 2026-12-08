@@ -1,0 +1,26 @@
+name: SAPPHON-612 mTLS original witness journal integration
+on:
+  push:
+    paths:
+      - 'sapphon/612/**'
+      - '.github/workflows/sapphon612.yml'
+  workflow_dispatch:
+jobs:
+  real-journal-mtls:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install cryptography
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile 610-612
+        run: python -m compileall -q sapphon/610 sapphon/611 sapphon/612
+      - name: Exercise real 610 journal over pinned mutual TLS
+        env:
+          PYTHONPATH: ${{ github.workspace }}/sapphon/492:${{ github.workspace }}/sapphon/589:${{ github.workspace }}/sapphon/590:${{ github.workspace }}/sapphon/591:${{ github.workspace }}/sapphon/592:${{ github.workspace }}/sapphon/593:${{ github.workspace }}/sapphon/594:${{ github.workspace }}/sapphon/595:${{ github.workspace }}/sapphon/596:${{ github.workspace }}/sapphon/597:${{ github.workspace }}/sapphon/598:${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604:${{ github.workspace }}/sapphon/605:${{ github.workspace }}/sapphon/606:${{ github.workspace }}/sapphon/607:${{ github.workspace }}/sapphon/608:${{ github.workspace }}/sapphon/609:${{ github.workspace }}/sapphon/610:${{ github.workspace }}/sapphon/611:${{ github.workspace }}/sapphon/612
+        run: python sapphon/612/test_server612.py
