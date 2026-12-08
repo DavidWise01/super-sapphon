@@ -31,3 +31,9 @@ separate external operator / independently retained state
 ```
 
 **Hegemonic. Diodic. Temporal.**
+
+## Corrected clean qualification
+
+[GitHub Actions run 48117007265](https://github.com/DavidWise01/super-sapphon/actions/runs/48117007265) completed **SUCCESS** after the backup-connection fixture repair, running **22/22 tests PASS** under `-W error::ResourceWarning`. Direct job-log inspection found no unclosed SQLite connection diagnostic. This is the authoritative qualification for the SAPPHON-613 local test-witness implementation; the original run remains preserved as an honest documented failure of the fixture resource hygiene. Independent custody, highwater outside the owner's administrative domain, original 566/569 source acquisition, and the full original 610/612 chain remain HOLD.
+
+**Next natural bound — SAPPHON-614:** require a separately enrolled, independently controlled signer and retained checkpoint authority; establish externally administered state and adversarial rollback without assuming the user's CI runner is an independent witness.
