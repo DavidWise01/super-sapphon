@@ -2,8 +2,18 @@ name: SAPPHON-607 original keeper acquisition qualification
 on:
   push:
     paths:
+      - 'sapphon/589/**'
+      - 'sapphon/590/**'
+      - 'sapphon/591/**'
+      - 'sapphon/592/**'
+      - 'sapphon/593/**'
+      - 'sapphon/594/**'
+      - 'sapphon/595/**'
+      - 'sapphon/596/**'
+      - 'sapphon/597/**'
       - 'sapphon/598/**'
       - 'sapphon/603/**'
+      - 'sapphon/604/**'
       - 'sapphon/605/**'
       - 'sapphon/606/**'
       - 'sapphon/607/**'
@@ -21,7 +31,11 @@ jobs:
           python-version: '3.13'
       - name: Install cryptography
         run: python -m pip install 'cryptography>=43,<48'
-      - name: Run original keeper acquisition qualification
+      - name: Run native lineage tests
         env:
-          PYTHONPATH: ${{ github.workspace }}/sapphon/492:${{ github.workspace }}/sapphon/592:${{ github.workspace }}/sapphon/593:${{ github.workspace }}/sapphon/594:${{ github.workspace }}/sapphon/595:${{ github.workspace }}/sapphon/596:${{ github.workspace }}/sapphon/597:${{ github.workspace }}/sapphon/598:${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604:${{ github.workspace }}/sapphon/605:${{ github.workspace }}/sapphon/606:${{ github.workspace }}/sapphon/607
-        run: python sapphon/607/test_acquisition607.py
+          PYTHONPATH: ${{ github.workspace }}/sapphon/589:${{ github.workspace }}/sapphon/590:${{ github.workspace }}/sapphon/591:${{ github.workspace }}/sapphon/592:${{ github.workspace }}/sapphon/593:${{ github.workspace }}/sapphon/594:${{ github.workspace }}/sapphon/595:${{ github.workspace }}/sapphon/596:${{ github.workspace }}/sapphon/597:${{ github.workspace }}/sapphon/598:${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604:${{ github.workspace }}/sapphon/605:${{ github.workspace }}/sapphon/606:${{ github.workspace }}/sapphon/607
+        run: |
+          python sapphon/603/test_admission603.py
+          python sapphon/605/test_epoch605.py
+          python sapphon/606/test_nonce_index606.py
+          python sapphon/607/test_acquisition607.py
