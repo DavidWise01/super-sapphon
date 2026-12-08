@@ -4,6 +4,7 @@ The witness and verifier are both controlled by local CI. The retained
 predecessor is a caller-supplied fixture, not an independently held receipt.
 """
 import copy
+from contextlib import closing
 import hashlib
 import json
 import shutil
@@ -112,7 +113,7 @@ class Highwater613Tests(unittest.TestCase):
     def test_14_sqlite_rollback_detected_from_retained_highwater(self):
         a=self.first()
         backup=self.root/"older.sqlite"
-        with sqlite3.connect(backup) as dst:self.w.db.backup(dst)
+        with closing(sqlite3.connect(backup)) as dst:self.w.db.backup(dst)
         b=self.second(a)
         self.w.close();self.w=None
         shutil.copyfile(backup,self.db)
@@ -154,7 +155,7 @@ class Highwater613Tests(unittest.TestCase):
 
     def test_20_transaction_rollback_after_invalid_attempt(self):
         a=self.first()
-        with self.assertRaises(Hold):self.w.admit(C2,SOURCE,a if False else None)
+        with self.assertRaises(Hold):self.w.admit(C2,SOURCE,None)
         b=self.second(a)
         self.assertEqual(b["body"]["seq"],2)
 
