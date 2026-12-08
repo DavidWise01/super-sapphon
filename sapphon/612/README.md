@@ -146,3 +146,7 @@ Exact frozen 589 source identities:
 ```
 
 **Execution after archive recovery:** supply an original file to `python sapphon/612/admit_original612u.py live566.py /path/to/live566.py` (or `recovery569.py`), check for `VERIFIED_ORIGINAL_BYTES`, then explicitly install using `--install` and publish it as an exact-byte source artifact. Rerun 612T targeted import closure, then original SAPPHON-610 and 612 mTLS integration; release remains HOLD until genuine independently administered custody and externally retained highwater are evidenced.
+
+### Observed SAPPHON-612U CI outcome
+
+[GitHub Actions run 48099313749](https://github.com/DavidWise01/super-sapphon/actions/runs/48099313749) completed **SUCCESS** for the exact-byte archive admission tests. The 10-case suite verifies rejection of forged, missing, or altered source candidates; it does not establish the availability of the missing original 566/569 files, and does not run the 610/612 mTLS journal integration. **Finality HOLD remains unchanged.**
