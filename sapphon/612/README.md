@@ -171,3 +171,28 @@ python sapphon/612/archive_scan612v.py /path/to/sapphon-archive.zip
 ```
 
 An archive containing both verified original entries reports `EXACT_MATCH`; otherwise it exits nonzero and preserves `HOLD`. A discovery report is not permission to release independent custody.
+
+
+## SAPPHON-612W — Split-Archive Original Source Reconciliation (2026-12-08)
+
+**13/13 hostile multi-archive tests PASS; original 566/569 source availability and independent finality HOLD.**
+
+The original SAPPHON-566/569 publication commits point to README/HTML records, not the original Python source. Library exact-title searches, retained release-folder checks and connected Drive name searches did not locate `live566.py` or `recovery569.py`. The previously frozen SAPPHON-589 manifest continues to establish only their *expected* SHA-256 values, not their recovered bytes.
+
+SAPPHON-612W adds [`archive_batch612w.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/archive_batch612w.py) to reconcile **multiple independently named ZIP archives** rather than require both missing files within the same archive. Each ZIP undergoes the existing SAPPHON-612V path, member-count, symlink, encryption and bounded-expansion checks. The reconciler hashes each original ZIP, authenticates embedded candidate bytes against the frozen SAPPHON-589 manifest, and returns one provenance record per exact match: archive path, ZIP SHA-256, inner member, original SHA-256 and original byte count. **Every altered candidate named as a target causes HOLD, even if another archive carries a valid copy.** The tool neither executes nor installs recovered source.
+
+The [13-case adversarial suite](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/test_archive_batch612w.py) includes two separate archive inputs, one missing original, counterfeit copies, a correct original plus conflicting fake, duplicate authentic copies, corrupt and traversal ZIPs, symlink archive paths, excessive archive size/count, empty archive sets, exact ZIP fingerprints and source immutability. Positive controls are the separately verified SAPPHON-492 and 570 source bytes, **not** reconstructed SAPPHON-566 or 569 evidence.
+
+The new [SAPPHON-612W CI workflow](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612w.yml) was executed in [GitHub Actions run 48104318853](https://github.com/DavidWise01/super-sapphon/actions/runs/48104318853) and completed **SUCCESS** with the 13-case suite. This verifies the acquisition/reconciliation algorithm, not actual recovery of the missing 566/569 source.
+
+### Operator route when original ZIP archives are found
+
+```bash
+PYTHONPATH=sapphon/612 python sapphon/612/archive_batch612w.py \
+  /trusted/archive/sapphon566.zip /trusted/archive/sapphon569.zip \
+  --output /trusted/verification/sapphon612w-evidence.json
+```
+
+An `EXACT_SOURCE_SET` result means authentic 566 and 569 candidate bytes were found and matched expected SHA-256 values. The script does not auto-create historical source files. The existing `admit_original612u.py` gate must verify and separately install their exact bytes before rerunning `closure612t.py`, then the original SAPPHON-610/612 native mTLS tests. Finality remains HOLD until independently operated, durable external custody is actually demonstrated.
+
+**Next natural bound — SAPPHON-612X:** authenticated original-archive receipt intake and original-module restoration, gated by exact digest and strict no-overwrite. Never promote documentary evidence or synthetic fixtures to independent custody.
