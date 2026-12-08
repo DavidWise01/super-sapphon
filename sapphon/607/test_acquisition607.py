@@ -25,7 +25,7 @@ class Acquisition607Tests(MultiEpoch605Tests):
         self.acquirer=Ed25519PrivateKey.generate()
         self.source_bundle=self.build_original_598()
         self.bundle=self.build_epoch_bundle(self.source_bundle)
-        self.source_tip=digest(self.source_bundle)
+        self.source_tip=digest(self.source_bundle['source'])
         # Initialize and populate an actual accepted598 SQLite schema.
         ExternalAcceptance598(self.source_path,self.keeper,public(self.adopter),
                               public(self.verifier),self.trust['enrollment'],ZERO)
