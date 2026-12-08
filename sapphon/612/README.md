@@ -250,3 +250,10 @@ The [18-case adversarial suite](https://github.com/DavidWise01/super-sapphon/blo
 The remote GitHub API and repository checkout still belong to the same GitHub administrative domain. **Transport/byte parity is not independent custody or durable external finality.** Unlike the earlier 612Y pure byte comparator, this phase reaches an actual GitHub API. Promotion is confined to 492/570 historical controls; SAPPHON-566/569 original-source recovery and the original 610/612 witness integration remain explicitly unqualified.
 
 **Next natural bound — SAPPHON-613:** externally controlled (not source-repository-controlled) historical Git receipt custody, highwater and cross-session rollback verification, but only with a demonstrably separate operator and authentic source bytes. Do not simulate an independent custodian.
+
+
+### Observed SAPPHON-612Z hosted qualification
+
+[GitHub Actions run 48113496780](https://github.com/DavidWise01/super-sapphon/actions/runs/48113496780) concluded **SUCCESS**: frozen 492/570 SHA-256 controls PASS; 18/18 adversarial API-protocol tests PASS; **actual authenticated GitHub Contents API plus Git Blob API** readback PASS at the pinned triggering commit `9ad933749b9e5fd1d6d6f42642fa406cf4028759`. Exact original content SHA-256 and Git blob SHA-1 matched for both existing original source paths. The readback produced `AUTHENTICATED_SAME_REPO_BYTE_PARITY` with `witness_integration: HOLD`; the JSON is retained as [Actions artifact 16191247198](https://github.com/DavidWise01/super-sapphon/actions/runs/48113496780/artifacts/16191247198).
+
+Unlike the mocked 612Y byte comparator, the 612Z job actually contacted GitHub REST endpoints under the Actions bearer identity and compared **separate Contents and Blob API payloads**. This is a genuine hosted byte-parity result, **not independent custody, independently retained highwater or the missing original 566/569 source acquisition**. The SAPPHON-610/612 original journal integration remains HOLD.
