@@ -106,3 +106,25 @@ Locate original `recovery569.py` and `live566.py` from the SAPPHON-589 manifest 
 ### Observed hosted qualification
 
 [SAPPHON-612S GitHub Actions run 48094802906](https://github.com/DavidWise01/super-sapphon/actions/runs/48094802906) concluded **SUCCESS**. The original SAPPHON-492 and 570 source hash checks passed against the SAPPHON-589 frozen manifest, and the original 492 test runner passed under hosted Python 3.13. This is the first observed hosted qualification of the restored historical 492 module; it does **not** release the original witness integration HOLD.
+
+
+## SAPPHON-612T — Targeted Original-Witness Dependency Closure (2026-12-08)
+
+**EXACT QUALIFICATION: HOLD, two unpublished original modules.**
+
+[GitHub Actions 48097833845](https://github.com/DavidWise01/super-sapphon/actions/runs/48097833845) executed a **targeted transitive import graph** from `test_server612`, `server612`, `witness610`, and `test_witness610`. It resolved **38 modules**, traced **104 import edges**, and found **exactly two missing original module names**: `live566` and `recovery569`. No source syntax errors or ambiguous duplicate module names were found in this closure. The full [CI evidence artifact](https://github.com/DavidWise01/super-sapphon/actions/runs/48097833845/artifacts/16184496729) preserves the machine-readable closure and the exact frozen-SHA check results.
+
+The frozen SAPPHON-589 SHA256SUMS manifest pins:
+
+```
+7e6611913cfe01535eb43340f024b47933bf422709f168b28c19e8e8727ed065  live566.py
+5ac9ca662960155b5cd4030607e5bc8bee9c8cf9d38d69485c7234bb3a8f0a5f  recovery569.py
+```
+
+Both expected GitHub source paths, `sapphon/566/live566.py` and `sapphon/569/recovery569.py`, returned NOT_FOUND. Searches of exact Library file titles did not surface their source bytes. These names must **not** be populated by guessed replacements. Original `succession492.py` and `atomic570.py` passed exact SHA256 verification in this same targeted audit.
+
+Source: [`closure612t.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/closure612t.py); execution: [`sapphon612t.yml`](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612t.yml).
+
+The broader 492–612 preflight's 52 edges/25 names include historically unrelated branches and are **not** the current target-closure blocker. After authentic 566/569 source bytes are found and checked against these SHA-256 fingerprints, rerun the 612T closure, followed by original 610 and 612 native mTLS integration. Continue AUTHORITY HOLD until native parity, independent custody and externally retained highwater are actually verified.
+
+**SAPPHON-611 14/14 PASS, SAPPHON-492 20/20 PASS and two verified historical digests remain separate, valid results. SAPPHON-612 integration is still unqualified.**
