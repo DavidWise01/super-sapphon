@@ -128,3 +128,21 @@ Source: [`closure612t.py`](https://github.com/DavidWise01/super-sapphon/blob/mai
 The broader 492–612 preflight's 52 edges/25 names include historically unrelated branches and are **not** the current target-closure blocker. After authentic 566/569 source bytes are found and checked against these SHA-256 fingerprints, rerun the 612T closure, followed by original 610 and 612 native mTLS integration. Continue AUTHORITY HOLD until native parity, independent custody and externally retained highwater are actually verified.
 
 **SAPPHON-611 14/14 PASS, SAPPHON-492 20/20 PASS and two verified historical digests remain separate, valid results. SAPPHON-612 integration is still unqualified.**
+
+
+## SAPPHON-612U — Exact Original Archive Admission (2026-12-08)
+
+**Original 566/569 source still HOLD.** A search of named Library artifacts, GitHub's tracked source paths, the commit records that published 566/569 reference READMEs, and historical GitHub Actions runs did not yield the exact `live566.py` or `recovery569.py` bytes. Historical documentation states both were delivered inside prior conversation reference archives; documentation and hashes alone are not the original executable bytes. The SAPPHON-589 frozen SHA-256 values remain the admission trust roots.
+
+The new [`admit_original612u.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/admit_original612u.py) refuses any supplied 566/569 candidate unless its byte SHA-256 exactly matches the SAPPHON-589 frozen `SHA256SUMS` entry. It is **read-only by default**, rejects symlinks and missing sources, never substitutes generated code, and supports explicit `--install` only after exact digest verification, with exclusive creation to prevent overwriting existing historical files.
+
+The [10-case adversarial suite](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/612/test_admit_original612u.py) tests exact authentic SAPPHON-492 source as an independent positive control, forged 566 and 569 candidates, missing file, symlink, substituted manifest, exact-once installation, missing manifest, read-only mode, and unknown source identity. **Its positive test does not claim to have found either missing 566/569 source.** The [`sapphon612u.yml` workflow](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612u.yml) runs these checks with a frozen original 492 SHA gate.
+
+Exact frozen 589 source identities:
+
+```text
+7e6611913cfe01535eb43340f024b47933bf422709f168b28c19e8e8727ed065  live566.py
+5ac9ca662960155b5cd4030607e5bc8bee9c8cf9d38d69485c7234bb3a8f0a5f  recovery569.py
+```
+
+**Execution after archive recovery:** supply an original file to `python sapphon/612/admit_original612u.py live566.py /path/to/live566.py` (or `recovery569.py`), check for `VERIFIED_ORIGINAL_BYTES`, then explicitly install using `--install` and publish it as an exact-byte source artifact. Rerun 612T targeted import closure, then original SAPPHON-610 and 612 mTLS integration; release remains HOLD until genuine independently administered custody and externally retained highwater are evidenced.
