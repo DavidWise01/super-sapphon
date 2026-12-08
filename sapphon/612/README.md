@@ -82,3 +82,22 @@ The missing module is referenced not just by SAPPHON-610/612 but by SAPPHON-589�
 5. Preserve `AUTHORITY HOLD` until independently administered custodial retention is separately proved.
 
 The preflight result is **33 missing import edges for one missing source module**, not 33 missing files. It does not prove that the original source never existed outside the currently checked repository; it only proves it was absent from this Git checkout at the tested commit.
+
+
+## SAPPHON-612S — Frozen Original 492/570 Source Recovery (December 8, 2026)
+
+**Original SHA-256 source-identity gates PASS.** The previously unpublished SAPPHON-492 source was recovered as an original ChatGPT Library artifact, not reverse-engineered. The exact 9,587-byte `succession492.py` matches SAPPHON-589's published SHA256SUMS value `b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f`. Its original Git blob fingerprint, independently computed from the Library file, matches the published Git blob `f67a27d166a6d8d778182122ac99651115d20f71`. Source is restored as [`sapphon/492/succession492.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/492/succession492.py).
+
+The next missing dependency `atomic570.py` was also recovered from the Library as an exact **6,188-byte original file**, matching the published SAPPHON-589 manifest SHA-256 `41e97b9129821ed2494b694a89b7b335d369dae885c3fe12a81ec4aa4096c7ba`. The exact Git blob fingerprint is `b9d7193cf7e97c0ce8b23547e65c961b42eaaaf2`. Source is restored at [`sapphon/570/atomic570.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/570/atomic570.py).
+
+Original [`test_succession492.py`](https://github.com/DavidWise01/super-sapphon/blob/main/sapphon/492/test_succession492.py) was recovered separately from the Library; source SHA-256 `c832006690a7b07852d0c87fa4103aff6fb36602695db1788bc2fc8b6b77b340`, Git blob `a5fe87e95813bc91d5babcdc63e825e4934dc1b4`. **Local native execution: 20/20 tests PASS**, using the original `succession492.py` and cryptography. This is reference-source qualification, not independent release finality.
+
+### Remaining inherited dependency chain
+
+The new [SAPPHON-612S original-witness integration workflow](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612.yml) successfully checked the original 492 digest and cleared the previously missing `succession492` import. It then failed on an additional original missing dependency, `atomic570`, reached via the historical 589→570 import chain. After its exact original restoration, the broadened SAPPHON-492–612 dependency preflight identified **52 unresolved import edges across 25 module names**, including `recovery569`, `live566` and earlier 508–546 modules not all used by SAPPHON-612. No ad-hoc substitute modules were introduced.
+
+The source-identity checks for both restored modules are enforced by the new [`sapphon612s.yml` workflow](https://github.com/DavidWise01/super-sapphon/blob/main/.github/workflows/sapphon612s.yml). The full-chain `sapphon612.yml` remains intentionally on HOLD while missing original imports are unresolved. The 492 source tests are a **separate qualification**, not evidence that SAPPHON-612 witness integration is complete.
+
+### Next exact source recovery bound
+
+Locate original `recovery569.py` and `live566.py` from the SAPPHON-589 manifest / retained Library source, verify exact frozen SHA-256 and Git blob identities, then rerun a **targeted dependency closure** for the original 610/612 witness before unrelated historical branch suites. Stop on missing authoritative source or failing native test; independent custodial finality remains HOLD.
