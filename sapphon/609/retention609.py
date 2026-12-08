@@ -5,6 +5,7 @@ The original 607 receipt and the 608 documentary recovery response are never
 reconstructed. An independent signer/key can be ENROLLED, but running separate
 local SQLite databases does NOT demonstrate independent administration.
 """
+import hashlib
 import json
 import sqlite3
 from contextlib import closing
@@ -128,7 +129,7 @@ class RetainedHighwater609:
                         recovery_probe_hash=digest(probe),
                         exact_original_receipt_sha256=digest(recovered["acquisition_receipt"]),
                         exact_recovery_envelope_sha256=digest(recovered["recovery_envelope"]),
-                        retained_evidence_sha256=digest(raw_result),
+                        retained_evidence_sha256=hashlib.sha256(raw_result).hexdigest(),
                         source_598_tip=info["source_598_tip"],
                         source_605_tip=info["source_605_tip"],
                         source_606_tip=info["source_606_tip"],
@@ -184,7 +185,7 @@ class RetainedHighwater609:
                 recovery_probe_hash=digest(recovery_probe),
                 exact_original_receipt_sha256=digest(recovered["acquisition_receipt"]),
                 exact_recovery_envelope_sha256=digest(recovered["recovery_envelope"]),
-                retained_evidence_sha256=digest(canonical(recovered)),
+                retained_evidence_sha256=hashlib.sha256(canonical(recovered)).hexdigest(),
                 source_598_tip=info["source_598_tip"],
                 source_605_tip=info["source_605_tip"],
                 source_606_tip=info["source_606_tip"],
@@ -228,7 +229,7 @@ def verify_custody609(receipt, custody_public, expected_prior_custody_tip,
             or b.get("recovery_probe_hash") != digest(recovery_probe)
             or b.get("exact_original_receipt_sha256") != digest(recovered["acquisition_receipt"])
             or b.get("exact_recovery_envelope_sha256") != digest(recovered["recovery_envelope"])
-            or b.get("retained_evidence_sha256") != digest(canonical(recovered))
+            or b.get("retained_evidence_sha256") != hashlib.sha256(canonical(recovered)).hexdigest()
             or b.get("source_598_tip") != info["source_598_tip"]
             or b.get("source_605_tip") != info["source_605_tip"]
             or b.get("source_606_tip") != info["source_606_tip"]
