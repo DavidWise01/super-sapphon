@@ -1,0 +1,27 @@
+name: SAPPHON-607 original keeper acquisition qualification
+on:
+  push:
+    paths:
+      - 'sapphon/598/**'
+      - 'sapphon/603/**'
+      - 'sapphon/605/**'
+      - 'sapphon/606/**'
+      - 'sapphon/607/**'
+      - '.github/workflows/sapphon607.yml'
+  workflow_dispatch:
+jobs:
+  original-keeper-acquisition:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install cryptography
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Run original keeper acquisition qualification
+        env:
+          PYTHONPATH: ${{ github.workspace }}/sapphon/492:${{ github.workspace }}/sapphon/592:${{ github.workspace }}/sapphon/593:${{ github.workspace }}/sapphon/594:${{ github.workspace }}/sapphon/595:${{ github.workspace }}/sapphon/596:${{ github.workspace }}/sapphon/597:${{ github.workspace }}/sapphon/598:${{ github.workspace }}/sapphon/603:${{ github.workspace }}/sapphon/604:${{ github.workspace }}/sapphon/605:${{ github.workspace }}/sapphon/606:${{ github.workspace }}/sapphon/607
+        run: python sapphon/607/test_acquisition607.py
