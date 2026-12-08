@@ -87,7 +87,7 @@ class BoundedNonceIndex606:
         while True:
             batch=cur.fetchmany(self.batch_size)
             if not batch: break
-            for ordinal,previous,tip,source_tip,raw_e,raw_605,nonce_digest,raw_receipt in batch:
+            for ordinal,previous,tip,source_tip,source_605_previous,raw_e,raw_605,nonce_digest,raw_receipt in batch:
                 try:
                     bundle=json.loads(raw_e); src_receipt=json.loads(raw_605)
                     cert=json.loads(raw_receipt)
@@ -95,7 +95,7 @@ class BoundedNonceIndex606:
                     source_body=check(src_receipt,self.admission605_public)
                     if (source_body.get("protocol")!="SAPPHON-605-persistent-challenge-v1"
                         or source_body.get("ordinal")!=count+1
-                        or source_body.get("source_tip")!=info["source_tip"]
+                        or source_body.get("previous_admission_tip")!=state["source_605_tip"]\n                or source_body.get("previous_source_tip")!=state["predecessor"]["source"]\n                or source_body.get("source_tip")!=info["source_tip"]
                         or source_body.get("witness_a_tip")!=info["a"]["witness_tip"]
                         or source_body.get("witness_b_tip")!=info["b"]["witness_tip"]):
                         raise Hold("source 605 admission receipt mismatch")
@@ -121,7 +121,7 @@ class BoundedNonceIndex606:
                         "a":info["a"]["witness_tip"],"b":info["b"]["witness_tip"],
                         "transcript_a":info["a"]["response_tip"],
                         "transcript_b":info["b"]["response_tip"]}
-                    prior=tip; count+=1
+                    prior=tip; prior_605=source_tip; count+=1
                 except (KeyError,TypeError,ValueError) as exc:
                     raise Hold("malformed bounded-index ancestry") from exc
         nonce_count=db.execute("SELECT COUNT(*) FROM nonce606").fetchone()[0]
@@ -131,7 +131,7 @@ class BoundedNonceIndex606:
             ON e.ordinal=n.epoch WHERE e.ordinal IS NULL""").fetchone()[0]
         if orphan: raise Hold("orphaned nonce index entry")
         if prior!=pinned: raise Hold("external bounded-index highwater mismatch")
-        return {"count":count,"tip":prior,"predecessor":predecessor}
+        return {"count":count,"tip":prior,"predecessor":predecessor,"source_605_tip":prior_605}
 
     def audit(self):
         with closing(sqlite3.connect(self.path,timeout=5)) as db:
@@ -169,7 +169,7 @@ class BoundedNonceIndex606:
                 response_b_tip=info["b"]["response_tip"],
                 enrollment_digest=self.trust["enrollment"],index_public=self.pk)
             receipt=sign(self.key,body); tip=sha(receipt)
-            db.execute("INSERT INTO epochs606 VALUES(?,?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO epochs606 VALUES(?,?,?,?,?,?,?,?,?)",
                 (ordinal,state["tip"],tip,sha(source_605_receipt),canon(bundle),
                  canon(source_605_receipt),d,canon(receipt)))
             self.interrupt("before_commit")
