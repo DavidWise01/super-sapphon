@@ -1,0 +1,43 @@
+name: SAPPHON-612Z authenticated GitHub commit and blob readback
+on:
+  push:
+    paths:
+      - 'sapphon/612/github_readback612z.py'
+      - 'sapphon/612/test_github_readback612z.py'
+      - '.github/workflows/sapphon612z.yml'
+  workflow_dispatch:
+jobs:
+  original-byte-remote-readback:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native exact historical source digest admission
+        run: |
+          echo 'b436dae96a594c83cd2ee528869434ed458b221dfbfb6db1a82066e4b1c6571f  sapphon/492/succession492.py' | sha256sum -c -
+          echo '41e97b9129821ed2494b694a89b7b335d369dae885c3fe12a81ec4aa4096c7ba  sapphon/570/atomic570.py' | sha256sum -c -
+      - name: Run 18 adversarial GitHub API readback protocol tests
+        env:
+          PYTHONPATH: sapphon/612
+        run: |
+          python -m compileall -q sapphon/612/github_readback612z.py sapphon/612/test_github_readback612z.py
+          python -W error::ResourceWarning sapphon/612/test_github_readback612z.py
+      - name: Read actual pinned commit, source paths and raw Git blobs via authenticated GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          python sapphon/612/github_readback612z.py --commit "$EXPECTED_COMMIT" > sapphon612z-readback.json
+          cat sapphon612z-readback.json
+      - name: Retain authenticated exact-byte verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sapphon612z-remote-byte-parity
+          path: sapphon612z-readback.json
+          if-no-files-found: ignore
