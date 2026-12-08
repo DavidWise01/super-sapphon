@@ -1,0 +1,29 @@
+name: SAPPHON-612T targeted original witness dependency closure
+on:
+  push:
+    paths:
+      - 'sapphon/612/closure612t.py'
+      - '.github/workflows/sapphon612t.yml'
+  workflow_dispatch:
+jobs:
+  original-import-closure:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Audit original 610/612 transitive dependency and immutable SHA256
+        shell: bash
+        run: |
+          set -o pipefail
+          python sapphon/612/closure612t.py | tee sapphon612t-closure.json
+      - name: Preserve all observed original dependency errors
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sapphon612t-closure
+          path: sapphon612t-closure.json
+          if-no-files-found: error
