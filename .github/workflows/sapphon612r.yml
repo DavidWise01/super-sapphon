@@ -1,0 +1,28 @@
+name: SAPPHON-612R historical dependency provenance preflight
+on:
+  push:
+    paths:
+      - 'sapphon/612/provenance_preflight612.py'
+      - '.github/workflows/sapphon612r.yml'
+  workflow_dispatch:
+jobs:
+  audit-original-upstream:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Inventory tracked original Python source and unresolved imports
+        shell: bash
+        run: |
+          set -o pipefail
+          python sapphon/612/provenance_preflight612.py | tee sapphon612r-provenance.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sapphon612r-provenance
+          path: sapphon612r-provenance.json
+          if-no-files-found: warn
