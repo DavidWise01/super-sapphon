@@ -95,6 +95,7 @@ class Bundle612XTests(unittest.TestCase):
     def test_10_altered_receipt_detected_on_reopen(self):
         self.commit()
         p=self.output/"originals612x/receipt.json"
+        p.unlink()
         p.write_bytes(b'{"status":"forged"}')
         with self.assertRaisesRegex(Hold,"replaced"):
             self.audit()
@@ -102,6 +103,7 @@ class Bundle612XTests(unittest.TestCase):
     def test_11_altered_original_source_detected_on_reopen(self):
         self.commit()
         p=self.output/"originals612x/atomic570.py"
+        p.unlink()
         p.write_bytes(b"modified")
         with self.assertRaisesRegex(Hold,"substituted"):
             self.audit()
