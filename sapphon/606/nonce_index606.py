@@ -107,8 +107,11 @@ class BoundedNonceIndex606:
                         or source_605_previous!=prior_605
                         or source_body.get("previous_source_tip")!=expected_source_previous
                         or source_body.get("source_tip")!=info["source_tip"]
+                        or source_body.get("evidence_sha256")!=sha(raw_evidence)
                         or source_body.get("witness_a_tip")!=info["a"]["witness_tip"]
-                        or source_body.get("witness_b_tip")!=info["b"]["witness_tip"]):
+                        or source_body.get("witness_b_tip")!=info["b"]["witness_tip"]
+                        or source_body.get("response_a_tip")!=info["a"]["response_tip"]
+                        or source_body.get("response_b_tip")!=info["b"]["response_tip"]):
                         raise Hold("original 605 admission chain mismatch")
                     nonce_count,index_digest=self._index_digest(db,count+1)
                     if nonce_count!=2 or index_digest!=nonce_digest:
@@ -167,8 +170,11 @@ class BoundedNonceIndex606:
                 or source_body.get("previous_admission_tip")!=state["source_605_tip"]
                 or source_body.get("previous_source_tip")!=state["predecessor"]["source"]
                 or source_body.get("source_tip")!=info["source_tip"]
+                or source_body.get("evidence_sha256")!=sha(canon(bundle))
                 or source_body.get("witness_a_tip")!=info["a"]["witness_tip"]
-                or source_body.get("witness_b_tip")!=info["b"]["witness_tip"]):
+                or source_body.get("witness_b_tip")!=info["b"]["witness_tip"]
+                or source_body.get("response_a_tip")!=info["a"]["response_tip"]
+                or source_body.get("response_b_tip")!=info["b"]["response_tip"]):
                 raise Hold("signed 605 receipt does not match supplied original evidence")
             rows=self._rows(bundle,info,ordinal)
             for item in rows:
