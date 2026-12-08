@@ -56,7 +56,7 @@ class Integration601Tests(Acceptance598Tests):
         source,ca,cb,sa,sb,qa,qb,ra,rb=data
         return verify_pair601(source,qa,ra,qb,rb,ca,cb,
             public(self.keeper),digest(self.cp),source['original_tip'],
-            pub(self.key_a),pub(self.key_b),'custodian-A','custodian-B',
+            pub(self.key_a),pub(self.key_b),public(self.verifier),'custodian-A','custodian-B',
             sha(ca),sha(cb),ZERO,ZERO)
 
     def test_601_01_original_598_sqlite_parity(self):
