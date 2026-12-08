@@ -12,9 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TARGETS = [ROOT / "sapphon" / str(n) for n in range(589, 613)]
-EXTRA = [ROOT / "sapphon" / "492"]
-SCAN = TARGETS + EXTRA
+SCAN = [ROOT / "sapphon" / str(n) for n in range(492, 613)]
 THIRD_PARTY = {"cryptography", "pytest", "requests", "numpy", "cffi", "hypothesis"}
 BUILTINS = set(sys.stdlib_module_names) | {"__future__"}
 
