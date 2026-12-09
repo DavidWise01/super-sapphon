@@ -1,4 +1,4 @@
-"""SAPPHON-634: 122 inherited historical controls + 18 strict highwater challenge cases.
+"""SAPPHON-634: 178 inherited historical controls + 18 strict highwater challenge cases.
 
 One CI administrator owns all keys, journals and retained pins. Independent
 external finality remains HOLD even when this local suite passes.
@@ -137,7 +137,7 @@ class Custody634Tests(CustodyResponseHighwater633Tests):
                          self.client634.public_key(),self.signed633)
         self.restart634()
 
-    def test_195_successor_630_highwater_preserves_ancestry(self):
+    def test_195_successor_633_highwater_preserves_ancestry(self):
         original,tip1=self.ready634()
         a=self.ask634()["receipt"]
         b=self.deliver632(ORIGINAL_Q2,original)["receipt"]
