@@ -27,110 +27,110 @@ class VerifierAckHighwater630Tests(FrozenVerifier629Tests):
             self.retained630,"verifier-ack-witness-630",self.highkey630,self.export629,
             "retained-verifier-628",self.verifier_key628.public_key(),self.client_key628.public_key()
         )
-    def first_checkpoint(self):
+    def first_checkpoint630(self):
         receipt=self.deliver629()["receipt"]
         cp=self.signed630.issue(1)["tip"]
         return receipt,cp
-    def both_checkpoints(self):
-        a,cp1=self.first_checkpoint()
+    def both_checkpoints630(self):
+        a,cp1=self.first_checkpoint630()
         b=self.deliver629(C2,a)["receipt"]
         cp2=self.signed630.issue(2,cp1,H(raw(a)))["tip"]
         return a,b,cp1,cp2
 
     def test_105_first_signed_highwater_exact_original(self):
-        a,cp=self.first_checkpoint()
+        a,cp=self.first_checkpoint630()
         result=self.signed630.audit(1,cp,source_journal=self.f629)
         self.assertEqual(result["ack_sha256"],H(raw(a)))
         self.assertEqual(result["status"],"EXACT_SIGNED_RESPONSE_HIGHWATER")
 
     def test_106_restarted_cross_session_readback(self):
-        _,cp=self.first_checkpoint();self.restart629()
+        _,cp=self.first_checkpoint630();self.restart629()
         reopened=FrozenVerifierHighwater630(
             self.retained630,"verifier-ack-witness-630",self.highkey630,self.export629,
             "retained-verifier-628",self.verifier_key628.public_key(),self.client_key628.public_key())
         self.assertEqual(reopened.audit(1,cp,source_journal=self.f629)["tip"],cp)
 
     def test_107_two_historical_checkpoints(self):
-        a,b,cp1,cp2=self.both_checkpoints()
+        a,b,cp1,cp2=self.both_checkpoints630()
         result=self.signed630.audit(2,cp2,cp1,H(raw(a)),self.f629)
         self.assertEqual(result["ack_sha256"],H(raw(b)))
 
     def test_108_current_checkpoint_rollback_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         with self.assertRaisesRegex(Hold,"current highwater rollback"):
             self.signed630.audit(1,"f"*64,source_journal=self.f629)
 
     def test_109_missing_response_export_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         ack_path629(self.export629,1).unlink()
         with self.assertRaisesRegex(Hold,"original signed response export missing"):
             self.signed630.audit(1,cp,source_journal=self.f629)
 
     def test_110_substituted_response_export_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         p=ack_path629(self.export629,1);p.unlink();p.write_bytes(b"substitution")
         with self.assertRaises(Hold):self.signed630.audit(1,cp)
 
     def test_111_symlinked_response_export_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         p=ack_path629(self.export629,1);other=self.root/"outside627";other.write_bytes(p.read_bytes())
         p.unlink();p.symlink_to(other)
         with self.assertRaises(Hold):self.signed630.audit(1,cp)
 
     def test_112_missing_signed_checkpoint_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         checkpoint_path(self.retained630,self.signed630.identity,1).unlink()
         with self.assertRaisesRegex(Hold,"retained highwater missing"):
             self.signed630.audit(1,cp)
 
     def test_113_substituted_signed_checkpoint_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         p=checkpoint_path(self.retained630,self.signed630.identity,1)
         p.unlink();p.write_bytes(b"forged")
         with self.assertRaises(Hold):self.signed630.audit(1,cp)
 
     def test_114_symlinked_signed_checkpoint_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         p=checkpoint_path(self.retained630,self.signed630.identity,1)
         backup=self.root/"saved627";backup.write_bytes(p.read_bytes())
         p.unlink();p.symlink_to(backup)
         with self.assertRaises(Hold):self.signed630.audit(1,cp)
 
     def test_115_new_signing_key_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         imposter=FrozenVerifierHighwater630(self.retained630,self.signed630.identity,
                     Ed25519PrivateKey.generate(),self.export629,
                     "retained-verifier-628",self.verifier_key628.public_key(),self.client_key628.public_key())
         with self.assertRaises(Hold):imposter.audit(1,cp)
 
     def test_116_duplicate_checkpoint_ordinal_denied(self):
-        self.first_checkpoint()
+        self.first_checkpoint630()
         with self.assertRaisesRegex(Hold,"already exists"):self.signed630.issue(1)
 
     def test_117_second_without_predecessor_pins_denied(self):
-        a,cp=self.first_checkpoint()
+        a,cp=self.first_checkpoint630()
         self.deliver629(C2,a)
         with self.assertRaisesRegex(Hold,"trusted previous"):
             self.signed630.issue(2)
 
     def test_118_wrong_predecessor_digest_denied(self):
-        a,cp=self.first_checkpoint()
+        a,cp=self.first_checkpoint630()
         self.deliver629(C2,a)
         with self.assertRaises(Hold):self.signed630.issue(2,"f"*64,H(raw(a)))
 
     def test_119_wrong_prior_signed_response_denied(self):
-        a,cp=self.first_checkpoint()
+        a,cp=self.first_checkpoint630()
         self.deliver629(C2,a)
         with self.assertRaises(Hold):self.signed630.issue(2,cp,"f"*64)
 
     def test_120_replaced_source_journal_denied(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         self.f629.db.execute("DELETE FROM consumed")
         with self.assertRaisesRegex(Hold,"journal rollback"):
             self.signed630.audit(1,cp,source_journal=self.f629)
 
     def test_121_older_valid_source_snapshot_denied(self):
-        a,cp1=self.first_checkpoint()
+        a,cp1=self.first_checkpoint630()
         old=self.root/"old630.db"
         with closing(sqlite3.connect(old)) as db:self.f629.db.backup(db)
         b=self.deliver629(C2,a)["receipt"]
@@ -147,7 +147,7 @@ class VerifierAckHighwater630Tests(FrozenVerifier629Tests):
             self.signed630.audit(2,cp2,cp1,H(raw(a)),self.f629)
 
     def test_122_independent_operator_stays_hold(self):
-        _,cp=self.first_checkpoint()
+        _,cp=self.first_checkpoint630()
         self.assertEqual(self.signed630.audit(1,cp)["independent_custody"],"HOLD")
 
 def load_tests(loader,tests,pattern):
