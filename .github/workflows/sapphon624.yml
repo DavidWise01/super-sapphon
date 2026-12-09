@@ -1,0 +1,26 @@
+name: SAPPHON-624 signed retained acknowledgment highwater
+on:
+  push:
+    paths:
+      - 'sapphon/624/**'
+      - '.github/workflows/sapphon624.yml'
+  workflow_dispatch:
+jobs:
+  retained-ack-highwater:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 verifier
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Run 22 historical acknowledgment highwater checks
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624
+        run: |
+          python -m compileall -q sapphon/624/ack_highwater624.py sapphon/624/test_ack_highwater624.py
+          python -W error::ResourceWarning sapphon/624/test_ack_highwater624.py
