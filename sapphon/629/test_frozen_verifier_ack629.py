@@ -46,6 +46,18 @@ class FrozenVerifier629Tests(Challenge628Tests):
             self.deliver629(interrupt=stop)
         return self.f629.latest()[2]
 
+    def test_81_old_valid_sqlite_snapshot_denied(self):
+        # The 628 test destructively replaces its SQLite file. Close this
+        # phase's second connection first: open WAL handles invalidate the
+        # restored snapshot and obscure the intended highwater assertion.
+        self.f629.close();self.f629=None
+        super().test_81_old_valid_sqlite_snapshot_denied()
+
+    def test_82_deleted_sqlite_journal_denied_with_signed_prior(self):
+        # Isolate the inherited deleted-DB adversarial fixture in the same way.
+        self.f629.close();self.f629=None
+        super().test_82_deleted_sqlite_journal_denied_with_signed_prior()
+
     def test_85_original_signed_ack_bytes_exact(self):
         self.ready();r=self.deliver629()
         self.assertEqual(r["status"],"NEW_EXACT")
