@@ -28,6 +28,8 @@ class VerifierAckHighwater630Tests(FrozenVerifier629Tests):
             "retained-verifier-628",self.verifier_key628.public_key(),self.client_key628.public_key()
         )
     def first_checkpoint630(self):
+        # Establish the authentic inherited 627 pin before SAPPHON-629 admission.
+        self.ready()
         receipt=self.deliver629()["receipt"]
         cp=self.signed630.issue(1)["tip"]
         return receipt,cp
