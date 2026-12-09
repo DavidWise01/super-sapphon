@@ -18,7 +18,7 @@ class Custody635Tests(Custody634Tests):
     def ask635(self,nonce=Q1,previous=None,pin=None):
         tip=self.current633
         prior=GENESIS if previous is None else H(raw(previous))
-        sequence=1 if previous is None else 2
+        sequence=1  # signed 633 source ordinal remains 1; 634 response sequence advances
         signature=sign_request(self.client634,nonce,sequence,tip,prior)
         return self.guard.respond(self.pin if pin is None else pin,nonce,
                 sequence,tip,signature,previous,
