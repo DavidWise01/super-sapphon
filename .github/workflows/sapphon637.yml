@@ -1,0 +1,25 @@
+name: SAPPHON-637 retained witness rollback qualification
+on:
+  push:
+    paths:
+      - 'sapphon/637/**'
+      - '.github/workflows/sapphon637.yml'
+  workflow_dispatch:
+jobs:
+  signed-witness:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and qualify 220 inherited plus witness tests
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624:sapphon/625:sapphon/626:sapphon/627:sapphon/628:sapphon/629:sapphon/630:sapphon/631:sapphon/632:sapphon/633:sapphon/634:sapphon/635:sapphon/636:sapphon/637
+        run: |
+          python -m compileall -q sapphon/637
+          python -W error::ResourceWarning sapphon/637/test_witness_highwater637.py
