@@ -86,20 +86,6 @@ class Challenge625Tests(unittest.TestCase):
         self.svc.close()
         self.svc=CustodyChallenge625(self.path,WIT,self.server,self.client.public_key(),self.high)
 
-    def second_highwater(self):
-        sig=signed_request(self.ackkey,N2,self.service.latest()[2]["body"]["seal_sha256"],H(raw(self.a)))
-        b=self.service.consume623(self.ver,self.service_seal() if False else self._frozen(),
-                  self._seal_directory(),1,self.ver.tip()[1],
-                  self.service.latest()[2]["body"]["seal_sha256"],N2,sig,self.a)["receipt"]
-        tip2=self.high.issue(2,self.tip1,H(raw(self.a)))["tip"]
-        return b,tip2
-
-    def _seal_directory(self):return self.root/"seals"
-    def _frozen(self):
-        # signer identity need not be the signing key for audits, but constructing
-        # this fixture uses public-only holder with the original private key.
-        return self._seal_ref
-
     def test_01_genesis_signed_response(self):
         r=self.ask()
         self.assertEqual(r["status"],"LOCAL_SIGNED_ONE_USE_RESPONSE")
