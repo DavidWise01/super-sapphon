@@ -159,9 +159,9 @@ class Frozen626Tests(Challenge625Tests):
 
     def test_43_second_historical_response_exact(self):
         a=self.deliver()["receipt"]
-        b=self.deliver(Q2,a)
-        self.assertEqual(b["receipt"]["body"]["previous_response"],H(raw(a)))
-        self.assertEqual(response_path(self.out,2).read_bytes(),raw(b["receipt"])+b"\n")
+        b=self.deliver(Q2,a)["receipt"]
+        self.assertEqual(b["body"]["previous_response"],H(raw(a)))
+        self.assertEqual(response_path(self.out,2).read_bytes(),raw(b)+b"\n")
         self.restart626()
         self.assertEqual(self.svc.reconcile626(2,b,a,self.tip1)["status"],"EXISTING_EXACT")
 
