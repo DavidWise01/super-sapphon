@@ -1,4 +1,4 @@
-"""SAPPHON-630: inherited 44 response tests + 18 signed-highwater adversarial tests.
+"""SAPPHON-630: inherited 104 verifier challenge/export tests + 18 signed-highwater adversarial tests.
 
 All custody and trusted pins remain under one GitHub Actions operator; this
 does not qualify externally operated retention or independent finality.
@@ -131,17 +131,18 @@ class VerifierAckHighwater630Tests(FrozenVerifier629Tests):
 
     def test_121_older_valid_source_snapshot_denied(self):
         a,cp1=self.first_checkpoint()
-        old=self.root/"old627.db"
+        old=self.root/"old630.db"
         with closing(sqlite3.connect(old)) as db:self.f629.db.backup(db)
         b=self.deliver629(C2,a)["receipt"]
         cp2=self.signed630.issue(2,cp1,H(raw(a)))["tip"]
-        self.f629.close()
+        self.f629.close();self.f629=None
+        self.v628.close();self.v628=None
         shutil.copyfile(old,self.verifier_db628)
         for ext in ("-wal","-shm"):
             side=Path(str(self.verifier_db628)+ext)
             if side.exists():side.unlink()
         self.f629=FrozenVerifierAck629(self.verifier_db628,"retained-verifier-628",self.verifier_key628,
-                                   self.client_key628.public_key(),self.high,self.export629)
+                                   self.client_key628.public_key(),self.signed627,self.export629)
         with self.assertRaisesRegex(Hold,"journal rollback"):
             self.signed630.audit(2,cp2,cp1,H(raw(a)),self.f629)
 
