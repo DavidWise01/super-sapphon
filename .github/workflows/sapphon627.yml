@@ -1,0 +1,26 @@
+name: SAPPHON-627 signed frozen-response highwater qualification
+on:
+  push:
+    paths:
+      - 'sapphon/627/**'
+      - '.github/workflows/sapphon627.yml'
+  workflow_dispatch:
+jobs:
+  signed-response-highwater:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 verifier
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and run frozen response highwater tests
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624:sapphon/625:sapphon/626:sapphon/627
+        run: |
+          python -m compileall -q sapphon/627/response_highwater627.py sapphon/627/test_response_highwater627.py
+          python -W error::ResourceWarning sapphon/627/test_response_highwater627.py
