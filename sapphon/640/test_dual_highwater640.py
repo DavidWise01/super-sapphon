@@ -1,7 +1,7 @@
 """SAPPHON-640: 236 inherited controls + eight dual-domain adversarial tests."""
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from test_external_highwater639 import Custody639Tests
-from witness_succession638 import NONCE1
+from test_witness_succession638 import NONCE1
 from external_highwater639 import Highwater639
 from dual_highwater640 import DualHighwater640
 from dual_highwater614 import Hold
