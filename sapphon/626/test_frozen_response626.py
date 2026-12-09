@@ -9,7 +9,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
-from test_custody_challenge625 import Challenge625Tests
+from test_custody_challenge625 import Challenge625Tests,WIT,Q1,Q2
 from frozen_response626 import FrozenResponse626,response_path
 from dual_highwater614 import H,Hold,raw
 from custody_challenge625 import sign_request
