@@ -53,9 +53,9 @@ class Custody638Tests(Custody637Tests):
         with self.assertRaisesRegex(Hold,"signature invalid"):
             self.s638.consume(NONCE2,1,w["witness"],None,sig)
 
-    def test_225_missing_prior_successor_refused(self):
+    def test_225_out_of_order_witness_sequence_refused(self):
         w,sig=self.first638()
-        with self.assertRaisesRegex(Hold,"predecessor"):
+        with self.assertRaisesRegex(Hold,"witness sequence mismatch"):
             self.s638.consume(NONCE1,2,w["witness"],None,sig)
 
     def test_226_tampered_witness_record_denied(self):
