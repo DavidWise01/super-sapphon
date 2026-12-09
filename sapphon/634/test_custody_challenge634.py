@@ -93,11 +93,11 @@ class Custody634Tests(CustodyResponseHighwater633Tests):
 
     def test_188_missing_export_rejected(self):
         self.ready634()
-        from frozen_verifier_ack629 import ack_path629
-        ack_path629(self.export629,1).unlink()
+        from frozen_custody_response632 import response_path632
+        response_path632(self.export632,1).unlink()
         with self.assertRaises(Hold):self.ask634()
 
-    def test_189_missing_signed_630_checkpoint_rejected(self):
+    def test_189_missing_signed_633_checkpoint_rejected(self):
         self.ready634()
         checkpoint_path(self.retained633,self.signed633.identity,1).unlink()
         with self.assertRaises(Hold):self.ask634()
@@ -116,7 +116,7 @@ class Custody634Tests(CustodyResponseHighwater633Tests):
         self.service634.db.execute("UPDATE consumed SET receipt=?",(b"{}",))
         with self.assertRaises(Hold):self.ask634(Q2)
 
-    def test_193_older_valid_631_db_snapshot_denied(self):
+    def test_193_older_valid_634_db_snapshot_denied(self):
         self.ready634();a=self.ask634()["receipt"]
         old=self.root/"634-old.db"
         with closing(sqlite3.connect(old)) as c:self.service634.db.backup(c)
