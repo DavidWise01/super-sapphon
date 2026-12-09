@@ -1,0 +1,26 @@
+name: SAPPHON-628 signed verifier highwater one-use challenge
+on:
+  push:
+    paths:
+      - 'sapphon/628/**'
+      - '.github/workflows/sapphon628.yml'
+  workflow_dispatch:
+jobs:
+  verifier-challenge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 verifier
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and run verifier highwater challenge tests
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624:sapphon/625:sapphon/626:sapphon/627:sapphon/628
+        run: |
+          python -m compileall -q sapphon/628/verifier_challenge628.py sapphon/628/test_verifier_challenge628.py
+          python -W error::ResourceWarning sapphon/628/test_verifier_challenge628.py
