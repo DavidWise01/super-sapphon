@@ -65,7 +65,7 @@ class VerifierAckHighwater630Tests(FrozenVerifier629Tests):
     def test_109_missing_response_export_denied(self):
         _,cp=self.first_checkpoint630()
         ack_path629(self.export629,1).unlink()
-        with self.assertRaisesRegex(Hold,"original signed response export missing"):
+        with self.assertRaisesRegex(Hold,"original signed verifier acknowledgment export missing"):
             self.signed630.audit(1,cp,source_journal=self.f629)
 
     def test_110_substituted_response_export_denied(self):
