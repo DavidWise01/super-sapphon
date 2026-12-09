@@ -48,8 +48,7 @@ class ResponseHighwater627Tests(Frozen626Tests):
         reopened=FrozenResponseHighwater627(
             self.retained627,"response-witness-627",self.highkey627,self.out,
             WIT,self.server.public_key(),self.client.public_key())
-        self.assertEqual(reopened.audit(1,cp,self.svc)["status"]
-                         if False else reopened.audit(1,cp,source_journal=self.svc)["tip"],cp)
+        self.assertEqual(reopened.audit(1,cp,source_journal=self.svc)["tip"],cp)
 
     def test_47_two_historical_checkpoints(self):
         a,b,cp1,cp2=self.both_checkpoints()
@@ -65,7 +64,7 @@ class ResponseHighwater627Tests(Frozen626Tests):
         _,cp=self.first_checkpoint()
         response_path(self.out,1).unlink()
         with self.assertRaisesRegex(Hold,"original signed response export missing"):
-            self.signed627.audit(1,cp,self.svc) if False else self.signed627.audit(1,cp,source_journal=self.svc)
+            self.signed627.audit(1,cp,source_journal=self.svc)
 
     def test_50_substituted_response_export_denied(self):
         _,cp=self.first_checkpoint()
