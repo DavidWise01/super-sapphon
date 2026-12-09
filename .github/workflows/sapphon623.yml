@@ -1,0 +1,26 @@
+name: SAPPHON-623 frozen signed recovery acknowledgment export
+on:
+  push:
+    paths:
+      - 'sapphon/623/**'
+      - '.github/workflows/sapphon623.yml'
+  workflow_dispatch:
+jobs:
+  frozen-recovery-ack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Ed25519 dependency
+        run: python -m pip install 'cryptography>=43,<48'
+      - name: Compile and run exact signed acknowledgement export qualification
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623
+        run: |
+          python -m compileall -q sapphon/623/frozen_ack623.py sapphon/623/test_frozen_ack623.py
+          python -W error::ResourceWarning sapphon/623/test_frozen_ack623.py
