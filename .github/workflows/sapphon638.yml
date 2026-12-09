@@ -1,0 +1,25 @@
+name: SAPPHON-638 one-use signed witness succession
+on:
+  push:
+    paths:
+      - 'sapphon/638/**'
+      - '.github/workflows/sapphon638.yml'
+  workflow_dispatch:
+jobs:
+  witness-succession:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'cryptography>=43,<48'
+      - name: Qualify inherited 220 and new 8 signed succession cases
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624:sapphon/625:sapphon/626:sapphon/627:sapphon/628:sapphon/629:sapphon/630:sapphon/631:sapphon/632:sapphon/633:sapphon/634:sapphon/635:sapphon/636:sapphon/637:sapphon/638
+        run: |
+          python -m compileall -q sapphon/638
+          python -W error::ResourceWarning sapphon/638/test_witness_succession638.py
