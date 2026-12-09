@@ -35,7 +35,7 @@ class FrozenCustody632Tests(Custody631Tests):
         previous=GENESIS if prior is None else H(raw(prior))
         sig=sign_request(self.client631,nonce,1,pin,previous)
         return self.f632.respond632(nonce,1,pin,sig,prior,
-                                    original_journal=self.svc,interrupt=interrupt)
+                                    original_journal=self.f629,interrupt=interrupt)
 
     def pending632(self):
         self.ready631()
@@ -46,21 +46,9 @@ class FrozenCustody632Tests(Custody631Tests):
             self.deliver632(interrupt=stop)
         return self.f632.latest()[2]
 
-    def test_137_old_valid_sqlite_snapshot_denied(self):
-        # The 628 test destructively replaces its SQLite file. Close this
-        # phase's second connection first: open WAL handles invalidate the
-        # restored snapshot and obscure the intended highwater assertion.
-        self.f632.close();self.f632=None
-        super().test_81_old_valid_sqlite_snapshot_denied()
-
-    def test_138_deleted_sqlite_journal_denied_with_signed_prior(self):
-        # Isolate the inherited deleted-DB adversarial fixture in the same way.
-        self.f632.close();self.f632=None
-        super().test_82_deleted_sqlite_journal_denied_with_signed_prior()
-
     def test_137_older_valid_631_db_snapshot_denied(self):
-        # This inherited test replaces the SAPPHON-631 SQLite DB.
-        # The SAPPHON-632 extra connection must be closed beforehand.
+        # Close this phase's extra connection before the inherited SQLite
+        # backup-restore adversary, retaining the full original assertion.
         self.f632.close();self.f632=None
         super().test_137_older_valid_631_db_snapshot_denied()
 
@@ -182,7 +170,7 @@ class FrozenCustody632Tests(Custody631Tests):
 
     def test_160_valid_old_sqlite_snapshot_cannot_reconcile_new_ack(self):
         self.ready631();a=self.deliver632()["receipt"]
-        old=self.root/"old-verifier629.db"
+        old=self.root/"old-custody632.db"
         with closing(sqlite3.connect(old)) as dst:self.f632.db.backup(dst)
         b=self.deliver632(Q2,a)["receipt"]
         self.f632.close();self.f632=None
