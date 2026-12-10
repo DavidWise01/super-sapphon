@@ -1,0 +1,62 @@
+name: SAPPHON-675 one-use recovered acknowledgment admission
+on:
+  push:
+    paths:
+      - 'sapphon/675/**'
+      - '.github/workflows/sapphon675.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interrupted-recovered-acknowledgment-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'cryptography>=43,<48'
+      - name: Qualify inherited 516 and eight new 675 independent-process controls
+        env:
+          PYTHONPATH: sapphon/614:sapphon/615:sapphon/616:sapphon/617:sapphon/618:sapphon/619:sapphon/620:sapphon/621:sapphon/622:sapphon/623:sapphon/624:sapphon/625:sapphon/626:sapphon/627:sapphon/628:sapphon/629:sapphon/630:sapphon/631:sapphon/632:sapphon/633:sapphon/634:sapphon/635:sapphon/636:sapphon/637:sapphon/638:sapphon/639:sapphon/640:sapphon/641:sapphon/642:sapphon/643:sapphon/644:sapphon/645:sapphon/646:sapphon/647:sapphon/648:sapphon/649:sapphon/650:sapphon/651:sapphon/652:sapphon/653:sapphon/654:sapphon/655:sapphon/656:sapphon/657:sapphon/658:sapphon/659:sapphon/660:sapphon/661:sapphon/662:sapphon/663:sapphon/664:sapphon/665:sapphon/666:sapphon/667:sapphon/668:sapphon/669:sapphon/670:sapphon/671:sapphon/672:sapphon/673:sapphon/674:sapphon/675
+        run: |
+          python -m compileall -q sapphon/675
+          python -W error::ResourceWarning sapphon/642/test_external_readback642.py
+          python -W error::ResourceWarning sapphon/643/test_hosted_bundle643.py
+          python -W error::ResourceWarning sapphon/644/test_public_bundle644.py
+          python -W error::ResourceWarning sapphon/645/test_public_checkpoint645.py
+          python -W error::ResourceWarning sapphon/646/test_external_custodian646.py
+          python -W error::ResourceWarning sapphon/647/test_live_custodian647.py
+          python -W error::ResourceWarning sapphon/648/test_enrollment_freshness648.py
+          python -W error::ResourceWarning sapphon/649/test_challenge_succession649.py
+          python -W error::ResourceWarning sapphon/650/test_recovery650.py
+          python -W error::ResourceWarning sapphon/651/test_custody_branches651.py
+          python -W error::ResourceWarning sapphon/652/test_admission652.py
+          python -W error::ResourceWarning sapphon/653/test_reconciliation653.py
+          python -W error::ResourceWarning sapphon/654/test_consumption654.py
+          python -W error::ResourceWarning sapphon/655/test_succession655.py
+          python -W error::ResourceWarning sapphon/656/test_selection656.py
+          python -W error::ResourceWarning sapphon/657/test_admission657.py
+          python -W error::ResourceWarning sapphon/658/test_recovery658.py
+          python -W error::ResourceWarning sapphon/659/test_acknowledgments659.py
+          python -W error::ResourceWarning sapphon/660/test_selection660.py
+          python -W error::ResourceWarning sapphon/661/test_admission661.py
+          python -W error::ResourceWarning sapphon/662/test_recovery662.py
+          python -W error::ResourceWarning sapphon/663/test_acknowledgments663.py
+          python -W error::ResourceWarning sapphon/664/test_selection664.py
+          python -W error::ResourceWarning sapphon/665/test_admission665.py
+          python -W error::ResourceWarning sapphon/666/test_recovery666.py
+          python -W error::ResourceWarning sapphon/667/test_receipts667.py
+          python -W error::ResourceWarning sapphon/668/test_selection668.py
+          python -W error::ResourceWarning sapphon/669/test_admission669.py
+          python -W error::ResourceWarning sapphon/670/test_recovery670.py
+          python -W error::ResourceWarning sapphon/671/test_acknowledgments671.py
+          python -W error::ResourceWarning sapphon/672/test_selection672.py
+          python -W error::ResourceWarning sapphon/673/test_admission673.py
+          python -W error::ResourceWarning sapphon/674/test_recovery674.py\n          python -W error::ResourceWarning sapphon/675/test_witness675.py
+      - name: Independent custody remains HOLD
+        run: |
+          echo "SAPPHON-675: INDEPENDENT-PROCESS LOCAL WITNESS QUALIFIED"
+          echo "INDEPENDENT EXTERNAL CUSTODY: UNVERIFIED"
+          echo "INDEPENDENT FINALITY: HOLD"
