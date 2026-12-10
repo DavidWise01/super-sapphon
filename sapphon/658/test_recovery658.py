@@ -26,7 +26,7 @@ class Recovery658Tests(Admission657Tests):
         self.admission657.close()
         self.admission657=Recovery658(self.journal_path,self.registry,
                                      self.witness.public_key(),self.admission_sha)
-    def child(self,phase):
+    def child658(self,phase):
         x={"custodian_pub":base64.b64encode(pub_bytes(self.key.public_key())).decode(),
            "witness_pub":base64.b64encode(pub_bytes(self.witness.public_key())).decode(),
            "enroll_path":str(self.enroll_path),"identity":self.parent.identity,
@@ -50,13 +50,13 @@ class Recovery658Tests(Admission657Tests):
         return self.admission657.interruptible_admit(token,[self.path655],1,
                          self.tip1,GENESIS,self.retained["highwater"])
     def test_381_before_commit_hard_exit_rollback(self):
-        self.assertEqual(self.child("before_commit"),83)
+        self.assertEqual(self.child658("before_commit"),83)
         self.reopen658()
         self.assertEqual(self.admission657.audit(),0)
         with self.assertRaisesRegex(Hold,"absent"):
             self.admission657.reconcile(TOKEN,self.expected_commitment(),self.tip1,raw(self.record1))
     def test_382_after_commit_hard_exit_exact_original(self):
-        self.assertEqual(self.child("after_commit"),84)
+        self.assertEqual(self.child658("after_commit"),84)
         self.reopen658()
         got=self.admission657.reconcile(TOKEN,self.expected_commitment(),self.tip1,raw(self.record1))
         self.assertEqual(got["original"],raw(self.record1))
