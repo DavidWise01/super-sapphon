@@ -31,13 +31,11 @@ def select_acknowledgment(admission658,candidates,sequence,highwater,predecessor
     if len({p.resolve() for p in paths})!=len(paths):
         raise Hold("660 duplicate candidate journal")
     # Original signed witness receipt + 658 commitment must be authoritative.
-    admission658.reconcile_from_original if False else None
-    admission658.reconcile(
-        admission658.db.execute("SELECT token FROM admitted WHERE commitment=?",
-                                (admission_commitment,)).fetchone()[0]
-        if admission658.db.execute("SELECT token FROM admitted WHERE commitment=?",
-                                  (admission_commitment,)).fetchone() else "",
-        admission_commitment,witness_tip,original)
+    row=admission658.db.execute(
+        "SELECT token FROM admitted WHERE commitment=?",(admission_commitment,)).fetchone()
+    if row is None:
+        raise Hold("660 original admission commitment not retained")
+    admission658.reconcile(row[0],admission_commitment,witness_tip,original)
     matched=[];refused=0
     for path in paths:
         if not path.is_file() or path.is_symlink() or path.resolve()==admission658.path.resolve():
