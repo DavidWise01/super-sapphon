@@ -54,7 +54,8 @@ jobs:
           python -W error::ResourceWarning sapphon/671/test_acknowledgments671.py
           python -W error::ResourceWarning sapphon/672/test_selection672.py
           python -W error::ResourceWarning sapphon/673/test_admission673.py
-          python -W error::ResourceWarning sapphon/674/test_recovery674.py\n          python -W error::ResourceWarning sapphon/675/test_witness675.py
+          python -W error::ResourceWarning sapphon/674/test_recovery674.py
+          python -W error::ResourceWarning sapphon/675/test_witness675.py
       - name: Independent custody remains HOLD
         run: |
           echo "SAPPHON-675: INDEPENDENT-PROCESS LOCAL WITNESS QUALIFIED"
