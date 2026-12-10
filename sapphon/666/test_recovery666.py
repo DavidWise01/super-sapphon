@@ -30,7 +30,7 @@ class Recovery666Tests(unittest.TestCase):
               "admission_commitment":y.committed["commitment"],
               "acknowledgment_checkpoint":y.committed["checkpoint"],
               "original_sha":H(self.original()),
-              "witness_sha":y.f.fixture.ledger.parent.parent.witness_sha}
+              "witness_sha":y.f.fixture.ledger.parent.witness_sha}
         return H(raw(body))
 
     def admit666(self,nonce=N1):
