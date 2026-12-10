@@ -1,4 +1,4 @@
-name: SAPPHON-670 durable one-use recovered receipt admission
+name: SAPPHON-670 interrupted recovered receipt admission
 on:
   push:
     paths:
@@ -49,7 +49,8 @@ jobs:
           python -W error::ResourceWarning sapphon/666/test_recovery666.py
           python -W error::ResourceWarning sapphon/667/test_receipts667.py
           python -W error::ResourceWarning sapphon/668/test_selection668.py
-          python -W error::ResourceWarning sapphon/669/test_admission669.py\n          python -W error::ResourceWarning sapphon/670/test_recovery670.py
+          python -W error::ResourceWarning sapphon/669/test_admission669.py
+          python -W error::ResourceWarning sapphon/670/test_recovery670.py
       - name: Independent custody remains HOLD
         run: |
           echo "SAPPHON-670: INTERRUPTED RECOVERED RECEIPT MODEL QUALIFIED"
