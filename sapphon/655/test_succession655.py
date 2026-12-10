@@ -12,6 +12,8 @@ C2="custodian-655-fresh-challenge-002"
 class Succession655Tests(Consumption654Tests):
     def setUp(self):
         super().setUp()
+        if not self._testMethodName.startswith("test_3") or int(self._testMethodName[5:8])<357:
+            return
         self.submit()
         self.rec=self.first()
         self.witness=Ed25519PrivateKey.generate()
