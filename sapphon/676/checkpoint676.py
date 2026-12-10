@@ -64,6 +64,8 @@ def verify_checkpoint(path,pin,checkpoint_path,trusted_public,trusted_digest,
                     "witness_sha":pin["witness_sha"],"parent_path":pin["parent_path"]}
         if any(body[key]!=value for key,value in comparison.items()):
             raise Hold("676 checkpoint signed original/highwater mismatch")
+    except Hold:
+        raise
     except (ValueError,TypeError,KeyError,InvalidSignature) as exc:
         raise Hold("676 invalid signed checkpoint") from exc
     observation=verify675(path,pin)
