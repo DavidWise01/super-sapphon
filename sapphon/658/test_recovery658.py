@@ -61,11 +61,11 @@ class Recovery658Tests(Admission657Tests):
         got=self.admission657.reconcile(TOKEN,self.expected_commitment(),self.tip1,raw(self.record1))
         self.assertEqual(got["original"],raw(self.record1))
     def test_383_post_commit_lost_ack_token_replay_denied(self):
-        self.child("after_commit");self.reopen658()
+        self.child658("after_commit");self.reopen658()
         with self.assertRaisesRegex(Hold,"token replay"):self.add658()
         self.assertEqual(self.admission657.audit(),1)
     def test_384_new_token_same_committed_checkpoint_denied(self):
-        self.child("after_commit");self.reopen658()
+        self.child658("after_commit");self.reopen658()
         with self.assertRaisesRegex(Hold,"already consumed"):self.add658(TOKEN2)
     def test_385_wrong_retained_admission_commitment_denied(self):
         self.add658();self.reopen658()
