@@ -16,6 +16,8 @@ A="custodian-656-reconciliation-token-001"
 class Branch656Tests(Reconciliation653Tests):
     def setUp(self):
         super().setUp()
+        if not self._testMethodName.startswith('test_') or int(self._testMethodName[5:8])<365:
+            return
         self.submit()
         self.registry=Consumption654(self.root/"reconciliation-654.db",self.journal)
         self.addCleanup(self.registry.close)
