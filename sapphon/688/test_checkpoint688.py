@@ -56,7 +56,7 @@ class Checkpoint688Tests(unittest.TestCase):
         self.assertIn("highwater diverge",self.run_worker(req,2))
     def test_627_deleted_registry_history_denied(self):
         self.fx.fx.ledger.db.execute("DELETE FROM observations")
-        self.assertIn("absent",self.run_worker(status=2))
+        self.assertIn("retained highwater rollback",self.run_worker(status=2))
     def test_628_repeated_readback_has_no_second_admission(self):
         for _ in range(3):self.run_worker()
         self.assertEqual(self.fx.fx.ledger.audit(self.tip)["count"],1)
