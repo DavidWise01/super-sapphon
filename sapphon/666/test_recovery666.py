@@ -55,8 +55,7 @@ class Recovery666Tests(unittest.TestCase):
         x=self.f.fixture; y=x.fx; r=y.f
         a661=r.fixture
         s660=a661.fixture
-        a659=s660.fixture
-        base=a659.fixture
+        base=s660.fixture
         p={"custodian_pub":base64.b64encode(pub_bytes(base.key.public_key())).decode(),
            "witness_pub":base64.b64encode(pub_bytes(base.witness.public_key())).decode(),
            "enroll_path":str(base.enroll_path),"identity":base.parent.identity,
@@ -64,7 +63,7 @@ class Recovery666Tests(unittest.TestCase):
            "checkpoint":base.parent.checkpoint,"external_tip":base.tip,
            "admission653_path":str(base.path),
            "reconciliation654_path":str(base.registry.path),
-           "admission658_path":str(a659.adm_path),
+           "admission658_path":str(s660.adm_path),
            "admission662_path":str(a661.path),
            "admission666_path":str(self.f.path),
            "admission_sha":base.admission_sha,"nonce":N1,
