@@ -19,7 +19,7 @@ class Acknowledgments663Tests(unittest.TestCase):
         self.f.setUp()
         self.addCleanup(self.f.doCleanups)
         self.committed=self.f.admit()
-        self.path=self.f.fixture.fixture.fixture.fixture.root/"recovery-ack663.db"
+        self.path=self.f.fixture.fixture.fixture.root/"recovery-ack663.db"
         self.chain=Acknowledgments663(self.path,self.f.fixture.ledger)
         self.addCleanup(lambda:self.chain.close())
     def first(self,challenge=CH1,token=TOKEN1,commitment=None,checkpoint=None,
@@ -33,15 +33,14 @@ class Acknowledgments663Tests(unittest.TestCase):
         self.f.resume()
         self.chain=Acknowledgments663(self.path,self.f.fixture.ledger)
     def second(self,previous):
-        selection=self.f.fixture.fixture
-        f=selection.fixture
+        f=self.f.fixture.fixture
         g=f.fixture
         signed=sign_fixture(g.witness,2,C2,g.tip1,g.retained["highwater"],1,g.admission_sha)
         tip2=g.first.append(C2,signed,g.tip1,g.retained["highwater"],1)["tip"]
         admission=f.admissions.interruptible_admit(T2,[g.path655],2,tip2,g.tip1,g.retained["highwater"])
-        ack=f.ack.consume(A2,T2,admission["commitment"],tip2,raw(signed),selection.first_ack["highwater"])
+        ack=f.ack.consume(A2,T2,admission["commitment"],tip2,raw(signed),f.first_ack["highwater"])
         receipt=self.f.fixture.ledger.interruptible_admit(
-             TOKEN2,[f.ack_path],2,ack["highwater"],selection.first_ack["highwater"],
+             TOKEN2,[f.ack_path],2,ack["highwater"],f.first_ack["highwater"],
              A2,admission["commitment"],tip2,raw(signed))
         return self.chain.consume(CH2,TOKEN2,receipt["commitment"],
                                   ack["highwater"],raw(signed),previous)
