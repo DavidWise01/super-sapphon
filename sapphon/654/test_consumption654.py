@@ -14,10 +14,10 @@ class Consumption654Tests(Reconciliation653Tests):
         self.regpath=self.root/"reconciliation-654.db"
         self.reg=Consumption654(self.regpath,self.journal)
         self.addCleanup(lambda:self.reg.close() if self.reg else None)
-    def first(self,token=T1,admission_sha=None,source_highwater=None,previous=GENESIS):
+    def first(self,token=T1,admission_sha=None,source_highwater=None,previous=None):
         return self.reg.consume(token,TOKEN,
              admission_sha if admission_sha is not None else self.expected_admission_sha(),
-             1,source_highwater if source_highwater is not None else self.source_tip,previous)
+             1,source_highwater if source_highwater is not None else self.source_tip,previous if previous is not None else self.reg.inspect()[1])
     def restart(self):
         self.reg.close();self.journal.close()
         self.journal=Reconciliation653(self.path,self.parent)
